@@ -145,11 +145,39 @@ h1{font-size:clamp(24px,4.6vw,36px);margin:6px 0}
 @media (max-aspect-ratio:1/1){.figbox svg.fig{max-height:34vh}.stepfig svg{max-height:38vh}}
 @media (max-width:480px){.btn{font-size:16px;padding:8px 12px}.pad button{font-size:24px;padding:12px 0}.qtxt{font-size:19px}.isl{min-height:140px}.pal .spr{width:64px;height:64px}.bub{font-size:17px}}
 .stepnav .btn{white-space:nowrap}@media (max-width:480px){.stepnav{gap:6px}.stepnav .btn{padding-left:10px;padding-right:10px}}
+
+/* 闖關時頂欄固定，返回首頁和計算機隨時找得到 */
+.top.stick{position:sticky;top:0;z-index:45;background:rgba(191,230,255,.95);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:8px 2px 10px;margin:0 0 8px;flex-wrap:nowrap}
+.top.stick .btn{white-space:nowrap}
+/* 浮動計算機按鈕：放在畫面中段右側，不擋底部數字鍵盤 */
+.calc-fab{display:none} /* 頂欄已有計算機按鈕，不再另放浮動鈕以免擋住題目或派派 */
+/* 計算機面板：可拖、可當底部抽屜，不遮死題目 */
+.calc{display:none;position:fixed;z-index:90;width:min(360px,calc(100vw - 16px));background:var(--card);border:4px solid var(--line);border-radius:18px;box-shadow:5px 5px 0 var(--line);padding:10px;flex-direction:column;gap:8px;touch-action:none}
+.calc.on{display:flex}
+.calc.sheet{left:8px;right:8px;bottom:8px;top:auto;width:auto;transform:none;border-radius:18px 18px 12px 12px}
+.calc.dock{right:12px;bottom:12px;left:auto;top:auto;transform:none}
+.calc .chd{display:flex;align-items:center;gap:8px;cursor:grab;touch-action:none;font-weight:800;font-size:18px;padding:2px 2px 6px;user-select:none}
+.calc .chd:active{cursor:grabbing}
+.calc .cdsp{background:#fff;border:3px solid var(--line);border-radius:12px;min-height:56px;padding:8px 12px;font:800 32px/1.1 ui-monospace,Menlo,monospace;text-align:right;overflow:auto;word-break:break-all}
+.calc .ckeys{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.calc .ckeys button{font:800 26px/1 "Noto Sans TC",ui-monospace,sans-serif;padding:0;min-height:54px;border:3px solid var(--line);border-radius:12px;background:#fff;box-shadow:2px 2px 0 var(--line);touch-action:manipulation}
+.calc .ckeys button:active{transform:translate(2px,2px);box-shadow:0 0 0 var(--line)}
+.calc .ckeys .op{background:#d6e6ff}
+.calc .ckeys .fn{background:#ffe0e0}
+.calc .ckeys .pi{background:#ffe9a8;font-size:22px;line-height:1.05}
+.calc .ckeys .pi small{display:block;font-size:11px;font-weight:800}
+.calc .ckeys .eq{background:var(--ok);color:#fff;grid-column:span 2;font-size:24px}
+.calc .cfoot{display:flex;gap:8px}
+.calc .cfoot button{flex:1}
+@media (max-height:560px){.calc .cdsp{min-height:44px;font-size:26px;padding:6px 10px}.calc .ckeys{gap:5px}.calc .ckeys button{min-height:40px;font-size:22px}}
+@media (max-width:520px), (max-aspect-ratio:3/4){.calc .cdsp{min-height:44px;font-size:26px;padding:6px 10px}.calc .ckeys{gap:5px}.calc .ckeys button{min-height:42px;font-size:22px}.calc .cfoot .btn{padding:8px 10px;font-size:16px}}
 </style></head><body>
 <div id="home" class="scr"></div>
 <div id="island" class="scr"></div>
 <div id="play" class="scr"></div>
 <div id="ov" class="ov"></div>
+<button type="button" id="calcFab" class="calc-fab" data-a="calc" aria-label="計算機">🧮</button>
+<div id="calc" class="calc" aria-hidden="true"></div>
 <script>/* ===== 數學島：示意圖渲染器（題目圖、每一步解法圖、提示卡圖都用它） =====
    圖 = {vb:[w,h], p:[基本圖形...]}；座標是畫面座標（y 往下），角度用數學角度（0=右、90=上，逆時針）。 */
 (function(){
@@ -396,7 +424,7 @@ if(document.readyState === "loading") document.addEventListener("DOMContentLoade
 <script>/* ===== 雙寶數學島・動腦大冒險 ===== */
 (function(){
 "use strict";
-const MATH_VERSION = "1.0.0", SAVE_KEY = "shuangbao-math-save", KEY = "shuangbao★數學島";
+const MATH_VERSION = "1.1.0", SAVE_KEY = "shuangbao-math-save", KEY = "shuangbao★數學島";
 const D = MATH_DATA, PB = {}; D.problems.forEach(p => PB[p.id] = p);
 const RANK = {g2:1, g4:2, g6:3}, GNAME = {g2:"小二", g4:"小四", g6:"小六"};
 const $ = s => document.querySelector(s);
@@ -454,10 +482,17 @@ function toast(t){ const d = document.createElement("div"); d.className = "toast
 function confetti(n){ const E = ["🎉", "⭐", "✨", "🌟", "🎈", "💡"]; for(let i = 0; i < (n || 24); i++){ const d = document.createElement("div"); d.className = "conf"; d.textContent = pickOne(E); d.style.left = Math.random() * 100 + "vw"; d.style.animationDelay = Math.random() * .6 + "s"; document.body.appendChild(d); setTimeout(() => d.remove(), 3200); } }
 /* ---------- 畫面切換 ---------- */
 let SCR = "home";
-function show(id){ document.querySelectorAll(".scr").forEach(e => e.classList.toggle("on", e.id === id)); SCR = id; window.scrollTo(0, 0); }
+function show(id){ document.querySelectorAll(".scr").forEach(e => e.classList.toggle("on", e.id === id)); SCR = id; window.scrollTo(0, 0); syncCalcFab(); }
 const ov = $("#ov");
 function openOv(html){ ov.innerHTML = html; ov.classList.add("on"); MFIG.play(ov); }
 function closeOv(){ ov.classList.remove("on"); ov.innerHTML = ""; }
+function goHome(){
+  try{ if(window.speechSynthesis) speechSynthesis.cancel(); }catch(e){}
+  if(typeof SOL !== "undefined" && SOL && SOL.auto){ clearInterval(SOL.auto); SOL.auto = null; }
+  closeOv(); closeCalc(); save();
+  Q = null; SES = null;
+  renderHome(); show("home");
+}
 /* ---------- 選孩子 ---------- */
 function chooseKid(force){
   const role = FAM.role || "both", kids = FAM.kids;
@@ -487,7 +522,7 @@ function renderHome(){
 function renderIsland(id){
   const I = D.islands.find(x => x.id === id); CUR_ISL = id;
   const tops = Object.entries(D.topics).filter(([t, T]) => D.problems.some(p => p.topic === t && p.isl === id && eligible(p)));
-  $("#island").innerHTML = `<div class="top"><button class="btn sm" data-a="home">← 地圖</button><span class="sp"></span><span class="chip">⭐ ${K.stars}</span></div>
+  $("#island").innerHTML = `<div class="top"><button class="btn sm" data-a="home">← 首頁</button><span class="sp"></span><span class="chip">⭐ ${K.stars}</span></div>
     <h1>${I.e} ${I.n}</h1>${palHTML(pickOne(["選一個題型，或直接開始冒險！", "每種題型第一次玩，派派會先給你一張重點卡 💡", "不同方法都可以解，越簡單越好！"]))}
     <button class="btn pri" data-a="go" data-isl="${id}" style="font-size:22px;width:100%">🚀 開始冒險（題型混著出）</button>
     <div class="topics">${tops.map(([t, T]) => { const ps = D.problems.filter(p => p.topic === t && p.isl === id && eligible(p)), got = ps.filter(p => K.solved[p.id] && K.solved[p.id].ok).length, st = ps.every(stretch);
@@ -541,7 +576,7 @@ function tipCards(topic, p){ const T = D.tips[(p && p.tip) || topic] || {title:D
 let TIP = null;
 function showTip(topic, p, then){ TIP = {i:0, then, ...tipCards(topic, p), first:!!then, st:p && stretch(p)}; drawTip(); }
 function drawTip(){ const c = TIP.cards[TIP.i], n = TIP.cards.length;
-  openOv(`<div class="card tipcard"><div class="top"><b style="font-size:18px">💡 重點提示卡</b><span class="sp"></span><span class="chip">${TIP.i + 1} / ${n}</span></div>
+  openOv(`<div class="card tipcard"><div class="top"><button class="btn sm" data-a="home">← 首頁</button><b style="font-size:18px">💡 重點提示卡</b><span class="sp"></span><span class="chip">${TIP.i + 1} / ${n}</span></div>
     <h2>${esc(TIP.title)}</h2>${TIP.st ? `<p class="pb">🚀 這是超前挑戰（${GNAME[G()]}還沒學到也沒關係），先看重點再試試！</p>` : TIP.first ? `<p class="pb">第一次遇到這種題型，先看重點！</p>` : ""}
     <div class="tf2 stepfig">${MFIG.svg(c.fig)}</div><div class="steptxt">${esc(c.t)}</div>
     <div class="stepnav"><button class="btn sm" data-a="tipPrev" ${TIP.i ? "" : "disabled"}>◀</button><button class="btn sm" data-a="tipReplay">🔁</button><button class="btn sm" data-a="tipSay">🔊</button>
@@ -553,8 +588,8 @@ function ask(p){
   closeOv();
   Q = {p, tries:0, hints:0, input:"", done:false, viewed:false, t0:Date.now(), wrongSet:new Set(), order:p.type === "mc" ? shuffle(p.o.map((_, i) => i)) : null};
   const T = D.topics[p.topic], I = D.islands.find(x => x.id === p.isl), sv = K.solved[p.id];
-  $("#play").innerHTML = `<div class="top"><button class="btn sm" data-a="leave">← ${SES.mode === "daily" ? "回首頁" : I.n}</button><span class="sp"></span>
-    <span class="chip" id="stk">🔥 ${K.streak}</span><span class="chip">⭐ ${K.stars}</span></div>
+  $("#play").innerHTML = `<div class="top stick"><button class="btn sm" data-a="home" id="backHome">← 首頁</button><span class="sp"></span>
+    <button class="btn sm y" data-a="calc" id="calcTop">🧮 計算機</button><span class="chip" id="stk">🔥 ${K.streak}</span><span class="chip">⭐ ${K.stars}</span></div>
     <div class="play"><div class="card">
       <div class="qhead"><span class="qtag">${T.e} ${T.n}</span><span class="qtag">${"●".repeat(p.d)}${"○".repeat(3 - p.d)} 難度</span>${stretch(p) ? `<span class="qtag">🚀 超前挑戰</span>` : ""}${SES.mode === "daily" ? `<span class="qtag">📅 今日挑戰</span>` : ""}${sv && sv.ok ? `<span class="qtag">再挑戰・最佳 ${"⭐".repeat(sv.best)}</span>` : ""}
         <span class="sp" style="flex:1"></span><button class="btn sm" data-a="say">🔊 唸題目</button><button class="btn sm" data-a="tip">💡 重點</button></div>
@@ -570,13 +605,14 @@ function ask(p){
     </div></div>
     <div id="sol" class="sol"></div>`;
   show("play"); MFIG.play($("#qfig"));
+  if(CALC.on) openCalc();
   if(SV.set.voice && G() === "g2") setTimeout(() => speak(p.q), 300);
 }
 function ansHTML(p){
   if(p.type === "mc") return `<div class="mc">${Q.order.map(i => `<button data-mc="${i}">${esc(p.o[i])}</button>`).join("")}</div>`;
   if(p.type === "tf") return `<div class="tf"><button data-tf="1">⭕ 對</button><button data-tf="0">❌ 不對</button></div>`;
   return `<div class="disp"><span class="v" id="disp"></span><span class="u">${esc(p.unit || "")}</span></div>
-    <div class="pad">${["7", "8", "9", "del", "4", "5", "6", ".", "1", "2", "3", "/", "0", "ok"].map(k => `<button data-k="${k}" class="${k === "ok" ? "ok" : k === "del" ? "del" : ""}">${k === "del" ? "⌫" : k === "ok" ? "✓ 送出" : k}</button>`).join("")}</div>`;
+    <div class="pad">${["7", "8", "9", "del", "4", "5", "6", ".", "1", "2", "3", "/", "0", "ok"].map(k => `<button data-k="${k}" class="${k === "ok" ? "ok" : k === "del" ? "del" : ""}">${k === "del" ? "←" : k === "ok" ? "✓ 送出" : k}</button>`).join("")}</div>`;
 }
 function key(k){ if(!Q || Q.done) return; const d = $("#disp"); if(!d) return;
   if(k === "del") Q.input = Q.input.slice(0, -1); else if(k === "ok") return submit(Q.input);
@@ -637,7 +673,7 @@ function correct(v, given){
       <p style="font-weight:800">${add ? `+${add} ⭐` : prev.ok ? "已經拿過這麼多星囉" : ""}${K.streak >= 3 ? `｜🔥 連對 ${K.streak}` : ""}</p>
       ${recs.length ? `<p style="font-weight:900;color:#d6336c;font-size:20px">🎉 新紀錄！${recs.join("、")}</p>` : ""}
       ${newB.length ? `<p style="font-weight:900;font-size:20px">🏅 新徽章：${newB.map(b => b.e + b.n).join("、")}</p>` : ""}
-      <div class="stepnav" style="margin-top:10px"><button class="btn pri" data-a="seeSol">📖 看看怎麼想</button><button class="btn ok" data-a="next">下一題 ➜</button></div></div>`);
+      <div class="stepnav" style="margin-top:10px"><button class="btn sm" data-a="home">← 首頁</button><button class="btn pri" data-a="seeSol">📖 看看怎麼想</button><button class="btn ok" data-a="next">下一題 ➜</button></div></div>`);
     if(p.aha || newB.length || recs.length) confetti(p.aha ? 36 : 22);
     const allNew = D.islands.filter(I => islAvail(I) && I.need[G()] > 0 && K.stars >= I.need[G()] && K.stars - add < I.need[G()]); allNew.forEach(I => setTimeout(() => toast(`🗺️ 新島嶼開放：${I.e} ${I.n}！`), 900));
   }
@@ -656,7 +692,7 @@ let SOL = {m:0, i:0, auto:null};
 function renderSol(){ SOL = {m:0, i:0, auto:null}; drawSol(); }
 function drawSol(){
   const S = sec(Q.p), M = S.methods, m = M[SOL.m], st = m.steps[SOL.i];
-  $("#sol").innerHTML = `<div class="card"><div class="top"><b style="font-size:20px">📖 怎麼想？</b><span class="sp"></span>${Q.done ? `<button class="btn ok" data-a="next">下一題 ➜</button>` : `<button class="btn sm" data-a="hideSol">回去自己算</button>`}</div>
+  $("#sol").innerHTML = `<div class="card"><div class="top"><button class="btn sm" data-a="home">← 首頁</button><b style="font-size:20px">📖 怎麼想？</b><span class="sp"></span>${Q.done ? `<button class="btn ok" data-a="next">下一題 ➜</button>` : `<button class="btn sm" data-a="hideSol">回去自己算</button>`}</div>
     <div class="tabs">${M.map((x, i) => `<button class="${i === SOL.m ? "on" : ""}" data-m="${i}">方法${"一二三四"[i]}：${esc(x.n)}${i === 0 && M.length > 1 ? `<span class="simple">最簡單</span>` : ""}</button>`).join("")}</div>
     <div class="stepfig" id="stepfig">${MFIG.svg(st.fig, {label:st.t})}</div>
     <div class="steptxt" id="steptxt">第 ${SOL.i + 1} 步：${esc(st.t)}</div>
@@ -685,11 +721,153 @@ function checkBadges(){ const out = []; for(const b of BADGES) if(!K.badges[b.id
 function showBadges(){ openOv(`<div class="card"><div class="top"><h1 style="margin:0">🏅 我的徽章</h1><span class="sp"></span><button class="btn sm" data-a="close">關閉</button></div>
   <div class="stats"><span class="chip">🔥 最高連對 ${K.best.streak}</span><span class="chip">🧠 不看提示連對 ${K.best.run}</span><span class="chip">🌟 單日最多 ${K.best.day} 星</span></div>
   <div class="badges">${BADGES.map(b => `<div class="bdg ${K.badges[b.id] ? "" : "off"}"><div class="e">${b.e}</div>${b.n}<small>${b.d}</small></div>`).join("")}</div></div>`); }
+
+/* ---------- 計算機（不讀題目答案、不暫停遊戲） ---------- */
+const CALC = {on:false, acc:null, op:null, cur:"0", fresh:true, err:null, moved:false};
+function syncCalcFab(){
+  const fab = $("#calcFab"); if(!fab) return;
+  fab.classList.toggle("on", SCR === "play" && !CALC.on);
+}
+function calcFmt(n){
+  if(!isFinite(n)) return null;
+  const s = Math.round((n + Number.EPSILON) * 1e10) / 1e10;
+  if(Math.abs(s) >= 1e12) return s.toExponential(6).replace(/0+e/, "e").replace(/\.e/, "e");
+  let t = String(s);
+  if(t.includes("e")) return t;
+  if(t.includes(".")) t = t.replace(/0+$/, "").replace(/\.$/, "");
+  return t || "0";
+}
+function calcDo(a, op, b){
+  let r;
+  if(op === "+") r = a + b;
+  else if(op === "-") r = a - b;
+  else if(op === "×") r = a * b;
+  else if(op === "÷"){ if(b === 0) return null; r = a / b; }
+  else return calcFmt(b);
+  return calcFmt(r);
+}
+function calcShow(){ const e = $("#calcDsp"); if(e) e.textContent = CALC.err || CALC.cur; }
+function calcInput(k){
+  if(k === "C"){ CALC.acc = null; CALC.op = null; CALC.cur = "0"; CALC.fresh = true; CALC.err = null; return calcShow(); }
+  if(k === "fill"){
+    if(!Q || Q.done || Q.p.type !== "num" || CALC.err) return;
+    let v = CALC.cur; if(v.endsWith(".")) v = v.slice(0, -1);
+    if(v.length > 10) v = v.slice(0, 10);
+    Q.input = v; const d = $("#disp"); if(d) d.textContent = v;
+    toast("已填入答案欄");
+    return;
+  }
+  if(CALC.err && k !== "C") calcInput("C");
+  if(k === "del"){
+    if(CALC.fresh) return;
+    CALC.cur = CALC.cur.slice(0, -1) || "0";
+    if(CALC.cur === "-") CALC.cur = "0";
+    return calcShow();
+  }
+  if(k === "pi"){ CALC.cur = "3.14"; CALC.fresh = true; CALC.err = null; return calcShow(); }
+  if(k === "."){
+    if(CALC.fresh){ CALC.cur = "0."; CALC.fresh = false; }
+    else if(!CALC.cur.includes(".")) CALC.cur += ".";
+    return calcShow();
+  }
+  if(/^[0-9]$/.test(k)){
+    if(CALC.fresh || CALC.cur === "0"){ CALC.cur = k; CALC.fresh = false; }
+    else if(CALC.cur === "-0"){ CALC.cur = "-" + k; CALC.fresh = false; }
+    else if(CALC.cur.length < 14) CALC.cur += k;
+    return calcShow();
+  }
+  if(k === "="){
+    if(CALC.op != null){
+      const r = calcDo(CALC.acc, CALC.op, parseFloat(CALC.cur));
+      if(r == null){ CALC.err = "不能除以 0"; CALC.acc = null; CALC.op = null; CALC.fresh = true; return calcShow(); }
+      CALC.cur = r; CALC.acc = parseFloat(r); CALC.op = null; CALC.fresh = true;
+    }
+    return calcShow();
+  }
+  if(k === "+" || k === "-" || k === "×" || k === "÷"){
+    if(CALC.op != null && !CALC.fresh){
+      const r = calcDo(CALC.acc, CALC.op, parseFloat(CALC.cur));
+      if(r == null){ CALC.err = "不能除以 0"; CALC.acc = null; CALC.op = null; CALC.fresh = true; return calcShow(); }
+      CALC.cur = r; CALC.acc = parseFloat(r);
+    }else CALC.acc = parseFloat(CALC.cur);
+    CALC.op = k; CALC.fresh = true;
+    return calcShow();
+  }
+}
+function placeCalc(){
+  const box = $("#calc"); if(!box || CALC.moved) return;
+  const wide = innerWidth >= 900 && innerWidth >= innerHeight;
+  box.classList.toggle("sheet", !wide);
+  box.classList.toggle("dock", wide);
+  box.style.left = box.style.top = box.style.right = box.style.bottom = box.style.transform = "";
+}
+function bindCalcDrag(){
+  const box = $("#calc"), hd = $("#calcHd"); if(!box || !hd || box.dataset.drag) return;
+  box.dataset.drag = "1";
+  let dragging = false, sx, sy, ox, oy;
+  const pt = ev => ev.touches ? ev.touches[0] : ev;
+  const start = ev => {
+    if(ev.target.closest("button")) return;
+    dragging = true; const r = box.getBoundingClientRect(), p = pt(ev);
+    sx = p.clientX; sy = p.clientY; ox = r.left; oy = r.top;
+    box.classList.remove("sheet", "dock"); CALC.moved = true;
+    box.style.left = ox + "px"; box.style.top = oy + "px"; box.style.right = "auto"; box.style.bottom = "auto"; box.style.transform = "none";
+    ev.preventDefault();
+  };
+  const move = ev => {
+    if(!dragging) return;
+    const p = pt(ev), r = box.getBoundingClientRect();
+    let nx = ox + p.clientX - sx, ny = oy + p.clientY - sy;
+    nx = Math.max(0, Math.min(innerWidth - Math.min(r.width, innerWidth), nx));
+    ny = Math.max(0, Math.min(innerHeight - 48, ny));
+    box.style.left = nx + "px"; box.style.top = ny + "px";
+    ev.preventDefault();
+  };
+  const end = () => { dragging = false; };
+  hd.addEventListener("mousedown", start);
+  hd.addEventListener("touchstart", start, {passive:false});
+  window.addEventListener("mousemove", move);
+  window.addEventListener("touchmove", move, {passive:false});
+  window.addEventListener("mouseup", end);
+  window.addEventListener("touchend", end);
+}
+function calcRender(){
+  const canFill = Q && !Q.done && Q.p.type === "num";
+  const box = $("#calc");
+  box.innerHTML = `<div class="chd" id="calcHd"><span>🧮 計算機</span><span class="sp"></span><button type="button" class="btn sm" data-a="calcX" aria-label="關閉計算機">關閉 ✕</button></div>
+    <div class="cdsp" id="calcDsp">0</div>
+    <div class="ckeys">
+      <button type="button" data-c="C" class="fn">C</button><button type="button" data-c="del" class="fn">←</button><button type="button" data-c="pi" class="pi">π<small>3.14</small></button><button type="button" data-c="÷" class="op">÷</button>
+      <button type="button" data-c="7">7</button><button type="button" data-c="8">8</button><button type="button" data-c="9">9</button><button type="button" data-c="×" class="op">×</button>
+      <button type="button" data-c="4">4</button><button type="button" data-c="5">5</button><button type="button" data-c="6">6</button><button type="button" data-c="-" class="op">−</button>
+      <button type="button" data-c="1">1</button><button type="button" data-c="2">2</button><button type="button" data-c="3">3</button><button type="button" data-c="+" class="op">＋</button>
+      <button type="button" data-c="0">0</button><button type="button" data-c=".">.</button><button type="button" data-c="=" class="eq">＝</button>
+    </div>
+    <div class="cfoot"><button type="button" class="btn ok" data-c="fill" id="calcFill" ${canFill ? "" : "disabled"}>${canFill ? "填入答案欄" : "這題請直接點選項"}</button></div>`;
+  CALC.acc = null; CALC.op = null; CALC.cur = "0"; CALC.fresh = true; CALC.err = null;
+  calcShow(); bindCalcDrag();
+}
+function openCalc(){
+  const box = $("#calc"); if(!box) return;
+  if(!box.classList.contains("on")){ calcRender(); placeCalc(); }
+  else{
+    const fill = $("#calcFill");
+    const canFill = Q && !Q.done && Q.p.type === "num";
+    if(fill){ fill.disabled = !canFill; fill.textContent = canFill ? "填入答案欄" : "這題請直接點選項"; }
+  }
+  box.classList.add("on"); box.setAttribute("aria-hidden", "false"); CALC.on = true; syncCalcFab();
+}
+function closeCalc(){
+  const box = $("#calc"); if(box){ box.classList.remove("on"); box.setAttribute("aria-hidden", "true"); }
+  CALC.on = false; syncCalcFab();
+}
+
 /* ---------- 事件 ---------- */
 document.addEventListener("click", ev => {
   const b = ev.target.closest("button"); if(!b || b.disabled) return; const d = b.dataset;
   if(d.kid){ KID = FAM.kids.find(k => k.slot === d.kid); start(); return; }
   if(d.isl && !d.a){ const I = D.islands.find(x => x.id === d.isl); if(!islOpen(I)){ toast(`再收集 ${I.need[G()] - K.stars} 顆 ⭐ 就能登上${I.n}！`); return; } renderIsland(d.isl); return; }
+  if(d.c){ calcInput(d.c); return; }
   if(d.k){ key(d.k); return; }
   if(d.mc != null){ submit(d.mc); return; }
   if(d.tf != null){ submit(d.tf); return; }
@@ -700,11 +878,13 @@ document.addEventListener("click", ev => {
     case "close": closeOv(); break;
     case "sound": SV.set.sound = !SV.set.sound; save(); renderHome(); break;
     case "fam": SB_FAMILY.switchFamily(); break;
-    case "home": renderHome(); show("home"); break;
+    case "home":
+    case "leave": goHome(); break;
+    case "calc": openCalc(); break;
+    case "calcX": closeCalc(); break;
     case "daily": startSession("daily"); break;
     case "go": startSession("isl", d.isl); break;
     case "topic": startSession("isl", CUR_ISL, d.topic); break;
-    case "leave": if(speechSynthesis) try{ speechSynthesis.cancel(); }catch(e){} if(SES && SES.mode === "daily"){ renderHome(); show("home"); } else renderIsland(SES.isl); break;
     case "say": speak(Q.p.q); break;
     case "tip": showTip(Q.p.topic, Q.p, null); break;
     case "tipNext": TIP.i++; drawTip(); break;
@@ -725,7 +905,19 @@ document.addEventListener("click", ev => {
     case "sAuto": solAuto(); break;
   }
 });
-document.addEventListener("keydown", ev => { if(SCR !== "play" || !Q || Q.done || ov.classList.contains("on")) return; if(Q.p.type !== "num") return;
+document.addEventListener("keydown", ev => {
+  if(CALC.on){
+    if(ev.key === "Escape"){ closeCalc(); ev.preventDefault(); return; }
+    if(/^[0-9.]$/.test(ev.key)){ calcInput(ev.key); ev.preventDefault(); return; }
+    if(ev.key === "Backspace"){ calcInput("del"); ev.preventDefault(); return; }
+    if(ev.key === "Enter" || ev.key === "="){ calcInput("="); ev.preventDefault(); return; }
+    if(ev.key === "+"){ calcInput("+"); ev.preventDefault(); return; }
+    if(ev.key === "-"){ calcInput("-"); ev.preventDefault(); return; }
+    if(ev.key === "*"){ calcInput("×"); ev.preventDefault(); return; }
+    if(ev.key === "/"){ calcInput("÷"); ev.preventDefault(); return; }
+    return;
+  }
+  if(SCR !== "play" || !Q || Q.done || ov.classList.contains("on")) return; if(Q.p.type !== "num") return;
   if(/^[0-9.\/]$/.test(ev.key)) key(ev.key); else if(ev.key === "Backspace") key("del"); else if(ev.key === "Enter") key("ok"); });
 /* ---------- 自動更新（和花園 v3.2 一樣：回到畫面時檢查，做題中不換） ---------- */
 (function(){
@@ -742,7 +934,7 @@ document.addEventListener("keydown", ev => { if(SCR !== "play" || !Q || Q.done |
 })();
 /* ---------- 啟動 ---------- */
 function boot(){ load(); const cur = SB_FAMILY.current(); if(!cur) return; FAM = cur; chooseKid(false); }
-window.__math = {get SV(){ return SV; }, get K(){ return K; }, get Q(){ return Q; }, get SES(){ return SES; }, PB, D, sec, isRight, submit, next, pick, version:MATH_VERSION, eligible:p => eligible(p), get KID(){ return KID; }};
+window.__math = {get SV(){ return SV; }, get K(){ return K; }, get Q(){ return Q; }, get SES(){ return SES; }, PB, D, sec, isRight, submit, next, pick, version:MATH_VERSION, eligible:p => eligible(p), get KID(){ return KID; }, goHome, openCalc, closeCalc, calcInput, get CALC(){ return CALC; }};
 if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
 })();
 </script>
