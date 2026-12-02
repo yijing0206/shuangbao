@@ -65,6 +65,16 @@
 .sm-stars{font-size:46px;text-align:center;letter-spacing:6px}
 .sm-note{font-size:15px;color:#5b6475}
 @media (max-width:600px){.sm-q{font-size:19px}.sm-opt{font-size:17px}.sm-big .sm-q{font-size:25px}.sm-big .sm-opt{font-size:23px}.sm-grid{grid-template-columns:repeat(3,1fr)}.sm-card{height:96px;font-size:24px}.sm-card.up{font-size:14px}.sm-card.up.term{font-size:17px}.sm-big .sm-card.up{font-size:16px}.sm-big .sm-card.up.term{font-size:20px}}
+
+/* v3.3 */
+#hud .bagb{display:none;background:#ffe3a3}#hud .bagb.on{display:inline-block}#hud .bagb:disabled{opacity:.45}
+@media (orientation:portrait){#seeds.two{display:grid;grid-auto-flow:column;grid-template-rows:repeat(2,auto);grid-auto-columns:max-content;overflow-x:auto;gap:4px 6px}#seeds.two .seed{width:84px}#seeds.two .seed img{width:44px;height:44px}}
+@media (orientation:portrait) and (max-width:600px){#seeds.two .seed{width:70px}#seeds.two .seed img{width:36px;height:36px}#seeds.two .seed b{font-size:11px}#seeds.two .seed .cost{font-size:13px}}
+.seed .lv{position:absolute;left:2px;top:2px;font-size:11px;background:#7a4bd6;color:#fff;padding:0 3px;border:2px solid var(--line);line-height:1.2}
+.thsw{display:flex;justify-content:center;gap:0;margin:6px auto;border:3px solid var(--line);width:max-content}.thsw i{display:block;width:30px;height:44px}
+.plv{display:inline-block;font-size:14px;background:#7a4bd6;color:#fff;padding:1px 6px;border:2px solid var(--line);vertical-align:middle}
+.shop .card.wide{grid-column:1/-1;text-align:left;background:#fff6dc}.shop small{display:block;color:var(--ink2);font-size:13px;margin:4px 0}
+.bagl{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;margin:10px 0}.bagl .pbtn{font-size:18px;text-align:left}.bagl small{display:block;font-size:13px;font-weight:600}
 </style>
 <style>/* 家庭登入畫面 */
 html.sbf-lock,html.sbf-lock body{overflow:hidden!important}
@@ -303,6 +313,19 @@ input.story{width:100%;font:inherit;font-size:18px;padding:10px;border:3px solid
 .kingok{font-size:18px;font-weight:900;color:#9b1030;margin:6px 0}
 .nwc{background:#e5484d;color:#fff;padding:0 6px;border:2px solid var(--line);font-size:15px}
 @media (max-width:600px){.dex{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px;padding:6px 8px 24px}.dexc p{font-size:13px}#hud .dzb,#hud .rsb{font-size:15px;padding:3px 6px}}
+
+.mapb{padding:6px 12px 30px;display:flex;flex-direction:column;gap:14px;max-width:980px;margin:0 auto}
+.mapw{border:4px solid var(--line);box-shadow:5px 5px 0 #0006;padding:10px 12px;color:#1b1b2a}
+.mapw.lockw{filter:grayscale(.85) brightness(.85)}
+.mwh{display:flex;align-items:center;gap:10px}.mwh h3{margin:0;font-size:21px;background:#fffaf0;display:inline-block;padding:2px 8px;border:3px solid var(--line)}.mwh small{display:block;font-size:14px;font-weight:700;background:#fffaf0d9;padding:3px 6px;margin-top:4px;border:2px solid var(--line)}
+.mwe{font-size:40px;line-height:1}.mwc{margin-left:auto;font-weight:900;font-size:18px;background:#fffaf0;border:3px solid var(--line);padding:2px 8px}
+.mwz{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.mwz span{display:inline-flex;align-items:center;gap:3px;background:#fffaf0;border:2px solid var(--line);padding:1px 6px 1px 2px;font-size:13px;font-weight:800}.mwz img{width:28px;height:28px;image-rendering:pixelated}
+.mpath{display:flex;align-items:center;gap:0;flex-wrap:nowrap;overflow-x:auto;padding:4px 2px}
+.mlink{flex:1 1 14px;min-width:10px;height:6px;background:repeating-linear-gradient(90deg,#1b1b2a 0 6px,transparent 6px 10px)}
+.mnode{flex:0 0 auto;width:86px;min-height:66px;border:4px solid var(--line);background:#fffaf0;font-weight:900;font-size:18px;padding:4px 2px;box-shadow:3px 3px 0 #0006;line-height:1.15}
+.mnode small{display:block;font-size:13px}.mnode.clr{background:#d9f7e3}.mnode.op{background:#ffe066}.mnode.lk{background:#c9c9c9;color:#555;box-shadow:none}
+.mnode.boss{border-color:#9b1030;width:96px}.mnode.cur{animation:askpulse 1.1s ease-in-out infinite;outline:4px solid #fff;outline-offset:-9px}
+@media (max-width:600px){.mnode{width:58px;min-height:56px;font-size:15px}.mnode.boss{width:64px}.mnode small{font-size:11px}.mwe{font-size:30px}.mwh h3{font-size:17px}}
 </style>
 </head>
 <body>
@@ -315,7 +338,7 @@ input.story{width:100%;font:inherit;font-size:18px;padding:10px;border:3px solid
   <p id="famLine" class="famline"></p>
   <div class="kids" id="kids"></div>
   <p id="titleWeek" style="color:#d8f5e0;font-weight:800;font-size:17px;margin:0 0 8px"></p>
-  <div class="trow"><button class="pbtn sun" data-go="levels" style="font-size:26px;padding:14px 34px">▶ 開始闖關</button></div>
+  <div class="trow"><button class="pbtn pink mapbtn" data-go="map" style="font-size:26px;padding:14px 30px">🗺️ 冒險地圖</button><button class="pbtn sun" data-go="levels" style="font-size:22px;padding:12px 24px">📚 單元闖關</button></div>
   <div class="trow">
     <button class="pbtn sun" data-go="net">🌐 連線對戰（各拿各的平板）</button>
     <button class="pbtn pink" data-go="team">👥 團體戰（同一台）</button>
@@ -335,7 +358,12 @@ input.story{width:100%;font:inherit;font-size:18px;padding:10px;border:3px solid
 </section>
 <section class="scr" id="scr-shop">
   <div class="top"><button class="pbtn gray" data-go="title" style="font-size:16px;padding:6px 12px">← 首頁</button><h2>🛒 種子商店</h2><span class="chip" id="shopCoins"></span></div>
+  <div class="tabs" id="shopTabs"></div>
   <div class="shop" id="shopList"></div>
+</section>
+<section class="scr" id="scr-map">
+  <div class="top"><button class="pbtn gray" data-go="title" style="font-size:16px;padding:6px 12px">← 首頁</button><h2 id="mapTitle">🗺️ 冒險地圖</h2><span class="chip" id="mapCoins"></span></div>
+  <div id="mapBody" class="mapb"></div>
 </section>
 <section class="scr" id="scr-team">
   <div class="top"><button class="pbtn gray" data-go="title" style="font-size:16px;padding:6px 12px">← 首頁</button><h2>👥 團體戰（同一台平板輪流答題）</h2></div>
@@ -360,6 +388,7 @@ input.story{width:100%;font:inherit;font-size:18px;padding:10px;border:3px solid
     <span class="hb sunv" id="sunv">☀ 0</span>
     <div id="wavebar"><i></i><span></span></div>
     <button class="hb ask" id="askbtn" data-act="ask">📝 答題</button>
+    <button class="hb bagb" id="bagbtn" data-act="bag" aria-label="道具背包">🎒</button>
     <button class="hb gowave" id="gowave" data-act="gowave">▶ 開始防守</button>
     <span class="hb" id="pausetag">⏸ 答題中，戰場已暫停</span>
     <button class="hb dzb" id="dzbtn" data-act="dzask">🛡️ 答題擋下</button>
@@ -732,7 +761,7 @@ window.SB_STUDY = {init(h){ H = h; }, open, close, semWeek, unitOpen, clockSVG, 
 /* 雙寶知識花園保衛戰（塔防＋答題複習）
    題庫與「雙寶複習冒險隊」同一份；答案、提示、解說都加密，作答後才解開
    存檔：localStorage「shuangbao-garden-save」（和寵物遊戲的存檔完全分開） */
-const GARDEN_VERSION = "3.2.0";
+const GARDEN_VERSION = "3.3.0";
 // v3：兩個家庭（家庭密碼登入，和冒險隊共用登入）。咪萌家沿用原本的花園存檔；奶哥家用自己的存檔
 const FAM = (window.SB_FAMILY && SB_FAMILY.current()) || null, FAMID = FAM ? FAM.id : "mimeng", NAIGE = FAMID === "naige";
 const SAVE_KEY = NAIGE ? "shuangbao-garden-save-naige" : "shuangbao-garden-save";
@@ -838,7 +867,7 @@ function oldNames(){ let r = {g2:"", g4:"", g6:""};
   try{ if(SV && SV.names && SV.names.g2) r.g2 = SV.names.g2; }catch(e){}
   if(FAM) for(const k of FAM.kids) if(!r[k.g]) r[k.g] = k.who;   // 還沒取名字：用「姊姊」「弟弟」
   return r; }
-function defKid(){ return {coins:0, stars:{}, wins:{}, plays:{}, losses:{}, unlock:{}, upg:{}, traits:{}, days:[], ans:0, right:0, best:0, subjWin:{}, story:[], rare:{}, kings:{}, deck:[], seen:{}}; }   // v3.1：rare 稀有植物、kings 打倒的殭屍王、deck 帶上場的植物、seen 圖鑑看過
+function defKid(){ return {coins:0, stars:{}, wins:{}, plays:{}, losses:{}, unlock:{}, upg:{}, traits:{}, days:[], ans:0, right:0, best:0, subjWin:{}, story:[], rare:{}, kings:{}, deck:[], seen:{}, items:{}, plv:{}, cos:{}, eq:{hat:"", theme:"", deco:[]}, qbag:{}, qseen:{}, qrev:[], runN:0, zseen:{}}; }   // v3.1：rare 稀有植物、kings 打倒的殭屍王、deck 帶上場的植物、seen 圖鑑看過
 function defSave(){ return {v:5, kids:{g2:defKid(), g4:defKid(), g6:defKid()}, cur:"g4", set:{easy:true, slowRead:true, sound:true}, created:Date.now(), names:{}, team:{wins:0, plays:0, roster:[]}}; }
 function loadSave(){
   let s = null; try{ s = JSON.parse(localStorage.getItem(SAVE_KEY) || "null"); }catch(e){}
@@ -850,7 +879,8 @@ function loadSave(){
   s.set = Object.assign(defSave().set, s.set || {}); if(!GRADES.includes(s.cur)) s.cur = GRADES[0];
   s.names = s.names || {}; s.team = Object.assign({wins:0, plays:0, roster:[]}, s.team || {});
   for(const k of Object.keys(s.kids)){ const K = s.kids[k]; if(!K || typeof K !== "object") continue; for(const f of ["rare", "kings", "seen"]) if(!K[f] || typeof K[f] !== "object" || Array.isArray(K[f])) K[f] = {}; if(!Array.isArray(K.deck)) K.deck = []; }
-  if(s.v !== 5) s.v = 5; // v3.2：栗子炸彈一開始就有、固定在種子列（不佔帶上場的 12 格），所以舊存檔不用改任何進度 // v3.1：只升版本號、補上新欄位（稀有植物、殭屍王、圖鑑），不重置任何進度、金幣、星星
+  for(const k of Object.keys(s.kids)){ const K = s.kids[k]; if(!K || typeof K !== "object") continue; migrate33(K); }   // v3.3：升級變成等級（true → 1）、補上道具／造型／題目袋欄位，原本的進度全部保留
+  if(s.v !== 6) s.v = 6; // v3.2：栗子炸彈一開始就有、固定在種子列（不佔帶上場的 12 格），所以舊存檔不用改任何進度 // v3.1：只升版本號、補上新欄位（稀有植物、殭屍王、圖鑑），不重置任何進度、金幣、星星
   return s;
 }
 let SV = loadSave();
@@ -919,7 +949,7 @@ function buildSprites(){
     if(fr === 0){ R(6, 26, 5, 4, "#2a1a4a"); R(15, 26, 5, 3, "#2a1a4a"); } else { R(7, 26, 5, 3, "#2a1a4a"); R(14, 26, 5, 4, "#2a1a4a"); }
   }));
   if(typeof buildSprites31 === "function") buildSprites31();   // v3.1：新植物、撐竿跳怪、殭屍王
-  for(const k of MON_ORDER.concat(["armor_naked", "k_iron_naked"])){ if(!SPR[k]) continue; SPR[k + "_ice"] = SPR[k].map(s => tint(s, "#5ec8ff", .45)); SPR[k + "_hit"] = SPR[k].map(s => tint(s, "#ffffff", .7)); }
+  for(const k of MON_ORDER.concat(Object.keys(SPR).filter(x => /_naked$/.test(x)))){ if(!SPR[k]) continue; SPR[k + "_ice"] = SPR[k].map(s => tint(s, "#5ec8ff", .45)); SPR[k + "_hit"] = SPR[k].map(s => tint(s, "#ffffff", .7)); }
   for(const k of MON_ORDER) if(SPR[k]) SPR[k + "0"] = SPR[k][0];
   for(const k of DEF_ORDER) SPR[k + "_hit"] = tint(SPR[k], "#ffffff", .6);
   SPR.house = mk(22, 26, (P, R) => { for(let b = 0; b < 8; b++) R(10 - b, 2 + b, 2 + 2 * b, 1, "#c0392b"); R(3, 10, 16, 14, "#f5deb3"); R(8, 15, 6, 9, "#8d5a3b"); P(12, 19, "#ffd23f"); R(4, 12, 3, 3, "#7fd6ff"); R(15, 12, 3, 3, "#7fd6ff"); R(1, 24, 20, 2, "#6d4c41"); });
@@ -1059,7 +1089,7 @@ function startLevel(cid){
   if(!c || !unitOpenWk(c)){ toast("這個單元還沒開放喔"); return; }
   G = Object.assign(baseG(cid, g, c, lv, easy), {
     mult:(1 + 0.18 * (lv - 1)) * (easy ? 0.85 : 1) * (g === "g6" ? 1.4 : g === "g2" ? 0.8 : 1.25) * gardenF(k, g),
-    sun:175 + (k.upg.startSun ? 50 : 0), hearts:k.upg.guard ? 4 : 3, maxHearts:k.upg.guard ? 4 : 3,
+    sun:175 + 50 * Math.min(4, +k.upg.startSun || 0), hearts:3 + Math.min(2, +k.upg.guard || 0), maxHearts:3 + Math.min(2, +k.upg.guard || 0),
     waves:waveDefs(g, lv, 1), pool:shuffle(cardQs(cid, g)), bossName:bossOf(c, g), team:null, kingType:kingFor(cid, lv, g)});
   planDisasters();
   k.plays[cid] = (k.plays[cid] || 0) + 1;
@@ -1179,7 +1209,8 @@ function banner(html, ms, boss, local){ if(!local && G && G.net && G.net.host) n
 function puff(x, y, col, n){ if(!G) return; for(let i = 0; i < (n || 8); i++) G.fx.push({x, y, vx:(Math.random() - .5) * 70, vy:(Math.random() - .8) * 70, life:.45 + Math.random() * .3, col, s:2}); }
 const isLongQ = q => !!(q && (q.mm || q.p || q.tb));
 const slowFactor = () => 1;
-const targetable = m => !m.dead && m.x < TARGET_X;   // 走上草地才會被打（一定看得到）
+const hitOK = (m, air) => !m.dead && m.x < TARGET_X && !m.under && (!m.fly || !!air);   // v3.3：飛在天上的只有對空植物打得到；地底下的打不到
+const targetable = m => hitOK(m, false);   // 走上草地才會被打（一定看得到）
 /* 團隊技能（戰備籌碼） */
 const SKILLS = [
   {k:"meteor", n:"☄️ 流星雨", cost:3, d:"每隻怪獸 -300"},
@@ -1228,38 +1259,41 @@ function update(dt){
       p.t = D.rate; const y = rowY(r) + 14, dmg = (D.dmg || 0) * homeBonus(p.type) * boostAt(r, c);
       if(D.kind === "splash"){ const tg = ahead.reduce((a, b) => a.x < b.x ? a : b); G.shots.push({k:"lob", x:px, y, x0:px, y0:y, tx:tg.x + 10, ty:rowY(r) + 30, t:0, dur:0.9, dmg, row:r, slow:!!D.slow, pt:p.type}); }
       else if(D.kind === "laser"){ for(const m of ahead) hurt(m, dmg); G.beams.push({row:r, x:px + 8, life:.35}); }
-      else if(D.kind === "pierce"){ G.shots.push({k:"cactus", x:px + 12, y, row:r, dmg, pierce:true, hitSet:new Set()}); }
-      else { G.shots.push({k:p.type, x:px + 12, y, row:r, dmg, slow:D.kind === "slow"}); if(D.kind === "double") G.shots.push({k:p.type, x:px - 6, y:y + 5, row:r, dmg}); }
+      else if(D.kind === "pierce"){ G.shots.push({k:"cactus", x:px + 12, y, row:r, dmg, pierce:true, air:true, hitSet:new Set(), col:D.shotCol}); }
+      else { G.shots.push({k:p.type, x:px + 12, y, row:r, dmg, slow:D.kind === "slow", air:!!D.air}); if(D.kind === "double") G.shots.push({k:p.type, x:px - 6, y:y + 5, row:r, dmg}); }
     }
   }
   for(const s of G.shots){
     if(s.k === "lob"){ s.t += dt; const f = Math.min(1, s.t / s.dur); s.x = s.x0 + (s.tx - s.x0) * f; s.y = s.y0 + (s.ty - s.y0) * f - Math.sin(f * Math.PI) * 40;
-      if(f >= 1){ s.dead = true; for(const m of G.mons) if(Math.abs(m.row - s.row) <= 1 && Math.abs(m.x + 10 - s.tx) <= 40){ hurt(m, s.dmg); if(s.slow) m.slow = 3; } puff(s.tx, s.ty, s.pt === "melon" ? "#4cc35a" : s.pt === "wmelon" ? "#bfeaff" : "#ff8a65", 14); puff(s.tx, s.ty, "#2a2340", 8); }
+      if(f >= 1){ s.dead = true; const bt = DEF[s.pt] && DEF[s.pt].butter; for(const m of G.mons) if(!m.dead && !m.fly && !m.under && Math.abs(m.row - s.row) <= 1 && Math.abs(m.x + 10 - s.tx) <= 40){ hurt(m, s.dmg, !!(m.door && m.armor > 0)); if(s.slow) m.slow = 3; if(bt && Math.random() < bt) m.freeze = Math.max(m.freeze, MON[m.type].king ? .6 : 2); } puff(s.tx, s.ty, s.pt === "melon" ? "#4cc35a" : s.pt === "wmelon" ? "#bfeaff" : "#ff8a65", 14); puff(s.tx, s.ty, "#2a2340", 8); }
       continue; }
-    s.x += 170 * dt; torchShot(s);
-    if(s.x > W + 10){ s.dead = true; continue; }
-    if(s.pierce){ for(const m of G.mons) if(!m.dead && m.row === s.row && targetable(m) && !s.hitSet.has(m) && s.x >= m.x + 2 && s.x <= m.x + (m.boss ? 44 : 28)){ s.hitSet.add(m); hurt(m, s.dmg, false, true); puff(s.x, s.y, "#c8ffc8", 4); } continue; }
-    const m = G.mons.find(m => targetable(m) && m.row === s.row && s.x >= m.x + 2 && s.x <= m.x + (m.boss ? 44 : 28));
-    if(m){ s.dead = true; hurt(m, s.dmg); if(s.slow) m.slow = 3; puff(s.x, s.y, s.k === "sci" ? "#bfeaff" : s.k === "eng" ? "#c8ffc8" : "#ffe066", 5); }
+    s.x += 170 * dt * (s.dir || 1); torchShot(s);
+    if(s.x > W + 10 || s.x < OX - 30){ s.dead = true; continue; }
+    if(s.pierce){ for(const m of G.mons) if(!m.dead && m.row === s.row && hitOK(m, s.air) && !s.hitSet.has(m) && s.x >= m.x + 2 && s.x <= m.x + (m.boss || m.big ? 44 : 28)){ s.hitSet.add(m); hurt(m, s.dmg, false, true); puff(s.x, s.y, "#c8ffc8", 4); } continue; }
+    const m = G.mons.find(m => hitOK(m, s.air) && m.row === s.row && s.x >= m.x + 2 && s.x <= m.x + (m.boss || m.big ? 44 : 28));
+    if(m){ s.dead = true; hurt(m, s.dmg); if(s.knock && !m.dead && !MON[m.type].king && !m.big) m.x = Math.min(W, m.x + s.knock); if(s.slow) m.slow = 3; puff(s.x, s.y, s.k === "sci" ? "#bfeaff" : s.k === "eng" ? "#c8ffc8" : "#ffe066", 5); }
   }
   G.shots = G.shots.filter(s => !s.dead);
   // 怪獸的墨水彈（遠程攻擊）：反射盾葉擋得住
   for(const e of G.eshots){
+    if(e.lob){ eshotLob(e, dt); continue; }
+    if(e.lob){ eshotLob(e, dt); continue; }
     e.x += e.vx * dt; e.y += e.vy * dt; e.life -= dt;
     if(e.life <= 0 || e.x < OX - 10){ e.dead = true; continue; }
     const c = Math.floor((e.x - OX) / CELL), r = e.row, p = c >= 0 && c < COLS ? G.plants[r][c] : null;
-    if(p && Math.abs(e.x - (colX(c) + 24)) < 10 && DEF[p.type].kind !== "spike"){ e.dead = true; const D = DEF[p.type]; puff(e.x, e.y, "#2a2340", 8); plantHurt(r, c, e.dmg * (D.kind === "shield" ? 0.25 : 1)); }
+    if(p && Math.abs(e.x - (colX(c) + 24)) < 10 && !DEF[p.type].ground){ e.dead = true; const D = DEF[p.type]; puff(e.x, e.y, "#2a2340", 8); plantHurt(r, c, e.dmg * (D.kind === "shield" ? (D.reflect ? 0.1 : 0.25) : 1)); if(D.reflect) reflectShot(e, r, c); }
   }
   G.eshots = G.eshots.filter(e => !e.dead);
   for(const b of G.beams) b.life -= dt; G.beams = G.beams.filter(b => b.life > 0);
   for(const m of G.mons){
     if(m.dead) continue;
-    m.hit = Math.max(0, m.hit - dt); m.slow = Math.max(0, m.slow - dt); m.freeze = Math.max(0, m.freeze - dt);
+    m.hit = Math.max(0, m.hit - dt); m.slow = Math.max(0, m.slow - dt); m.freeze = Math.max(0, m.freeze - dt); if(m.honey > 0) m.honey = Math.max(0, m.honey - dt); if(m.honey > 0) m.honey = Math.max(0, m.honey - dt);
     if(m.freeze > 0) continue;
     m.ft += dt * (m.slow ? .5 : 1);
     if(m.ft > .35){ m.ft = 0; m.fr ^= 1; }
     const c = Math.floor((m.x + 6 - OX) / CELL); let p = c >= 0 && c < COLS ? G.plants[m.row][c] : null;
-    if(p && DEF[p.type].kind === "spike") p = null;   // 地刺草：踩過去，咬不到
+    if(p && DEF[p.type].ground) p = null;   // 地刺草、蜂蜜陷阱：踩過去，咬不到
+    if(m.fly || m.under) p = null;          // v3.3：飛在天上、鑽在地底：不會咬植物
     if(monSpecial(m, dt, p, c)){ if(m.x < OX - 14) m.x = OX - 13; continue; }
     // 遠程：前面射程內有植物就停下來丟墨水
     let shooting = false;
@@ -1275,18 +1309,18 @@ function update(dt){
             if(found) break; }
           if(found){ row = found.rr; tx = colX(found.cc) + 24; }
           const sy = rowY(m.row) + 18, ty = rowY(row) + 22, dist = Math.max(30, m.x - tx), tt = dist / 150;
-          G.eshots.push({x:m.x - 2, y:sy, vx:-(m.x - 2 - tx) / tt, vy:(ty - sy) / tt, row, dmg:M.shot * (1 + 0.05 * (m.lvl - 1)), life:tt + 0.2});
+          G.eshots.push({x:m.x - 2, y:sy, vx:-(m.x - 2 - tx) / tt, vy:(ty - sy) / tt, row, dmg:M.shot * (1 + 0.05 * (m.lvl - 1)), life:tt + 0.2, src:m.id});
           puff(m.x, sy, "#6a5aa0", 4); } }
     }
     if(p){ m.eat = true; plantHurt(m.row, c, m.dps * dt * (m.slow ? .5 : 1)); }
     else if(shooting){ m.eat = false; }
-    else { m.eat = false; m.x -= m.sp * CELL * dt * (m.slow ? 0.5 : 1) * (m.charge > 0 ? 3.2 : 1); }
+    else { m.eat = false; m.x -= m.sp * CELL * dt * (m.slow ? 0.5 : 1) * (m.charge > 0 ? 3.2 : 1) * (m.honey > 0 ? 0.35 : 1); }
     if(m.type === "boss"){ m.summon -= dt; if(m.summon <= 0){ m.summon = 10; const rr = Math.max(0, Math.min(ROWS - 1, m.row + (Math.random() < .5 ? -1 : 1))); G.mons.push(newMon(Math.random() < .3 ? "armor" : "basic", rr, m.x + 12)); puff(m.x + 12, rowY(rr) + 24, "#a97ff0", 12); } }
     if(m.x < DANGER_X && !G.warned[m.row]){ G.warned[m.row] = 1; toast(`⚠️ 第 ${m.row + 1} 路有怪獸靠近家了！快守住！`, 2200); }
     if(m.x < OX - 14){
       if(m.boss && G.guards[m.row]) hurt(m, 99999, true);   // 書本守衛擋下殭屍王＝打倒
       m.dead = true;
-      if(G.guards[m.row]){ G.guards[m.row] = 0; G.guardFx.push({row:m.row, x:OX - 24}); toast("📘 書本守衛出動，清掉這一排！"); }
+      if(G.guards[m.row]){ G.guards[m.row]--; G.guardFx.push({row:m.row, x:OX - 24}); toast("📘 書本守衛出動，清掉這一排！"); }
       else { G.hearts--; G.lostHeart = true; sfx.bad(); toast("💔 怪獸闖進花園了！"); hud(); if(G.hearts <= 0){ loseLevel(); return; } }
     }
   }
@@ -1313,11 +1347,13 @@ function credit(n, who){
 
 function draw(){
   ctx.imageSmoothingEnabled = false;
-  ctx.fillStyle = "#8bd3ff"; ctx.fillRect(0, 0, W, OY);
-  ctx.fillStyle = "#e6f6ff"; for(let i = 0; i < 5; i++){ const x = (i * 113 + (G ? G.t * 5 : 0)) % (W + 40) - 40; ctx.fillRect(x, 5 + (i % 2) * 7, 24, 4); ctx.fillRect(x + 5, 3 + (i % 2) * 7, 12, 2); }
-  ctx.fillStyle = "#4a8a32"; ctx.fillRect(0, OY, OX, ROWS * CELL);
-  for(let r = 0; r < ROWS; r++) for(let c = 0; c < COLS; c++){ ctx.fillStyle = (r + c) % 2 ? "#6fbf4a" : "#5cae3c"; ctx.fillRect(colX(c), rowY(r), CELL, CELL); ctx.fillStyle = "#0000000d"; ctx.fillRect(colX(c) + 6 + ((r * 7 + c * 13) % 30), rowY(r) + 8 + ((r * 11 + c * 5) % 30), 2, 3); }
-  ctx.fillStyle = "#3d7a2a"; ctx.fillRect(FIELD_R, OY, W - FIELD_R, ROWS * CELL);
+  const TH = gTheme();
+  ctx.fillStyle = TH.sky; ctx.fillRect(0, 0, W, OY);
+  ctx.fillStyle = TH.cloud; for(let i = 0; i < 5; i++){ const x = (i * 113 + (G ? G.t * 5 : 0)) % (W + 40) - 40; ctx.fillRect(x, 5 + (i % 2) * 7, 24, 4); ctx.fillRect(x + 5, 3 + (i % 2) * 7, 12, 2); }
+  ctx.fillStyle = TH.side; ctx.fillRect(0, OY, OX, ROWS * CELL);
+  for(let r = 0; r < ROWS; r++) for(let c = 0; c < COLS; c++){ ctx.fillStyle = TH.cell ? TH.cell(r, c) : (r + c) % 2 ? TH.a : TH.b; ctx.fillRect(colX(c), rowY(r), CELL, CELL); ctx.fillStyle = "#0000000d"; ctx.fillRect(colX(c) + 6 + ((r * 7 + c * 13) % 30), rowY(r) + 8 + ((r * 11 + c * 5) % 30), 2, 3); }
+  ctx.fillStyle = TH.edge; ctx.fillRect(FIELD_R, OY, W - FIELD_R, ROWS * CELL);
+  if(G) drawDeco33();
   ctx.fillStyle = "#6d4c41"; ctx.fillRect(0, OY + ROWS * CELL, W, H - OY - ROWS * CELL);
   if(!G) return;
   if(G.team && G.team.split){ for(const p of G.team.players) for(const r of p.rows){ ctx.fillStyle = p.color; ctx.globalAlpha = G.team.players[G.team.planter] === p && (G.phase === "prep" || G.sel) ? .28 : .12; ctx.fillRect(OX, rowY(r), COLS * CELL, CELL); ctx.globalAlpha = 1; ctx.fillRect(OX - 6, rowY(r) + 2, 4, CELL - 4); } }
@@ -1350,12 +1386,14 @@ function draw(){
   for(const b of G.beams){ ctx.fillStyle = `rgba(255,243,160,${Math.min(1, b.life * 3)})`; ctx.fillRect(b.x, rowY(b.row) + 14, W - b.x, 6); ctx.fillStyle = `rgba(255,255,255,${Math.min(1, b.life * 3)})`; ctx.fillRect(b.x, rowY(b.row) + 16, W - b.x, 2); }
   const ms = G.mons.slice().sort((a, b) => a.row - b.row);
   for(const m of ms){
-    const kind = (m.type === "armor" || m.type === "k_iron") && m.armor <= 0 ? m.type + "_naked" : m.type;
+    if(m.under){ drawUnder33(m, visT); continue; }
+    const kind = SPR[m.type + "_naked"] && m.armor <= 0 ? m.type + "_naked" : m.type === "balloon" && !m.fly ? "balloon_naked" : m.type;
     const base = m.hit > 0 && !calm ? kind + "_hit" : (m.slow || m.freeze) ? kind + "_ice" : kind, s = SPR[base][m.eat ? (Math.floor(visT * 6) % 2) : m.fr];
-    const sc = 2, w = s.width * sc, h = s.height * sc, y = rowY(m.row) + CELL - h + (m.boss ? 8 : 2), x = Math.round(m.x - (m.boss ? 6 : 0));
-    ctx.drawImage(s, x, Math.round(y), w, h);
+    const bg = m.boss || m.big, sc = 2, w = s.width * sc, h = s.height * sc, y = rowY(m.row) + CELL - h + (bg ? 8 : 2) - (m.fly ? 14 : 0), x = Math.round(m.x - (bg ? 6 : 0));
+    if(m.dir > 0){ ctx.save(); ctx.translate(x + w, Math.round(y)); ctx.scale(-1, 1); ctx.drawImage(s, 0, 0, w, h); ctx.restore(); } else ctx.drawImage(s, x, Math.round(y), w, h);
+    if(m.fly){ ctx.fillStyle = "#0003"; ctx.fillRect(x + 6, rowY(m.row) + CELL - 6, w - 12, 4); }
     if(m.freeze > 0){ ctx.fillStyle = "rgba(190,235,255,.45)"; ctx.fillRect(x, Math.round(y), w, h); }
-    const bw = m.boss ? 52 : 28, bx = x + 2;
+    const bw = bg ? 52 : 28, bx = x + 2;
     if(m.hp < m.max || m.boss || m.armorMax){ ctx.fillStyle = "#222"; ctx.fillRect(bx, y - 6, bw, 5); ctx.fillStyle = m.boss ? "#e5484d" : "#ff7a59"; ctx.fillRect(bx + 1, y - 5, (bw - 2) * Math.max(0, m.hp / m.max), 3);
       if(m.armor > 0){ ctx.fillStyle = "#ffd23f"; ctx.fillRect(bx + 1, y - 5, (bw - 2) * Math.max(0, m.armor / m.armorMax), 3); } }
     ctx.font = "bold 9px monospace"; ctx.fillStyle = "#1b1b2a"; ctx.fillRect(bx, y - 16, 26, 10); ctx.fillStyle = m.lvl >= 5 ? "#ff9f7a" : "#fffaf0"; ctx.fillText(`Lv${m.lvl}`, bx + 2, y - 8);
@@ -1367,7 +1405,7 @@ function draw(){
     ctx.fillStyle = "#1b1b2a"; ctx.fillRect(s.x - 4, s.y - 4, 9, 9); ctx.fillStyle = col; ctx.fillRect(s.x - 3, s.y - 3, 7, 7); ctx.fillStyle = "#fff"; ctx.fillRect(s.x - 2, s.y - 2, 2, 2);
   }
   draw31Over(visT);
-  for(const e of G.eshots) ctx.drawImage(SPR.ink, Math.round(e.x - 7), Math.round(e.y - 7), 14, 14);
+  for(const e of G.eshots){ const es = SPR[e.spr || "ink"] || SPR.ink; ctx.drawImage(es, Math.round(e.x - 7), Math.round(e.y - 7), 14, 14); }
   for(const f of G.fx){ if(f.txt){ ctx.font = "bold 11px monospace"; ctx.fillStyle = "#1b1b2a"; ctx.fillText(f.txt, f.x - 9, f.y + 1); ctx.fillStyle = f.col; ctx.fillText(f.txt, f.x - 10, f.y); continue; } ctx.fillStyle = f.col; ctx.fillRect(Math.round(f.x), Math.round(f.y), f.s, f.s); }
   ctx.font = "bold 12px monospace"; ctx.fillStyle = "#1b1b2a";
   const lab = G.phase === "quiz" ? `準備答題 ${G.quizGoal - G.quizLeft + (G.qs && G.qs.done ? 0 : 1)}/${G.quizGoal}` : G.phase === "prep" ? "種植物，按「開始防守」" : `第 ${G.wave + 1}/${G.waves.length} 波`;
@@ -1639,9 +1677,9 @@ function netWrite(force){
   if(!G || !G.net || !G.net.host || !NET.code) return;
   const now = netNow(); if(!force && now - NET.lastW < 600) return; NET.lastW = now;
   let pl = ""; for(let r = 0; r < ROWS; r++) for(let c = 0; c < COLS; c++){ const p = G.plants[r][c]; if(!p) continue;
-    pl += `${r}${c}${DEF_ORDER.indexOf(p.type).toString(36)}${Math.max(0, Math.min(35, Math.round(p.hp / p.max * 35))).toString(36)}${Math.max(0, Math.min(9, (p.own | 0) + 1))}${p.arm > 0 ? 1 : 0}`; }
+    pl += `${r}${c}${PCH33[DEF_ORDER.indexOf(p.type)]}${Math.max(0, Math.min(35, Math.round(p.hp / p.max * 35))).toString(36)}${Math.max(0, Math.min(9, (p.own | 0) + 1))}${p.arm > 0 ? 1 : 0}`; }
   const ms = G.mons.filter(m => !m.dead).map(m => [m.id.toString(36), MON_ORDER.indexOf(m.type), m.row, Math.round(m.x), Math.max(0, Math.round(m.hp / m.max * 99)), m.armorMax ? Math.max(0, Math.round(m.armor / m.armorMax * 99)) : -1,
-    (m.freeze > 0 ? "f" : "") + (m.slow > 0 ? "s" : "") + (m.eat ? "e" : "") + (m.hit > 0 ? "h" : "") || "-", m.lvl].join("."));
+    (m.freeze > 0 ? "f" : "") + (m.slow > 0 ? "s" : "") + (m.eat ? "e" : "") + (m.hit > 0 ? "h" : "") + (m.fly ? "a" : "") + (m.under ? "u" : "") + (m.dir > 0 ? "d" : "") || "-", m.lvl].join("."));
   const es = G.eshots.slice(0, 30).map(e => [e.x, e.y, e.vx, e.vy].map(v => Math.round(v)).join("."));
   const cur = G.wave >= 0 && G.waves[G.wave] ? G.waves[G.wave].length : 1;
   const x31 = netEnc31();
@@ -1650,7 +1688,7 @@ function netWrite(force){
     updatedAt:now, createdBy:NET.fb.uid, v:9}).catch(netErr);
 }
 /* 其他平板：照收到的戰場畫面顯示（怪獸位置會平滑補間） */
-function monView(type){ const M = MON[type] || MON.basic; return {id:0, type, row:0, x:0, hp:100, max:100, armor:0, armorMax:M.armor ? 1 : 0, sp:M.sp, dps:M.dps, slow:0, freeze:0, hit:0, eat:false, fr:0, ft:Math.random() * .3, boss:type === "boss" || !!M.king, ranged:!!M.range, lvl:1, v:0}; }
+function monView(type){ const M = MON[type] || MON.basic; return {id:0, type, row:0, x:0, hp:100, max:100, armor:0, armorMax:M.armor ? 1 : 0, sp:M.sp, dps:M.dps, slow:0, freeze:0, hit:0, eat:false, fr:0, ft:Math.random() * .3, boss:type === "boss" || !!M.king, big:!!M.big, ranged:!!M.range, lvl:1, v:0}; }
 function netApplyField(d){
   if(!G || !G.net || !G.net.guest) return;
   const h = d.hp || {}, now = performance.now(); G.net.lastRx = Date.now(); G.net.staleWarned = false;
@@ -1660,7 +1698,7 @@ function netApplyField(d){
   G.waves = Array.from({length:h.nw || 4}, (_, i) => i === G.wave ? Array(h.wl || 1).fill("x") : []); G.spawnQ = Array(h.ws || 0).fill(0);
   G.guards = String(h.gd || "11111").split("").map(Number);
   const s = (d.pets && d.pets.p) || "", np = Array.from({length:ROWS}, () => Array(COLS).fill(null));
-  for(let i = 0; i + 6 <= s.length; i += 6){ const r = +s[i], c = +s[i + 1], type = DEF_ORDER[parseInt(s[i + 2], 36)], hpP = parseInt(s[i + 3], 36) / 35, own = +s[i + 4] - 1, arm = s[i + 5] === "1";
+  for(let i = 0; i + 6 <= s.length; i += 6){ const r = +s[i], c = +s[i + 1], type = DEF_ORDER[PCH33.indexOf(s[i + 2])], hpP = parseInt(s[i + 3], 36) / 35, own = +s[i + 4] - 1, arm = s[i + 5] === "1";
     const D = DEF[type]; if(!D || r >= ROWS || c >= COLS) continue; const old = G.plants[r][c], same = old && old.type === type && !old.ghost;
     const max = same ? old.max : D.hp * (D.kind === "wall" ? homeBonus(type) : 1), p = same ? old : {type, t:Math.random(), hit:0, bob:Math.random() * 6};
     if(same && hpP * max < old.hp - 1) p.hit = .15; p.hp = hpP * max; p.max = max; p.own = own; p.arm = arm ? (p.arm > 0 ? p.arm : D.arm || 1) : 0; p.ghost = 0; np[r][c] = p; }
@@ -1673,7 +1711,7 @@ function netApplyField(d){
     else { const dtt = (now - m.lt) / 1000; if(dtt > 0.05) m.v = Math.min(0, Math.max(-90, (+x - m.sx) / dtt)); m.lt = now; m.tx = +x; m.sx = +x; m.row = +row; }
     const nh = +hp; if(nh < m.hp - 0.5) m.hit = .12; m.hp = nh; m.max = 99; if(m.armorMax) m.armor = Math.max(0, +ar);
     if(m.armorMax) m.armorMax = 99;
-    m.freeze = fl.includes("f") ? 1 : 0; m.slow = fl.includes("s") ? 1 : 0; m.eat = fl.includes("e"); m.lvl = +lvl || 1; }
+    m.freeze = fl.includes("f") ? 1 : 0; m.slow = fl.includes("s") ? 1 : 0; m.eat = fl.includes("e"); m.lvl = +lvl || 1; m.fly = fl.includes("a"); m.under = fl.includes("u"); m.dir = fl.includes("d") ? 1 : 0; }
   for(const m of G.mons) if(!seen.has(m.nid)){ m.dead = true; puff(m.x + 10, rowY(m.row) + 20, m.boss ? "#ffd23f" : "#9ccc65", m.boss ? 34 : 10); }
   G.mons = G.mons.filter(m => !m.dead);
   G.eshots = String((d.moves && d.moves.e) || "").split("|").filter(Boolean).map(t => { const [x, y, vx, vy] = t.split(".").map(Number); return {x, y, vx, vy, life:1.2, row:0, dmg:0}; });
@@ -1689,7 +1727,7 @@ function guestUpdate(dt){
   for(let r = 0; r < ROWS; r++) for(let c = 0; c < COLS; c++){ const p = G.plants[r][c]; if(!p) continue; p.hit = Math.max(0, p.hit - dt); p.bob += dt; if(p.ghost > 0) p.ghost = Math.max(0, p.ghost - dt);
     const D = DEF[p.type]; if(D.kind === "mine" && p.arm > 0) p.arm = Math.max(0.01, p.arm - dt);
     if(p.fly){ p.fly.t += dt * 1.4; if(p.fly.t >= 1) p.fly = null; }
-    if(G.phase !== "wave" || !["shoot", "slow", "double", "pierce", "splash", "laser", "quad", "star", "rainbow", "breath", "chain"].includes(D.kind)) continue;
+    if(G.phase !== "wave" || !["shoot", "slow", "double", "pierce", "splash", "laser", "quad", "star", "rainbow", "breath", "chain", "aa", "back", "cannon", "fort"].includes(D.kind)) continue;
     const px = colX(c) + 24, ahead = G.mons.filter(m => m.row === r && m.x > px - 16 && m.x < TARGET_X); p.t -= dt;
     if(ahead.length && p.t <= 0){ p.t = D.rate; const y = rowY(r) + 14;
       if(D.kind === "laser") G.beams.push({row:r, x:px + 8, life:.35});
@@ -1826,7 +1864,7 @@ Object.assign(DEF, {
   anchor: {n:"定根藤",     sub:"", el:"🪢", cost:75,  cd:18, hp:500, kind:"anchor", d:"抓住周圍 3×3 的植物：龍捲風吹不走、地震震不亂。", price:0, need:11},
   melon:  {n:"西瓜投手",   sub:"", el:"🍉", cost:175, cd:10, hp:300, kind:"splash", rate:3.2, dmg:75, d:"丟大西瓜，炸到一整片，傷害很高。", price:0, need:12},
   garlic: {n:"大蒜擋路",   sub:"", el:"🧄", cost:50,  cd:10, hp:450, kind:"divert", d:"怪獸咬一口就被嗆到，換到隔壁那一路。", price:0, need:13},
-  spike:  {n:"地刺草",     sub:"", el:"🦔", cost:100, cd:10, hp:400, kind:"spike", dmg:45, d:"鋪在地上，怪獸走過去一直被刺，而且咬不到它。", price:0, need:14},
+  spike:  {n:"地刺草",     sub:"", el:"🦔", cost:100, cd:10, hp:400, kind:"spike", ground:1, dmg:45, d:"鋪在地上，怪獸走過去一直被刺，而且咬不到它。", price:0, need:14},
   chomp:  {n:"大嘴花",     sub:"", el:"🦷", cost:150, cd:14, hp:400, kind:"chomp", d:"一口吞掉面前的怪獸！要嚼 12 秒才能再吃（殭屍王只能咬一大口）。", price:0, need:15},
   magnet: {n:"磁鐵菇",     sub:"", el:"🧲", cost:100, cd:12, hp:300, kind:"magnet", rate:7, d:"每 7 秒把附近怪獸的鐵頭盔吸走。", price:0, need:16},
   torch:  {n:"火炬樹樁",   sub:"", el:"🪵", cost:175, cd:12, hp:500, kind:"torch", d:"子彈穿過火炬會變成火球，傷害加倍。種在射手前面！", price:0, need:17},
@@ -1958,10 +1996,10 @@ function plantTick31(p, D, r, c, dt){
     case "cherry": p.t -= dt; if(p.t <= 0){ for(const m of G.mons) if(!m.dead && Math.abs(m.row - r) <= 1 && Math.abs(m.x + 10 - px) <= CELL * 1.5) hurt(m, D.dmg, true);
         puff(px, rowY(r) + 26, "#e5484d", 34); puff(px, rowY(r) + 26, "#ffb000", 20); G.shake = .35; sfx.boss(); G.plants[r][c] = null; } return true;
     case "fan": p.t -= dt; if(p.t <= 0) G.plants[r][c] = null; return true;
-    case "spike": { p.t -= dt; if(p.t <= 0){ p.t = 0.5; for(const m of G.mons) if(!m.dead && m.row === r && targetable(m) && m.x + 14 > px - 24 && m.x + 6 < px + 24){ hurt(m, D.dmg * 0.5); G.fx.push({x:m.x + 8, y:rowY(r) + 40, vx:0, vy:-30, life:.3, col:"#e8e8e8", s:2}); } } return true; }
+    case "spike": { p.t -= dt; if(p.t <= 0){ p.t = 0.5; for(const m of G.mons) if(!m.dead && m.row === r && (targetable(m) || (m.under && m.x < TARGET_X)) && m.x + 14 > px - 24 && m.x + 6 < px + 24){ hurt(m, D.dmg * 0.5); G.fx.push({x:m.x + 8, y:rowY(r) + 40, vx:0, vy:-30, life:.3, col:"#e8e8e8", s:2}); } } return true; }
     case "chomp": { if(p.chew > 0){ p.chew = Math.max(0, p.chew - dt); return true; }
       const m = G.mons.find(m => !m.dead && m.row === r && targetable(m) && m.x > px - 20 && m.x < px + CELL * 1.2);
-      if(m){ if(MON[m.type].king || m.boss) hurt(m, 500, true); else hurt(m, 99999, true); p.chew = 12; puff(px + 12, rowY(r) + 20, "#b45ad0", 14); }
+      if(m){ if(MON[m.type].king || m.boss || m.big) hurt(m, 500, true); else hurt(m, 99999, true); p.chew = 12; puff(px + 12, rowY(r) + 20, "#b45ad0", 14); }
       return true; }
     case "magnet": { p.t -= dt; if(p.t > 0) return true;
       const m = G.mons.find(m => !m.dead && m.armor > 0 && Math.abs(m.row - r) <= 1 && Math.abs(m.x - px) < CELL * 3.5 && targetable(m));
@@ -1973,7 +2011,7 @@ function plantTick31(p, D, r, c, dt){
     case "breath": { p.t -= dt; if(p.t > 0) return true; const hit = G.mons.filter(m => !m.dead && m.row === r && targetable(m) && m.x > px - 16 && m.x < px + CELL * 3.2);
       if(!hit.length) return true; p.t = D.rate; const dmg = D.dmg * boostAt(r, c); for(const m of hit) hurt(m, dmg);
       for(let i = 0; i < 16; i++) G.fx.push({x:px + 10 + rnd(CELL * 3), y:rowY(r) + 14 + rnd(16), vx:40, vy:-20, life:.4, col:i % 2 ? "#ff8a00" : "#ffd23f", s:3}); return true; }
-    case "chain": { p.t -= dt; if(p.t > 0) return true; const list = G.mons.filter(m => !m.dead && targetable(m)).sort((a, b) => Math.hypot(a.x - px, rowY(a.row) - rowY(r)) - Math.hypot(b.x - px, rowY(b.row) - rowY(r))).slice(0, 4);
+    case "chain": { p.t -= dt; if(p.t > 0) return true; const list = G.mons.filter(m => !m.dead && hitOK(m, true)).sort((a, b) => Math.hypot(a.x - px, rowY(a.row) - rowY(r)) - Math.hypot(b.x - px, rowY(b.row) - rowY(r))).slice(0, 4);
       if(!list.length) return true; p.t = D.rate; const dmg = D.dmg * boostAt(r, c); const pts = [[px, rowY(r) + 10]];
       for(const m of list){ hurt(m, dmg); pts.push([m.x + 10, rowY(m.row) + 20]); } G.zaps = (G.zaps || []).concat([{pts, life:.3}]); return true; }
     case "boost": { p.t -= dt; if(p.t <= 0){ p.t = D.rate; addSun(D.gain, G.team ? G.team.players[Math.max(0, p.own)] : null); G.fx.push({x:px, y:rowY(r) + 8, vx:0, vy:-26, life:1, col:"#9fe8ff", s:4, txt:"+" + D.gain}); } return true; }
@@ -1981,8 +2019,8 @@ function plantTick31(p, D, r, c, dt){
       const ahead = G.mons.some(m => !m.dead && m.row === r && m.x > px - 16 && targetable(m)); p.t -= dt;
       if(ahead && p.t <= 0){ p.t = D.rate; const fx = Math.random(); G.shots.push({k:"rb", x:px + 12, y:rowY(r) + 14, row:r, dmg:D.dmg * boostAt(r, c) * (fx < .4 ? 2 : 1), slow:fx >= .4 && fx < .7, col:["#e5484d", "#ff8a00", "#ffd23f", "#4cc35a", "#38b6ff", "#8e5ad6"][rnd(6)]}); }
       return true; }
-    case "star": { const ahead = G.mons.some(m => !m.dead && Math.abs(m.row - r) <= 1 && m.x > px - 16 && targetable(m)); p.t -= dt;
-      if(ahead && p.t <= 0){ p.t = D.rate; const dmg = D.dmg * boostAt(r, c); for(const rr of [r - 1, r, r + 1]) if(rr >= 0 && rr < ROWS) G.shots.push({k:"star", x:px + 10, y:rowY(rr) + 14, row:rr, dmg}); }
+    case "star": { const ahead = G.mons.some(m => !m.dead && Math.abs(m.row - r) <= 1 && m.x > px - 16 && hitOK(m, true)); p.t -= dt;
+      if(ahead && p.t <= 0){ p.t = D.rate; const dmg = D.dmg * boostAt(r, c); for(const rr of [r - 1, r, r + 1]) if(rr >= 0 && rr < ROWS) G.shots.push({k:"star", x:px + 10, y:rowY(rr) + 14, row:rr, dmg, air:true, fire:!!D.fire}); }
       return true; }
     case "quad": { const ahead = G.mons.some(m => !m.dead && m.row === r && m.x > px - 16 && targetable(m)); p.t -= dt;
       if(ahead && p.t <= 0){ p.t = D.rate; const dmg = D.dmg * boostAt(r, c); for(let i = 0; i < 4; i++) G.shots.push({k:"gat", x:px + 12 - i * 11, y:rowY(r) + 14 + (i % 2) * 3, row:r, dmg}); }
@@ -2207,7 +2245,7 @@ function kingReward(K, ktype){
   const sig = KING_SIG[ktype], out = [];
   if(sig && !K.rare[sig]){ K.rare[sig] = 1; out.push(sig); }
   else { const left = RARES.filter(d => !K.rare[d]); if(left.length && Math.random() < .4){ const d = left[rnd(left.length)]; K.rare[d] = 1; out.push(d); } else { K.coins += 20; } }
-  for(const d of out) if(Array.isArray(K.deck) && K.deck.length && K.deck.length < 12 && !K.deck.includes(d)) K.deck.push(d);
+  for(const d of out) if(Array.isArray(K.deck) && K.deck.length && K.deck.length < deckMax(K) && !K.deck.includes(d)) K.deck.push(d);
   return out;
 }
 const plantTag = d => `<span class="unlp"><img src="${sprURL(d, 40)}" alt="">${DEF[d].rare ? "🌟" : ""}${esc(DEF[d].n)}</span>`;
@@ -2233,7 +2271,7 @@ function renderDex(){
   $("dexTabs").innerHTML = [["plants", `🌱 植物 ${own.length}/${DEX_ORDER.length}`], ["kings", "👑 殭屍王"], ["dz", "⚠️ 災害"]].map(([t, n]) => `<button class="${dexTab === t ? "on" : ""}" data-dextab="${t}">${n}</button>`).join("");
   let h = "";
   if(dexTab === "plants"){
-    h = `<p class="lvnote">🌱 每過關 1 次就多一種植物（任何單元、團體戰、連線都算）；打敗👑殭屍王會掉落🌟稀有植物。現在累積過關 <b>${clears(k)}</b> 次。<br>⭐ 按「帶上場」挑最多 12 種放進種子列（都不挑＝全部帶）。現在帶 ${deck.filter(d => own.includes(d)).length || "全部"} 種。</p>`;
+    h = `<p class="lvnote">🌱 每過關 1 次就多一種植物（任何單元、團體戰、連線都算）；打敗👑殭屍王會掉落🌟稀有植物。現在累積過關 <b>${clears(k)}</b> 次。<br>⭐ 按「帶上場」挑最多 <b>${deckMax(k)}</b> 種放進種子列（都不挑＝全部帶）。<small>${deckRuleTxt(k)}</small>現在帶 ${deck.filter(d => own.includes(d)).length || "全部"} 種。</p>`;
     h += `<div class="dex">${DEX_ORDER.map((d, i) => { const D = DEF[d], has = own.includes(d), isNew = has && !(k.seen || {})[d] && !!(D.need || D.rare || D.price), st = [`☀${D.cost}`, `❤${D.hp}`];
       if(D.dmg) st.push(`⚔${D.dmg}${D.rate ? "/" + D.rate + "秒" : ""}`); if(D.gain) st.push(`+${D.gain}☀/${D.rate}秒`);
       return `<div class="card dexc ${has ? "" : "off"} ${D.rare ? "rare" : ""}"><span class="no">No.${String(i + 1).padStart(2, "0")}</span>${isNew ? `<span class="nw">NEW</span>` : ""}
@@ -2256,7 +2294,7 @@ document.addEventListener("click", ev => {
   const b = ev.target.closest("button"); if(!b || b.disabled) return; const d = b.dataset;
   if(d.dextab){ dexTab = d.dextab; renderDex(); return; }
   if(d.deck){ const k = kid(); k.deck = Array.isArray(k.deck) ? k.deck : []; const i = k.deck.indexOf(d.deck);
-    if(i >= 0) k.deck.splice(i, 1); else { if(k.deck.length >= 12){ toast("最多帶 12 種植物上場喔"); return; } k.deck.push(d.deck); } save(); renderDex(); return; }
+    if(i >= 0) k.deck.splice(i, 1); else { if(k.deck.length >= deckMax(k)){ toast(`最多帶 ${deckMax(k)} 種植物上場喔（${deckRuleTxt(k)}）`); return; } k.deck.push(d.deck); } save(); renderDex(); return; }
   if(d.act === "dzask"){ askFor("shield"); return; }
   if(d.act === "rsask"){ askFor("rescue"); return; }
 });
@@ -2433,6 +2471,743 @@ netDec31 = function(mv, hp){ __dec31(mv, hp);
   window.__gUpd = {check};
 })();
 window.__g32 = {instantBomb, blastHits, detonate, INST_KINDS, seedList:() => seedList()};
+
+/* ===================== 花園 v3.3：11 種新殭屍、22 種新植物、帶上場 12→20 格、大種子商店、題目不重複 =====================
+   存檔不重置：升級從「有／沒有」變成等級（原本買過＝Lv.1），新增 items 道具、plv 植物等級、cos／eq 造型、qbag 題目袋 */
+const PCH33 = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";   // 連線：植物代號（前 36 個和舊版 base36 一樣）
+function migrate33(K){
+  K.upg = K.upg && typeof K.upg === "object" && !Array.isArray(K.upg) ? K.upg : {};
+  for(const x of Object.keys(K.upg)) if(K.upg[x] === true) K.upg[x] = 1;
+  if(!K.map33 || typeof K.map33 !== "object"){ let n = 0; for(const v of Object.values(K.wins || {})) n += +v || 0; K.map33 = {mig:Math.min(35, n)}; }
+  for(const f of ["items", "plv", "cos", "qbag", "qseen", "zseen", "unlock", "rare"]) if(!K[f] || typeof K[f] !== "object" || Array.isArray(K[f])) K[f] = {};
+  if(!Array.isArray(K.qrev)) K.qrev = [];
+  if(!K.eq || typeof K.eq !== "object") K.eq = {hat:"", theme:"", deco:[]};
+  if(!Array.isArray(K.eq.deco)) K.eq.deco = []; K.runN = +K.runN || 0;
+}
+
+/* ---------- 新植物：過關解鎖（need）＋ 商店限定（price）---------- */
+Object.assign(DEF, {
+  dandel: {n:"蒲公英射手", sub:"", el:"🌬️", cost:100, cd:8,  hp:300, kind:"aa",     rate:1.3, dmg:24, air:1, need:23, price:0, d:"專打天上的！先射這一排和上下兩排飛著的氣球殭屍，沒有的話就射地上的。"},
+  backpea:{n:"回頭豌豆",   sub:"", el:"🔁", cost:125, cd:8,  hp:300, kind:"back",   rate:1.4, dmg:22, need:24, price:0, d:"前面、後面一起射！挖地殭屍從後面冒出來也打得到。"},
+  coconut:{n:"椰子大砲",   sub:"", el:"🥥", cost:175, cd:14, hp:350, kind:"cannon", rate:5,   dmg:260, need:26, price:0, d:"每 5 秒轟一顆大椰子，傷害超高，還會把殭屍撞退半格。"},
+  fume:   {n:"噴霧菇",     sub:"", el:"🍄", cost:125, cd:9,  hp:300, kind:"fume",   rate:2,   dmg:32, need:28, price:0, d:"往前噴 3 格毒霧，穿過盔甲和鐵門，直接打到殭屍。"},
+  corn:   {n:"玉米投手",   sub:"", el:"🌽", cost:100, cd:8,  hp:300, kind:"splash", rate:2.6, dmg:34, butter:.3, need:30, price:0, d:"丟玉米炸一小片（會越過鐵門）；30% 丟出奶油，把殭屍黏住 2 秒。"},
+  vortex: {n:"漩渦花",     sub:"", el:"🌀", cost:125, cd:16, hp:300, kind:"push",   rate:9,   dmg:25, need:32, price:0, d:"每 9 秒捲起漩渦，把這一排的殭屍往後推 1 格多（殭屍王、巨人推不動）。"},
+  lantern:{n:"暖暖燈籠",   sub:"", el:"🏮", cost:75,  cd:12, hp:350, kind:"warm",   rate:2,   dmg:60, need:34, price:0, d:"周圍 3×3 的植物不會被冰住、不會暈；還會燙傷附近的冰凍殭屍。"},
+  rocket: {n:"煙火花",     sub:"", el:"🎆", cost:150, cd:10, hp:300, kind:"rocket", rate:2.4, dmg:70, air:1, need:36, price:0, d:"發射會追蹤的煙火：先打全場飛在天上的，沒有就打最靠近家的殭屍（不分哪一路）。"},
+  honey:  {n:"蜂蜜陷阱",   sub:"", el:"🍯", cost:75,  cd:12, hp:500, kind:"sticky", ground:1, need:38, price:0, d:"鋪在地上，踩到的殭屍被黏住，只剩 1/3 速度，而且咬不到它。"},
+  mirror: {n:"鏡面花",     sub:"", el:"🪞", cost:100, cd:12, hp:800, kind:"shield", reflect:1, need:40, price:0, d:"像反射盾葉一樣把遠程攻擊吸過來，還會把墨水彈加倍反彈回去打殭屍！"},
+  hive:   {n:"蜂巢花",     sub:"", el:"🐝", cost:150, cd:10, hp:320, kind:"bees",   rate:2.4, dmg:20, bees:3, air:1, need:43, price:0, d:"每 2.4 秒放出 3 隻小蜜蜂，自動追著殭屍叮（天上的也追得到）。"},
+  magma:  {n:"岩漿花",     sub:"", el:"🌋", cost:150, cd:12, hp:350, kind:"burn",   rate:3.5, dmg:45, need:46, price:0, d:"把前面 3 格變成岩漿地 2.5 秒，走進去的殭屍一直被燙。"},
+  tesla:  {n:"電擊藤",     sub:"", el:"🔌", cost:150, cd:12, hp:400, kind:"aura",   rate:1,   dmg:32, air:1, need:49, price:0, d:"每秒電一次身邊一圈（周圍 3×3）的所有殭屍，天上的也電得到。"},
+  grape:  {n:"葡萄炸彈藤", sub:"", el:"🍇", cost:175, cd:16, hp:400, kind:"rebomb", rate:18,  dmg:650, need:52, price:0, d:"殭屍一靠近就炸開 3×3！不會消失，18 秒後又長出新葡萄。"},
+  chime:  {n:"風鈴草",     sub:"", el:"🎐", cost:125, cd:14, hp:300, kind:"stunrow",rate:10,  dmg:20, need:56, price:0, d:"每 10 秒叮噹一聲，把這一排所有殭屍定住 1.5 秒。"},
+  hydra:  {n:"三頭火龍花", sub:"", el:"🐲", cost:225, cd:12, hp:350, kind:"star",   fire:1, rate:1.5, dmg:34, need:60, price:0, d:"三顆頭同時往三排噴火球（天上的也打得到）。"},
+  fort:   {n:"要塞堡壘",   sub:"", el:"🏯", cost:200, cd:20, hp:3200, kind:"fort",  tall:1, rate:1.6, dmg:24, need:65, price:0, d:"超硬的城牆，還會自己射箭！撐竿跳、蹦蹦王都跳不過去。"},
+  sakura: {n:"千年櫻神",   sub:"", el:"🌸", cost:300, cd:30, hp:600, kind:"sacred", immune:1, rate:3.5, dmg:75, amt:80, need:70, price:0, d:"最強的過關植物：每 3.5 秒射出櫻花光束（整排、天上也打得到），還會幫周圍植物補血；災害傷不了它。"},
+  candy:  {n:"糖果陽光樹", sub:"", el:"🍭", cost:100, cd:10, hp:300, kind:"gen",    rate:9,   gain:40, price:800,  shop:1, d:"商店限定：每 9 秒產 40 ☀。"},
+  bear:   {n:"熊熊抱枕牆", sub:"", el:"🧸", cost:125, cd:20, hp:2600, kind:"wall",  tall:1, regen:15, price:1200, shop:1, d:"商店限定：軟綿綿超耐打，會慢慢自己補血，跳不過去。"},
+  unicorn:{n:"獨角獸花",   sub:"", el:"🦄", cost:200, cd:10, hp:350, kind:"pierce", rate:1.5, dmg:55, price:2500, shop:1, d:"商店限定：彩虹角射出穿透光，一整排都打到、打盔甲加倍，天上的也打得到。"},
+  robot:  {n:"機器人豆",   sub:"", el:"🤖", cost:225, cd:12, hp:450, kind:"bees",   rate:1.6, dmg:45, bees:2, missile:1, air:1, price:4000, shop:1, d:"商店限定：每 1.6 秒發射 2 枚追蹤飛彈，天上地上都追得到。"}
+});
+const NEW_PLANTS33 = ["dandel", "backpea", "coconut", "fume", "corn", "vortex", "lantern", "rocket", "honey", "mirror", "hive", "magma", "tesla", "grape", "chime", "hydra", "fort", "sakura", "candy", "bear", "unicorn", "robot"];
+DEF_ORDER.push(...NEW_PLANTS33);
+SHOOT_KINDS.push("aa", "back", "cannon", "fume", "push", "rocket", "bees", "burn", "aura", "stunrow", "fort", "sacred");
+Object.assign(KIND_TXT, {aa:"🎈 對空", back:"🔁 前後射", cannon:"🥥 重砲", fume:"🍄 穿甲霧", push:"🌀 推回去", warm:"🏮 防冰凍", rocket:"🎆 追蹤對空", sticky:"🍯 黏住", bees:"🐝 追蹤", burn:"🌋 岩漿地", aura:"🔌 電一圈", rebomb:"🍇 重複炸彈", stunrow:"🎐 定住整排", fort:"🏯 會射的牆", sacred:"🌸 神光"});
+DEF.cactus.d += "（v3.3：尖刺也打得到天上的氣球殭屍）"; DEF.star.d += "（天上的也打得到）";
+{
+  const need = DEF_ORDER.filter(d => DEF[d].need).sort((a, b) => DEF[a].need - DEF[b].need);
+  const order = ["soc", "math", "sci", "ibomb"].concat(need, ["chi", "eng"], DEF_ORDER.filter(d => DEF[d].shop), DEF_ORDER.filter(d => DEF[d].rare));
+  DEX_ORDER.length = 0; DEX_ORDER.push(...order.filter((d, i) => order.indexOf(d) === i));
+}
+
+/* ---------- 新殭屍 ---------- */
+Object.assign(MON, {
+  door:    {n:"鐵門殭屍",   hp:230, armor:420, door:1, sp:0.135, dps:40, coin:2, z33:1, e:"🚪", d:"拿鐵門擋住直直飛來的子彈", tip:"用「投」的（🔥墨水火山、🍉西瓜、🌽玉米）越過鐵門；🧲磁鐵菇把門吸走；🍄噴霧菇、💣炸彈直接打穿"},
+  healer:  {n:"護士殭屍",   hp:260, sp:0.13, dps:30, coin:2, z33:1, e:"💉", d:"每 4.5 秒幫附近的殭屍補血", tip:"先集中火力打倒牠！🎆煙火花、🐝蜂巢花會追著打"},
+  balloon: {n:"氣球殭屍",   hp:200, sp:0.17, dps:40, coin:2, fly:1, z33:1, e:"🎈", d:"飛在天上越過植物，一般子彈打不到", tip:"對空植物：🌵仙人掌、⭐楊桃、🌬️蒲公英射手、🎆煙火花、🐝蜂巢花、🌩️雷神竹；💣炸彈也炸得到。氣球破了就掉下來用走的"},
+  digger:  {n:"挖地殭屍",   hp:260, sp:0.14, usp:0.42, dps:50, coin:2, under:1, z33:1, e:"⛏️", d:"從地底鑽到最後面，冒出來從背後咬植物", tip:"🔁回頭豌豆往後射；🦔地刺草刺得到地底；🍠地瓜地雷、💣炸彈等牠冒出來"},
+  splitter:{n:"分裂史萊姆", hp:300, sp:0.12, dps:35, coin:2, split:1, z33:1, e:"🟢", d:"被打倒會分裂成 2 隻小搗蛋", tip:"用範圍攻擊（🍉西瓜、🌽玉米、🔌電擊藤）一起清掉"},
+  mini:    {n:"小搗蛋",     hp:90,  sp:0.3, dps:20, coin:1, z33:1, e:"👶", d:"跑很快的小殭屍（史萊姆分裂、召喚師、巨人丟出來的）", tip:"射得快的植物（🫛四連發、🐝蜂巢花）最好"},
+  runner:  {n:"鐵甲衝刺怪", hp:220, armor:260, sp:0.32, dps:45, coin:3, z33:1, e:"🏃", d:"穿盔甲衝很快，撞到第一株植物會重重一擊", tip:"最前面放🎍高高竹籬、🧸熊熊牆擋衝撞；🧲磁鐵菇吸走盔甲"},
+  catapult:{n:"投石車殭屍", hp:420, sp:0.1, dps:40, coin:3, rate:1.5, shot:75, z33:1, e:"🪨", d:"停在遠處，把石頭投到最後面的植物（盾葉擋不住）", tip:"往前打牠：🎆煙火花、🐝蜂巢、⭐楊桃、🥥椰子大砲；☂️雲朵傘可以擋 3/4"},
+  ice:     {n:"冰凍殭屍",   hp:320, sp:0.12, dps:35, coin:3, z33:1, e:"🥶", d:"吹冷風把前面的植物冰住 3 秒（不能攻擊）", tip:"🏮暖暖燈籠旁邊的植物不會被冰住，還會燙傷牠"},
+  summoner:{n:"召喚師殭屍", hp:380, sp:0.1, dps:35, coin:4, z33:1, e:"🧙", d:"揮法杖叫出小殭屍（最多 3 次）", tip:"快點打倒牠：🎆煙火花、🌩️雷神竹不分哪一路都打得到"},
+  giant:   {n:"巨人殭屍",   hp:2000, sp:0.06, dps:420, coin:8, big:1, z33:1, e:"🦍", d:"超大超耐打，一下就把植物壓扁；血剩一半會把小搗蛋丟到前面", tip:"🦷大嘴花咬一大口、🍇葡萄炸彈、🥥椰子大砲、💣炸彈；🌀漩渦花推不動牠"}
+});
+const NEW_MONS33 = ["door", "healer", "balloon", "digger", "splitter", "mini", "runner", "catapult", "ice", "summoner", "giant"];
+MON_ORDER.push(...NEW_MONS33);
+Object.assign(MON.basic, {e:"🧟", tip:"什麼植物都打得到"}); Object.assign(MON.fast, {e:"💨", tip:"❄️冰晶花讓牠變慢"}); Object.assign(MON.armor, {e:"⛑️", tip:"🌵仙人掌打盔甲加倍、🧲磁鐵菇吸走頭盔"});
+Object.assign(MON.ranged, {e:"🎯", tip:"🛡️反射盾葉、🪞鏡面花把墨水彈吸過去"}); Object.assign(MON.tank, {e:"🛢️", tip:"🍉西瓜、🎋光束竹慢慢磨"}); Object.assign(MON.jumper, {e:"🤸", tip:"🎍高高竹籬、🏯要塞堡壘跳不過去"});
+const NEWZ33 = {door:3, healer:5, balloon:7, digger:9, splitter:11, runner:13, catapult:15, ice:17, summoner:19, giant:22};
+const NEWZ33_G2 = {door:6, balloon:10, splitter:14, healer:18};
+const zAvail33 = (g, k) => { const T = g === "g2" ? NEWZ33_G2 : NEWZ33, cl = k ? clears(k) : 0; return Object.keys(T).filter(z => cl >= T[z]).sort((a, b) => T[a] - T[b]); };
+let ZOVR33 = null;   // 冒險地圖：這一關會出現的新殭屍（照世界）
+const __waveDefs32 = waveDefs;
+waveDefs = function(g, lv, nTeam){
+  const w = __waveDefs32(g, lv, nTeam), av = ZOVR33 || zAvail33(g, kid()); if(!av.length) return w;
+  const young = g === "g2", last = w.length - 1, newest = av[av.length - 1], pool = av.filter(z => z !== "giant");
+  const put = (arr, t) => arr.splice(1 + rnd(Math.max(1, arr.length - 1)), 0, t);
+  w.forEach((x, i) => {
+    let n = young ? (i === 0 ? 0 : 1) : 1 + i + (lv >= 3 ? 1 : 0); if(i === last) n = young ? 1 : 2;
+    for(let j = 0; j < n; j++) put(x, i === 0 && j === 0 && newest !== "giant" ? newest : (pool.length ? pool[rnd(pool.length)] : "basic"));
+    if(i === 1 && young) put(x, newest === "giant" ? pool[0] : newest);
+  });
+  if(!young && av.includes("giant")){ if(lv >= 2) put(w[last], "giant"); if(lv >= 4 && last >= 2) put(w[last - 1], "giant"); }
+  return w;
+};
+
+/* ---------- 像素圖 ---------- */
+function zBody33(P, R, C, fr, skin, shirt, pants, oy){
+  C(8, 6 + oy, 5, skin); R(4, 4 + oy, 3, 2, "#fff"); R(9, 4 + oy, 3, 2, "#fff"); P(4, 5 + oy, "#c0102a"); P(9, 5 + oy, "#c0102a"); R(5, 8 + oy, 6, 1, "#3b1a1a"); P(6, 9 + oy, "#fff"); P(9, 9 + oy, "#fff");
+  R(4, 11 + oy, 8, 6, shirt); R(0, 12 + oy, 5, 2, skin); R(0, 15 + oy, 4, 2, skin); R(5, 13 + oy, 2, 1, "#0003");
+  if(fr === 0){ R(4, 17 + oy, 3, 4, pants); R(9, 17 + oy, 3, 4, pants); R(10, 21 + oy, 3, 1, "#222"); R(3, 21 + oy, 4, 1, "#222"); }
+  else { R(5, 17 + oy, 3, 4, pants); R(8, 17 + oy, 3, 4, pants); R(4, 21 + oy, 4, 1, "#222"); R(8, 21 + oy, 4, 1, "#222"); }
+}
+const zomb33 = (skin, shirt, pants, extra) => [0, 1].map(fr => mk(16, 22, (P, R, C) => { zBody33(P, R, C, fr, skin, shirt, pants, 0); if(extra) extra(P, R, C, fr); }));
+function buildSprites33(){
+  SPR.dandel = mk(18, 17, (P, R, C) => { stem(R, P); for(let i = 0; i < 8; i++){ const a = i * Math.PI / 4; C(8 + Math.cos(a) * 4.8, 6 + Math.sin(a) * 4.8, 1.6, "#ffffff"); } C(8, 6, 3, "#ffe066"); eyes(P, 6, 5); R(12, 5, 5, 2, "#e8e8e8"); });
+  SPR.backpea = mk(18, 17, (P, R, C) => { stem(R, P); C(9, 6.5, 5, "#4cc35a"); C(9, 6.5, 3.8, "#8be38b"); R(13, 5, 5, 3, "#2f8f3a"); R(0, 5, 5, 3, "#2f8f3a"); eyes(P, 7, 5); R(8, 9, 3, 1, "#145a22"); });
+  SPR.coconut = mk(18, 17, (P, R, C) => { R(3, 12, 12, 5, "#8d5a3b"); R(2, 15, 14, 2, "#5d3a1a"); C(8, 7, 5.5, "#7a4b2a"); C(8, 7, 4.2, "#a0522d"); R(11, 5, 7, 4, "#5d3a1a"); R(16, 5, 2, 4, "#2a1a0a"); eyes(P, 5, 5); R(5, 1, 6, 2, "#4cc35a"); });
+  SPR.fume = mk(18, 17, (P, R, C) => { R(6, 10, 6, 7, "#efe3c8"); C(9, 6, 6, "#8e5ad6"); C(9, 5, 4.2, "#b48ae8"); for(const [a, b] of [[5, 3], [11, 2], [13, 6]]) R(a, b, 2, 2, "#fff"); R(14, 7, 4, 3, "#6a3aa8"); eyes(P, 6, 11); });
+  SPR.corn = mk(16, 18, (P, R, C) => { R(3, 6, 10, 12, "#4cc35a"); R(5, 1, 6, 14, "#ffd23f"); for(let b = 2; b < 14; b += 2) for(let a = 5; a < 11; a += 2) P(a, b, "#ffb000"); R(1, 9, 3, 8, "#2f8f3a"); R(12, 9, 3, 8, "#2f8f3a"); eyes(P, 6, 7); R(7, 11, 3, 1, "#7a4b00"); });
+  SPR.vortex = mk(18, 17, (P, R, C) => { stem(R, P); C(8, 6.5, 5.6, "#38b6ff"); C(8, 6.5, 4, "#7fd6ff"); C(8, 6.5, 2.4, "#38b6ff"); C(8, 6.5, 1, "#e8fbff"); R(2, 2, 3, 1, "#e8fbff"); R(11, 11, 3, 1, "#e8fbff"); });
+  SPR.lantern = mk(16, 18, (P, R, C) => { R(7, 0, 2, 3, "#5d3a1a"); R(4, 3, 8, 2, "#ffd23f"); C(8, 10, 5.5, "#e5484d"); C(8, 10, 3.5, "#ff8a65"); C(8, 10, 1.8, "#fff3a0"); R(4, 15, 8, 2, "#ffd23f"); eyes(P, 6, 8); });
+  SPR.rocket = mk(18, 17, (P, R, C) => { stem(R, P); R(6, 0, 6, 9, "#e5484d"); R(7, 0, 4, 2, "#fff"); R(4, 6, 2, 4, "#38b6ff"); R(12, 6, 2, 4, "#38b6ff"); for(const [a, b] of [[1, 1], [16, 2], [2, 6], [15, 8]]) P(a, b, "#ffd23f"); eyes(P, 7, 3); });
+  SPR.honey = mk(18, 12, (P, R, C) => { C(9, 7, 6, "#ffb000"); C(9, 7, 4.6, "#ffd23f"); R(4, 1, 10, 3, "#c87a00"); R(5, 0, 8, 2, "#fff3a0"); R(2, 9, 3, 3, "#ffb000"); R(13, 10, 3, 2, "#ffb000"); eyes(P, 7, 6); });
+  SPR.mirror = mk(16, 18, (P, R, C) => { R(7, 13, 2, 5, "#2f8f3a"); C(8, 7, 6.5, "#9e9e9e"); C(8, 7, 5.2, "#cfe8ff"); R(5, 3, 2, 6, "#ffffff"); R(9, 5, 1, 3, "#ffffff"); eyes(P, 5, 8); R(6, 11, 4, 1, "#455a64"); });
+  SPR.hive = mk(18, 17, (P, R, C) => { R(8, 12, 2, 5, "#2f8f3a"); C(9, 7, 6, "#c87a00"); for(let b = 3; b < 12; b += 3) R(3, b, 12, 1, "#8d5a00"); R(7, 9, 4, 3, "#3d2414"); P(2, 1, "#ffd23f"); P(15, 2, "#ffd23f"); P(16, 1, "#222"); eyes(P, 6, 5); });
+  SPR.magma = mk(18, 17, (P, R, C) => { for(let b = 0; b < 8; b++) R(3 + (b >> 2), 9 + b, 12 - 2 * (b >> 2), 1, "#5d4037"); C(9, 6, 5, "#e5484d"); C(9, 5, 3.4, "#ff8a00"); C(9, 4, 1.6, "#ffd23f"); R(14, 6, 4, 2, "#ff6a00"); eyes(P, 6, 11); });
+  SPR.tesla = mk(18, 17, (P, R, C) => { stem(R, P); C(8, 6, 5, "#2a2340"); C(8, 6, 3.6, "#c9a7ff"); R(7, 2, 2, 8, "#fff3a0"); R(5, 5, 6, 1, "#fff3a0"); P(1, 2, "#fff3a0"); P(15, 1, "#fff3a0"); P(16, 9, "#fff3a0"); });
+  SPR.grape = mk(18, 17, (P, R, C) => { R(8, 0, 2, 4, "#2f8f3a"); R(10, 1, 4, 2, "#4cc35a"); for(const [a, b] of [[6, 5], [11, 5], [4, 9], [9, 9], [14, 9], [7, 13], [11, 13]]){ C(a, b, 2.4, "#6a1b9a"); P(a - 1, b - 1, "#c9a7ff"); } eyes(P, 7, 8); });
+  SPR.chime = mk(18, 17, (P, R, C) => { R(2, 0, 14, 2, "#8d5a3b"); for(const a of [3, 8, 13]){ R(a, 2, 1, 4, "#9e9e9e"); R(a - 1, 6, 3, 6, "#7fd6ff"); R(a - 1, 12, 3, 1, "#38b6ff"); } R(8, 13, 1, 4, "#e5484d"); eyes(P, 6, 7); });
+  SPR.hydra = mk(18, 17, (P, R, C) => { R(8, 10, 2, 7, "#2f8f3a"); for(const [a, b] of [[4, 4], [9, 2], [14, 5]]){ C(a, b + 1, 3, "#2fae4a"); P(a, b, "#fff"); R(a + 1, b + 2, 3, 1, "#ff8a00"); } R(3, 10, 12, 3, "#2fae4a"); });
+  SPR.fort = mk(18, 18, (P, R) => { R(1, 4, 16, 14, "#9e9e9e"); for(let a = 1; a < 17; a += 4) R(a, 1, 2, 4, "#9e9e9e"); for(let b = 7; b < 18; b += 3) R(1, b, 16, 1, "#757575"); R(7, 11, 4, 7, "#5d3a1a"); R(4, 6, 2, 2, "#fff"); R(12, 6, 2, 2, "#fff"); P(5, 7, "#111"); P(13, 7, "#111"); R(8, 0, 1, 4, "#5d3a1a"); R(9, 0, 4, 2, "#e5484d"); });
+  SPR.sakura = mk(18, 17, (P, R, C) => { stem(R, P); for(let i = 0; i < 5; i++){ const a = i * Math.PI * 2 / 5 - Math.PI / 2; C(8 + Math.cos(a) * 4.6, 6.5 + Math.sin(a) * 4.6, 2.8, "#ffb3d1"); } C(8, 6.5, 2.4, "#ff6fa8"); C(8, 6.5, 1.2, "#fff3a0"); P(1, 1, "#fff"); P(16, 3, "#fff"); P(15, 12, "#ffd23f"); });
+  SPR.candy = mk(18, 17, (P, R, C) => { R(8, 9, 2, 8, "#fffaf0"); C(9, 5.5, 5.2, "#ff6fa8"); C(9, 5.5, 3.6, "#fffaf0"); C(9, 5.5, 2, "#38b6ff"); R(5, 15, 8, 2, "#4cc35a"); eyes(P, 7, 4); });
+  SPR.bear = mk(18, 18, (P, R, C) => { C(4, 3, 2.6, "#a1887f"); C(14, 3, 2.6, "#a1887f"); R(1, 4, 16, 14, "#a1887f"); R(3, 6, 12, 10, "#d7b89c"); R(5, 7, 2, 2, "#111"); R(11, 7, 2, 2, "#111"); R(8, 10, 2, 2, "#3d2414"); R(6, 13, 6, 1, "#3d2414"); C(8, 16, 2, "#e5484d"); });
+  SPR.unicorn = mk(18, 17, (P, R, C) => { stem(R, P); C(8, 7, 5, "#fffaf0"); R(12, 6, 5, 3, "#ffb3d1"); R(7, 0, 2, 3, "#ffd23f"); P(8, 0, "#fff3a0"); R(2, 4, 2, 6, "#c9a7ff"); R(2, 3, 2, 1, "#38b6ff"); eyes(P, 6, 6); });
+  SPR.robot = mk(18, 17, (P, R, C) => { R(4, 12, 10, 5, "#607d8b"); R(3, 2, 12, 10, "#90a4ae"); R(3, 2, 12, 1, "#cfd8dc"); R(5, 5, 3, 3, "#38b6ff"); R(10, 5, 3, 3, "#38b6ff"); R(6, 9, 6, 1, "#37474f"); R(8, 0, 2, 2, "#e5484d"); R(15, 5, 3, 3, "#455a64"); });
+  SPR.door = zomb33("#9ccc65", "#8d5a3b", "#3c4a8a", (P, R) => { R(0, 5, 7, 16, "#78909c"); R(1, 6, 5, 14, "#b0bec5"); R(1, 9, 5, 1, "#78909c"); R(1, 15, 5, 1, "#78909c"); P(5, 12, "#ffd23f"); });
+  SPR.door_naked = zomb33("#9ccc65", "#8d5a3b", "#3c4a8a");
+  SPR.healer = zomb33("#c5e1a5", "#ffffff", "#90caf9", (P, R) => { R(4, 0, 8, 2, "#fff"); P(8, 0, "#e5484d"); R(7, 12, 2, 4, "#e5484d"); R(6, 13, 4, 2, "#e5484d"); });
+  SPR.balloon = [0, 1].map(fr => mk(16, 30, (P, R, C) => { C(9, 5, 5, "#ff6b9a"); C(8, 4, 2, "#ffc2d6"); R(9, 10, 1, 8, "#fffaf0"); zBody33(P, R, C, fr, "#aed581", "#ffb000", "#5d4037", 8); }));
+  SPR.balloon_naked = zomb33("#aed581", "#ffb000", "#5d4037");
+  SPR.digger = zomb33("#a1887f", "#795548", "#4e342e", (P, R) => { R(2, 0, 12, 3, "#ffd23f"); R(7, 0, 2, 2, "#fff3a0"); R(13, 9, 2, 10, "#8d5a3b"); R(11, 8, 5, 2, "#9e9e9e"); });
+  SPR.mound = mk(22, 9, (P, R, C) => { C(11, 9, 8, "#6d4c41"); C(11, 9, 6, "#8d6e63"); P(6, 4, "#a1887f"); P(15, 5, "#a1887f"); R(10, 0, 2, 4, "#8d5a3b"); R(8, 0, 6, 1, "#9e9e9e"); });
+  SPR.splitter = [0, 1].map(fr => mk(16, 18, (P, R, C) => { const q = fr ? 1 : 0; C(8, 11 + q, 6.5 - q * .5, "#4caf50"); C(8, 11 + q, 5.5 - q * .5, "#7ed957"); C(6, 8 + q, 1.6, "#c8ffc8"); R(4, 9 + q, 3, 2, "#fff"); R(9, 9 + q, 3, 2, "#fff"); P(5, 10 + q, "#111"); P(10, 10 + q, "#111"); R(6, 13 + q, 4, 1, "#1b5e20"); }));
+  SPR.mini = [0, 1].map(fr => mk(12, 16, (P, R, C) => { C(6, 4.5, 4, "#9ccc65"); R(3, 3, 2, 2, "#fff"); R(7, 3, 2, 2, "#fff"); P(3, 4, "#c0102a"); P(7, 4, "#c0102a"); R(4, 6, 4, 1, "#3b1a1a"); R(3, 8, 6, 4, "#ff8a65"); R(0, 9, 3, 2, "#9ccc65"); if(fr){ R(3, 12, 2, 3, "#3c4a8a"); R(7, 12, 2, 3, "#3c4a8a"); } else { R(4, 12, 2, 3, "#3c4a8a"); R(6, 12, 2, 3, "#3c4a8a"); } R(2, 0, 8, 1, "#ffd23f"); }));
+  SPR.runner = zomb33("#ffb74d", "#e53935", "#263238", (P, R) => { R(2, 0, 12, 3, "#9e9e9e"); R(2, 0, 12, 1, "#eceff1"); R(4, 11, 8, 4, "#9e9e9e"); R(4, 11, 8, 1, "#eceff1"); R(13, 17, 3, 1, "#fff"); R(13, 19, 3, 1, "#fff"); });
+  SPR.runner_naked = zomb33("#ffb74d", "#e53935", "#263238", (P, R) => { R(13, 17, 3, 1, "#fff"); R(13, 19, 3, 1, "#fff"); });
+  SPR.catapult = zomb33("#bcaaa4", "#6d4c41", "#3e2723", (P, R, C) => { R(12, 2, 2, 12, "#8d5a3b"); C(13, 2, 2.4, "#9e9e9e"); R(10, 17, 6, 2, "#8d5a3b"); C(11, 20, 1.6, "#5d3a1a"); C(15, 20, 1.6, "#5d3a1a"); });
+  SPR.ice = zomb33("#b3e5fc", "#4fc3f7", "#0277bd", (P, R) => { R(3, 0, 10, 2, "#e8fbff"); for(const a of [3, 6, 9, 12]) R(a, 2, 1, 2, "#e8fbff"); R(0, 12, 3, 2, "#e8fbff"); });
+  SPR.summoner = zomb33("#c5e1a5", "#6a1b9a", "#4a148c", (P, R, C) => { for(let b = 0; b < 4; b++) R(6 - b, b, 4 + 2 * b, 1, "#4a148c"); P(8, 0, "#ffd23f"); R(14, 5, 1, 16, "#8d5a3b"); C(14, 4, 1.8, "#e040fb"); });
+  SPR.giant = [0, 1].map(fr => mk(26, 30, (P, R, C) => {
+    C(13, 9, 7, "#90a4ae"); R(8, 6, 4, 3, "#fff"); R(15, 6, 4, 3, "#fff"); R(9, 7, 2, 2, "#c0102a"); R(16, 7, 2, 2, "#c0102a"); R(9, 12, 9, 2, "#3b1a1a"); P(10, 12, "#fff"); P(16, 12, "#fff");
+    R(4, 15, 18, 10, "#5d4037"); R(4, 15, 18, 2, "#795548"); R(0, 16, 5, 4, "#90a4ae"); R(21, 16, 5, 4, "#90a4ae"); R(22, 4, 3, 14, "#8d5a3b"); R(21, 2, 5, 4, "#6d4c41");
+    if(fr === 0){ R(6, 25, 6, 5, "#37474f"); R(15, 25, 6, 4, "#37474f"); } else { R(7, 25, 6, 4, "#37474f"); R(14, 25, 6, 5, "#37474f"); } }));
+  SPR.rock = mk(7, 7, (P, R, C) => { C(3.5, 3.5, 3, "#8d8d8d"); P(2, 2, "#cfcfcf"); });
+  const H = fn => mk(12, 8, fn);
+  SPR.hat_top = H((P, R) => { R(3, 0, 6, 6, "#222"); R(1, 6, 10, 2, "#222"); R(3, 4, 6, 1, "#e5484d"); });
+  SPR.hat_crown = H((P, R) => { R(1, 3, 10, 5, "#ffd23f"); R(1, 1, 1, 2, "#ffd23f"); R(5, 0, 2, 3, "#ffd23f"); R(10, 1, 1, 2, "#ffd23f"); P(6, 5, "#e5484d"); P(3, 5, "#38b6ff"); P(8, 5, "#4cc35a"); });
+  SPR.hat_bow = H((P, R) => { R(1, 2, 4, 5, "#ff6fa8"); R(7, 2, 4, 5, "#ff6fa8"); R(5, 3, 2, 3, "#e5484d"); });
+  SPR.hat_cap = H((P, R) => { R(2, 2, 8, 5, "#38b6ff"); R(2, 6, 10, 2, "#1e88e5"); P(6, 2, "#fff"); });
+  SPR.hat_santa = H((P, R) => { R(2, 3, 8, 3, "#e5484d"); R(6, 1, 4, 2, "#e5484d"); R(10, 0, 2, 2, "#fff"); R(1, 6, 10, 2, "#fff"); });
+  SPR.hat_wizard = H((P, R) => { for(let b = 0; b < 6; b++) R(5 - (b >> 1), b, 2 + (b >> 1) * 2, 1, "#5b3cc4"); R(0, 6, 12, 2, "#5b3cc4"); P(6, 3, "#ffd23f"); });
+  SPR.hat_flower = H((P, R, C) => { for(const a of [2, 6, 10]){ C(a, 4, 2, "#ff9fb5"); P(a, 4, "#ffd23f"); } R(0, 6, 12, 2, "#4cc35a"); });
+  SPR.hat_helmet = H((P, R) => { R(2, 1, 8, 6, "#ffd23f"); R(1, 6, 10, 2, "#ffb000"); R(5, 1, 2, 6, "#fff"); });
+  SPR.hat_halo = H((P, R) => { R(2, 2, 8, 1, "#fff3a0"); R(1, 3, 1, 2, "#fff3a0"); R(10, 3, 1, 2, "#fff3a0"); R(2, 5, 8, 1, "#fff3a0"); });
+  SPR.hat_party = H((P, R) => { for(let b = 0; b < 8; b++) R(6 - (b >> 1), b, 1 + (b >> 1) * 2, 1, b % 3 ? "#38b6ff" : "#ffd23f"); P(6, 0, "#e5484d"); });
+  SPR.deco_flag = mk(30, 10, (P, R) => { R(0, 1, 30, 1, "#5d3a1a"); ["#e5484d", "#ffd23f", "#38b6ff", "#4cc35a", "#c9a7ff"].forEach((c, i) => { for(let b = 0; b < 5; b++) R(i * 6 + (b >> 1), 2 + b, 5 - (b >> 1) * 2, 1, c); }); });
+  SPR.deco_balloon = mk(14, 18, (P, R, C) => { C(4, 5, 3.5, "#e5484d"); C(10, 4, 3.5, "#38b6ff"); R(4, 9, 1, 8, "#fff"); R(10, 8, 1, 9, "#fff"); });
+  SPR.deco_butterfly = mk(12, 10, (P, R, C) => { C(3, 3, 2.6, "#ff8a00"); C(9, 3, 2.6, "#ff8a00"); C(3, 7, 2, "#ffd23f"); C(9, 7, 2, "#ffd23f"); R(5, 1, 2, 8, "#222"); });
+  SPR.deco_rainbow = mk(30, 14, (P, R, C) => { ["#e5484d", "#ff8a00", "#ffd23f", "#4cc35a", "#38b6ff", "#8e5ad6"].forEach((c, i) => C(15, 15, 15 - i * 1.6, c)); });
+  SPR.deco_dog = mk(16, 12, (P, R, C) => { R(2, 4, 10, 5, "#c8a070"); C(12, 4, 3, "#c8a070"); R(13, 0, 2, 3, "#8d5a3b"); P(13, 3, "#111"); P(15, 4, "#111"); R(2, 9, 2, 3, "#c8a070"); R(9, 9, 2, 3, "#c8a070"); R(0, 3, 2, 2, "#c8a070"); });
+  SPR.deco_fountain = mk(18, 16, (P, R, C) => { R(1, 11, 16, 5, "#9e9e9e"); R(2, 11, 14, 2, "#7fd6ff"); R(8, 4, 2, 8, "#9e9e9e"); C(9, 3, 3, "#bfeaff"); P(5, 7, "#bfeaff"); P(13, 7, "#bfeaff"); });
+  SPR.deco_castle = mk(24, 18, (P, R) => { R(2, 6, 20, 12, "#cfd8dc"); for(let a = 2; a < 22; a += 4) R(a, 3, 2, 3, "#cfd8dc"); R(9, 0, 6, 8, "#b0bec5"); R(11, 0, 2, 2, "#e5484d"); R(10, 11, 4, 7, "#5d3a1a"); R(4, 9, 2, 2, "#38b6ff"); R(18, 9, 2, 2, "#38b6ff"); });
+  SPR.deco_trophy = mk(14, 16, (P, R) => { R(2, 0, 10, 7, "#ffd23f"); R(0, 1, 2, 4, "#ffd23f"); R(12, 1, 2, 4, "#ffd23f"); R(6, 7, 2, 4, "#ffb000"); R(3, 11, 8, 2, "#ffb000"); R(2, 13, 10, 3, "#8d5a3b"); P(4, 1, "#fff"); });
+}
+const __bs32 = buildSprites31;
+buildSprites31 = function(){ buildSprites33(); __bs32(); };
+
+/* ---------- 新殭屍：生出來的樣子、特別動作 ---------- */
+const __newMon32 = newMon;
+newMon = function(type, row, x){ const m = __newMon32(type, row, x), M = MON[type] || {};
+  if(M.fly) m.fly = true; if(M.under) m.under = true; if(M.door) m.door = 1; if(M.big){ m.big = true; m.lvl += 2; } return m; };
+const __spawnMon32 = spawnMon;
+spawnMon = function(type, row){
+  __spawnMon32(type, row);
+  if(!G || !MON[type] || !MON[type].z33 || type === "mini" || (G.net && G.net.guest)) return;
+  G.seenZ = G.seenZ || {}; if(G.seenZ[type]) return; G.seenZ[type] = 1;
+  const k = kid(), first = !!(k && k.zseen && !k.zseen[type]); if(k && k.zseen){ k.zseen[type] = 1; save(); }
+  const M = MON[type], show = () => { if(!G || G.done) return; if(G.asking || G.paused){ setTimeout(show, 1200); return; } toast(`${first ? "🆕 新殭屍！" : ""}${M.e} ${M.n}：${M.d}<br><small>💡 ${M.tip}</small>`, first ? 4200 : 2600); };
+  show();
+};
+function z33(m, M, dt, p, c){
+  const sl = (m.slow ? .5 : 1) * (m.honey > 0 ? .35 : 1);
+  switch(m.type){
+    case "digger":
+      if(m.under){ m.eat = false; m.x -= M.usp * CELL * dt * (m.slow ? .5 : 1); if(m.x <= colX(0) + 4){ m.under = false; m.dir = 1; m.stunT = 1.3; m.x = colX(0) + 4; puff(m.x + 10, rowY(m.row) + 34, "#8d6e63", 16); } return true; }
+      if(m.dir > 0){ if(m.stunT > 0){ m.stunT -= dt; m.eat = false; return true; }
+        const cc = Math.floor((m.x + 22 - OX) / CELL), q = cc >= 0 && cc < COLS ? G.plants[m.row][cc] : null;
+        if(q && !DEF[q.type].ground){ m.eat = true; plantHurt(m.row, cc, m.dps * dt * (m.slow ? .5 : 1)); }
+        else { m.eat = false; m.x += m.sp * CELL * dt * sl; if(m.x > FIELD_R + 6) m.dead = true; }
+        return true; }
+      return false;
+    case "healer": m.healT = (m.healT == null ? 3 : m.healT) - dt;
+      if(m.healT <= 0 && m.x < TARGET_X){ m.healT = 4.5; let any = 0;
+        for(const o of G.mons) if(!o.dead && Math.abs(o.row - m.row) <= 1 && Math.abs(o.x - m.x) <= CELL * 1.6 && o.hp < o.max){ o.hp = Math.min(o.max, o.hp + o.max * (MON[o.type].king ? .03 : .12)); any++; G.fx.push({x:o.x + 8, y:rowY(o.row) + 6, vx:0, vy:-24, life:.8, col:"#4cd964", s:3, txt:"+"}); }
+        if(any) puff(m.x + 10, rowY(m.row) + 20, "#9fffb0", 8); }
+      return false;
+    case "ice": m.iceT = (m.iceT == null ? 2.5 : m.iceT) - dt;
+      if(m.iceT <= 0 && m.x < TARGET_X){ m.iceT = 5.5; const c0 = Math.min(COLS - 1, Math.floor((m.x + 6 - OX) / CELL));
+        for(let cc = c0; cc >= Math.max(0, c0 - 3); cc--){ const q = G.plants[m.row][cc]; if(q && !DEF[q.type].ground && !DEF[q.type].immune){
+          if(!nearPlant(m.row, cc, "lantern")){ q.stun = Math.max(q.stun || 0, G.g === "g2" ? 2 : 3.2); for(let i = 0; i < 10; i++) G.fx.push({x:m.x + 4 - (m.x - colX(cc) - 24) * i / 10, y:rowY(m.row) + 16 + rnd(10), vx:-20, vy:0, life:.5, col:"#e8fbff", s:3}); } break; } } }
+      return false;
+    case "summoner": m.sumT = (m.sumT == null ? 4 : m.sumT) - dt;
+      if(m.sumT <= 0 && m.x < TARGET_X && (m.sumN || 0) < 3){ m.sumT = 9; m.sumN = (m.sumN || 0) + 1;
+        for(const dr of [-1, 1]){ const rr = m.row + dr; if(rr < 0 || rr >= ROWS) continue; const mm = newMon(["basic", "fast", "mini"][rnd(3)], rr, Math.min(W - 20, m.x + 10)); G.mons.push(mm); puff(mm.x + 10, rowY(rr) + 24, "#e040fb", 12); } }
+      return false;
+    case "runner": if(p && !m.rammed){ m.rammed = 1; plantHurt(m.row, c, G.g === "g2" ? 150 : 260); m.sp *= .45; G.shake = Math.max(G.shake || 0, .2); puff(colX(c) + 24, rowY(m.row) + 24, "#cfd8dc", 14); return true; } return false;
+    case "catapult": {
+      if(p || m.x >= TARGET_X - 4) return false;
+      const c0 = Math.min(COLS - 1, Math.floor((m.x - OX) / CELL)); let tc = -1;
+      for(let cc = 0; cc < c0; cc++){ const q = G.plants[m.row][cc]; if(q && !DEF[q.type].ground){ tc = cc; break; } }
+      if(tc < 0) return false;
+      m.eat = false; m.shootT -= dt * (m.slow ? .5 : 1);
+      if(m.shootT <= 0){ m.shootT = 4.2; const x0 = m.x + 4, y0 = rowY(m.row) + 8, tx = colX(tc) + 24, dur = 1.1;
+        G.eshots.push({lob:1, x:x0, y:y0, x0, y0, tx, ty:rowY(m.row) + 26, vx:(tx - x0) / dur, vy:0, t:0, dur, row:m.row, tc, dmg:M.shot * (1 + 0.05 * (m.lvl - 1)) * (G.g === "g2" ? .6 : 1), spr:"rock", src:m.id, life:dur + .2}); }
+      return true; }
+    case "giant": if(!m.thrown && m.hp < m.max * .5){ m.thrown = 1; const mm = newMon("mini", m.row, Math.max(OX + CELL * 1.5, m.x - CELL * 4)); G.mons.push(mm); puff(mm.x + 10, rowY(m.row) + 20, "#90a4ae", 12); } return false;
+  }
+  return false;
+}
+const __monSpecial32 = monSpecial;
+monSpecial = function(m, dt, p, c){ const M = MON[m.type]; if(M && M.z33 && z33(m, M, dt, p, c)) return true; return __monSpecial32(m, dt, p, c); };
+function eshotLob(e, dt){
+  e.t += dt; const f = Math.min(1, e.t / e.dur); e.x = e.x0 + (e.tx - e.x0) * f; e.y = e.y0 + (e.ty - e.y0) * f - Math.sin(f * Math.PI) * 60;
+  if(f >= 1){ e.dead = true; const p = G.plants[e.row] && G.plants[e.row][e.tc];
+    if(p && !DEF[p.type].ground){ let d = e.dmg; if(DEF[p.type].immune) d *= .3; else if(nearPlant(e.row, e.tc, "cloud")) d *= .25; plantHurt(e.row, e.tc, d); }
+    puff(e.x, e.y, "#8d6e63", 10); }
+}
+function reflectShot(e, r, c){
+  const m = G.mons.find(o => o.id === e.src && !o.dead); if(!m) return;
+  hurt(m, e.dmg * 2, true); G.zaps = (G.zaps || []).concat([{pts:[[colX(c) + 24, rowY(r) + 18], [m.x + 10, rowY(m.row) + 16]], life:.3, sky:true}]);
+}
+const __hurt32 = hurt;
+hurt = function(m, d, trueDmg, anti){
+  if(!m || m.dead) return;
+  if(m.fly){ m.fly = false; m.popped = 1; puff(m.x + 10, rowY(m.row) - 4, "#ff6b9a", 14); d *= .5; }
+  __hurt32(m, d, trueDmg, anti);
+  if(m.dead && MON[m.type] && MON[m.type].split && !m.splitDone && G){ m.splitDone = 1;
+    const other = m.row === 0 ? 1 : m.row === ROWS - 1 ? ROWS - 2 : m.row + (Math.random() < .5 ? -1 : 1);
+    for(const rr of [m.row, other]){ const mm = newMon("mini", rr, Math.min(W - 10, m.x + 8)); G.mons.push(mm); puff(mm.x + 8, rowY(rr) + 30, "#7ed957", 10); } }
+};
+
+/* ---------- 新植物的動作（回傳 true ＝ 處理完）---------- */
+const __pt32 = plantTick31;
+plantTick31 = function(p, D, r, c, dt){
+  if(__pt32(p, D, r, c, dt)) return true;
+  const px = colX(c) + 24, bst = boostAt(r, c);
+  switch(D.kind){
+    case "aa": { p.t -= dt; if(p.t > 0) return true; let tg = null;
+      for(const m of G.mons) if(m.fly && hitOK(m, true) && Math.abs(m.row - r) <= 1 && m.x > px - 16 && (!tg || m.x < tg.x)) tg = m;
+      if(!tg) for(const m of G.mons) if(m.row === r && targetable(m) && m.x > px - 16 && (!tg || m.x < tg.x)) tg = m;
+      if(!tg){ p.t = .2; return true; } p.t = D.rate; G.shots.push({k:"dandel", x:px + 12, y:rowY(tg.row) + (tg.fly ? 2 : 14), row:tg.row, dmg:D.dmg * bst, air:true, col:"#fffaf0"}); return true; }
+    case "back": { p.t -= dt; if(p.t > 0) return true;
+      const f = G.mons.some(m => m.row === r && targetable(m) && m.x > px - 16), b = G.mons.some(m => m.row === r && targetable(m) && m.x <= px - 16);
+      if(!f && !b){ p.t = .2; return true; } p.t = D.rate; const dmg = D.dmg * bst, y = rowY(r) + 14;
+      if(f) G.shots.push({k:"backpea", x:px + 12, y, row:r, dmg, col:"#8be38b"}); if(b) G.shots.push({k:"backpea", x:px - 14, y, row:r, dmg, dir:-1, col:"#8be38b"}); return true; }
+    case "cannon": case "fort": { p.t -= dt; if(p.t > 0) return true; if(!G.mons.some(m => m.row === r && targetable(m) && m.x > px - 16)){ p.t = .2; return true; }
+      p.t = D.rate; G.shots.push(D.kind === "cannon" ? {k:"coconut", x:px + 12, y:rowY(r) + 12, row:r, dmg:D.dmg * bst, knock:CELL * .6, col:"#8d5a3b"} : {k:"fort", x:px + 12, y:rowY(r) + 10, row:r, dmg:D.dmg * bst, col:"#c8a070"}); return true; }
+    case "fume": { p.t -= dt; if(p.t > 0) return true; const hit = G.mons.filter(m => m.row === r && targetable(m) && m.x > px - 16 && m.x < px + CELL * 3.5);
+      if(!hit.length){ p.t = .2; return true; } p.t = D.rate; for(const m of hit) hurt(m, D.dmg * bst, true);
+      for(let i = 0; i < 14; i++) G.fx.push({x:px + 10 + rnd(CELL * 3), y:rowY(r) + 12 + rnd(18), vx:30, vy:-8, life:.45, col:i % 2 ? "#b48ae8" : "#e1c8ff", s:3}); return true; }
+    case "push": { p.t -= dt; if(p.t > 0) return true; const hit = G.mons.filter(m => m.row === r && targetable(m) && m.x > px - 16);
+      if(!hit.length){ p.t = .3; return true; } p.t = D.rate;
+      for(const m of hit){ hurt(m, D.dmg * bst); if(!m.dead && !MON[m.type].king && !m.big) m.x = Math.min(W, m.x + CELL * 1.2); }
+      for(let i = 0; i < 16; i++) G.fx.push({x:px + rnd(Math.max(10, FIELD_R - px)), y:rowY(r) + 10 + rnd(24), vx:120, vy:0, life:.5, col:"#bfeaff", s:3}); return true; }
+    case "warm": { for(let dr = -1; dr <= 1; dr++) for(let dc = -1; dc <= 1; dc++){ const q = G.plants[r + dr] && G.plants[r + dr][c + dc]; if(q && q.stun > 0) q.stun = 0; }
+      p.t -= dt; if(p.t > 0) return true; p.t = D.rate;
+      for(const m of G.mons) if(m.type === "ice" && targetable(m) && Math.abs(m.row - r) <= 1 && Math.abs(m.x + 10 - px) <= CELL * 2){ hurt(m, D.dmg); puff(m.x + 10, rowY(m.row) + 20, "#ff8a00", 6); } return true; }
+    case "rocket": { p.t -= dt; if(p.t > 0) return true; let tg = null;
+      for(const m of G.mons) if(m.fly && hitOK(m, true) && (!tg || m.x < tg.x)) tg = m;
+      if(!tg) for(const m of G.mons) if(targetable(m) && (!tg || m.x < tg.x)) tg = m;
+      if(!tg){ p.t = .3; return true; } p.t = D.rate; (G.homers = G.homers || []).push({x:px, y:rowY(r) + 6, tid:tg.id, dmg:D.dmg * bst, spd:230, k:"rocket", life:3}); return true; }
+    case "bees": { p.t -= dt; if(p.t > 0) return true; const list = G.mons.filter(m => hitOK(m, true)).sort((a, b) => a.x - b.x);
+      if(!list.length){ p.t = .3; return true; } p.t = D.rate;
+      for(let i = 0; i < (D.bees || 3); i++){ const tg = list[Math.min(list.length - 1, i)]; (G.homers = G.homers || []).push({x:px + rnd(9) - 4, y:rowY(r) + 8 + rnd(6), tid:tg.id, dmg:D.dmg * bst, spd:D.missile ? 210 : 150, k:D.missile ? "missile" : "bee", life:3.5}); }
+      return true; }
+    case "sticky": for(const m of G.mons) if(!m.dead && !m.fly && !m.under && m.row === r && m.x + 14 > px - 24 && m.x + 6 < px + 24 + CELL * .5) m.honey = .25; return true;
+    case "burn": { p.t -= dt; if(p.t > 0) return true; if(!G.mons.some(m => m.row === r && targetable(m) && m.x > px - 16 && m.x < px + CELL * 3.6)){ p.t = .3; return true; }
+      p.t = D.rate; (G.fires = G.fires || []).push({r, c0:c + 1, c1:Math.min(COLS - 1, c + 3), t:2.5, max:2.5, dps:D.dmg * bst}); return true; }
+    case "aura": { p.t -= dt; if(p.t > 0) return true; const hit = G.mons.filter(m => hitOK(m, true) && Math.abs(m.row - r) <= 1 && Math.abs(m.x + 10 - px) <= CELL * 1.5);
+      if(!hit.length){ p.t = .2; return true; } p.t = D.rate; const pts = [[px, rowY(r) + 12]];
+      for(const m of hit){ hurt(m, D.dmg * bst); pts.push([m.x + 10, rowY(m.row) + 18]); } G.zaps = (G.zaps || []).concat([{pts, life:.2}]); return true; }
+    case "rebomb": { if(p.t > 0){ p.t -= dt; return true; }
+      if(!G.mons.some(m => targetable(m) && Math.abs(m.row - r) <= 1 && Math.abs(m.x + 10 - px) <= CELL * 1.2)) return true;
+      for(const m of G.mons) if(!m.dead && !m.under && Math.abs(m.row - r) <= 1 && Math.abs(m.x + 10 - px) <= CELL * 1.5) hurt(m, MON[m.type].king ? Math.min(D.dmg, m.max * .2) : D.dmg * bst, true);
+      puff(px, rowY(r) + 26, "#8e24aa", 26); puff(px, rowY(r) + 26, "#e1c8ff", 14); G.shake = Math.max(G.shake || 0, .25); sfx.boss(); p.t = D.rate; return true; }
+    case "stunrow": { p.t -= dt; if(p.t > 0) return true; const hit = G.mons.filter(m => m.row === r && targetable(m));
+      if(!hit.length){ p.t = .3; return true; } p.t = D.rate; for(const m of hit){ m.freeze = Math.max(m.freeze, MON[m.type].king ? .5 : 1.5); hurt(m, D.dmg * bst); }
+      for(let i = 0; i < 4; i++) G.fx.push({x:px + 20 + i * 60, y:rowY(r) + 8, vx:0, vy:-18, life:.7, col:"#7fd6ff", s:3, txt:"♪"}); return true; }
+    case "sacred": { p.g = (p.g == null ? 6 : p.g) - dt;
+      if(p.g <= 0){ p.g = 6; for(let dr = -1; dr <= 1; dr++) for(let dc = -1; dc <= 1; dc++){ const q = G.plants[r + dr] && G.plants[r + dr][c + dc]; if(q && q.hp < q.max) q.hp = Math.min(q.max, q.hp + D.amt); } puff(px, rowY(r) + 20, "#ffb3d1", 10); }
+      p.t -= dt; if(p.t > 0) return true; const hit = G.mons.filter(m => m.row === r && hitOK(m, true) && m.x > px - 16);
+      if(!hit.length){ p.t = .2; return true; } p.t = D.rate; for(const m of hit) hurt(m, D.dmg * bst); G.beams.push({row:r, x:px + 8, life:.4}); return true; }
+  }
+  return false;
+};
+const __dzTick32 = dzTick;
+dzTick = function(dt){
+  __dzTick32(dt); if(!G || G.done) return;
+  if(G.homers && G.homers.length){ for(const h of G.homers){ h.life -= dt; let m = G.mons.find(o => o.id === h.tid && hitOK(o, true));
+      if(!m){ m = G.mons.filter(o => hitOK(o, true)).sort((a, b) => Math.hypot(a.x - h.x, rowY(a.row) - h.y) - Math.hypot(b.x - h.x, rowY(b.row) - h.y))[0]; if(m) h.tid = m.id; }
+      if(!m || h.life <= 0){ h.dead = true; continue; }
+      const tx = m.x + 10, ty = rowY(m.row) + (m.fly ? 4 : 18), dx = tx - h.x, dy = ty - h.y, dd = Math.hypot(dx, dy);
+      if(dd < 9){ h.dead = true; hurt(m, h.dmg); puff(h.x, h.y, h.k === "bee" ? "#ffd23f" : "#ff8a00", h.k === "bee" ? 3 : 8); continue; }
+      h.x += dx / dd * h.spd * dt; h.y += dy / dd * h.spd * dt; h.ang = Math.atan2(dy, dx); }
+    G.homers = G.homers.filter(h => !h.dead); }
+  if(G.fires && G.fires.length){ for(const f of G.fires){ f.t -= dt;
+      for(const m of G.mons) if(!m.dead && !m.fly && !m.under && m.row === f.r && m.x + 10 >= colX(f.c0) && m.x + 10 <= colX(f.c1) + CELL){ const h0 = m.hit; hurt(m, f.dps * dt); m.hit = h0; } }
+    G.fires = G.fires.filter(f => f.t > 0); }
+};
+const __d31u32 = draw31Under;
+draw31Under = function(visT){
+  for(const f of (G.fires || [])){ const a = Math.min(1, f.t / f.max * 2); for(let c = f.c0; c <= f.c1; c++){ ctx.fillStyle = `rgba(255,${100 + 40 * ((c + Math.floor(visT * 6)) % 2)},0,${.35 * a})`; ctx.fillRect(colX(c) + 2, rowY(f.r) + 30, CELL - 4, 14); ctx.fillStyle = `rgba(255,210,63,${.5 * a})`; ctx.fillRect(colX(c) + 8 + ((c * 7) % 20), rowY(f.r) + 32, 6, 4); } }
+  __d31u32(visT);
+};
+const __d31o33 = draw31Over;
+draw31Over = function(visT){
+  __d31o33(visT);
+  for(const h of (G.homers || [])){ const x = Math.round(h.x), y = Math.round(h.y);
+    if(h.k === "bee"){ ctx.fillStyle = "#1b1b2a"; ctx.fillRect(x - 3, y - 2, 7, 5); ctx.fillStyle = "#ffd23f"; ctx.fillRect(x - 2, y - 1, 5, 3); ctx.fillStyle = "#fff"; ctx.fillRect(x - 1, y - 4, 3, 2); }
+    else { ctx.fillStyle = "#1b1b2a"; ctx.fillRect(x - 5, y - 3, 11, 7); ctx.fillStyle = h.k === "missile" ? "#90a4ae" : "#e5484d"; ctx.fillRect(x - 4, y - 2, 9, 5); ctx.fillStyle = "#ffd23f"; ctx.fillRect(x - 7, y - 1, 3, 3); } }
+  drawHats33();
+};
+function drawUnder33(m){ const s = SPR.mound; ctx.drawImage(s, Math.round(m.x - 2), rowY(m.row) + CELL - 20, s.width * 2, s.height * 2); }
+function drawHats33(){
+  let hat = ""; try{ const k = kid(); hat = k && k.eq && k.eq.hat; }catch(e){} if(!hat || !SPR["hat_" + hat]) return; const hs = SPR["hat_" + hat];
+  for(let r = 0; r < ROWS; r++) for(let c = 0; c < COLS; c++){ const p = G.plants[r][c]; if(!p || p.fly) continue; const D = DEF[p.type], s = SPR[p.type]; if(!s || D.ground || D.kind === "mine" || D.inst) continue;
+    const bob = D.kind === "wall" || D.kind === "shield" ? 0 : Math.round(Math.sin(p.bob * 3)), top = rowY(r) + CELL - s.height * 2 - 2 + bob;
+    ctx.drawImage(hs, colX(c) + 12, top - 12, 24, 16); }
+}
+
+/* ---------- 造型：草地主題、帽子、花園裝飾 ---------- */
+const THEMES33 = [
+  {id:"",       n:"🌿 原本的草地", price:0,    sky:"#8bd3ff", cloud:"#e6f6ff", side:"#4a8a32", a:"#6fbf4a", b:"#5cae3c", edge:"#3d7a2a"},
+  {id:"spring", n:"🌸 春天花園",   price:600,  sky:"#ffd6e8", cloud:"#ffffff", side:"#5a9a3a", a:"#8fd16a", b:"#7cc25a", edge:"#4f8a30"},
+  {id:"autumn", n:"🍁 秋天楓葉",   price:900,  sky:"#ffcf8a", cloud:"#fff3e0", side:"#8a5a2a", a:"#d9a441", b:"#c98f32", edge:"#7a4a1a"},
+  {id:"snow",   n:"❄️ 雪地王國",   price:1500, sky:"#cfe8ff", cloud:"#ffffff", side:"#8fb0c4", a:"#e3eff7", b:"#cfe0ec", edge:"#9fb9cb"},
+  {id:"night",  n:"🌙 星空夜晚",   price:2200, sky:"#1d2350", cloud:"#3a4380", side:"#24452a", a:"#4f8a58", b:"#437a4c", edge:"#203c25"},
+  {id:"candy",  n:"🍬 糖果樂園",   price:3000, sky:"#ffe3f6", cloud:"#ffffff", side:"#c77dd6", a:"#ffc2e0", b:"#ffb0d6", edge:"#b96cc8"}];
+function gTheme(){ let id = ""; try{ const k = SV.kids[SV.cur]; id = (k && k.eq && k.eq.theme) || ""; }catch(e){} return THEMES33.find(t => t.id === id) || THEMES33[0]; }
+const HATS33 = [{id:"cap", n:"🧢 棒球帽", price:200}, {id:"bow", n:"🎀 蝴蝶結", price:250}, {id:"top", n:"🎩 紳士帽", price:300}, {id:"flower", n:"🌸 花圈", price:350}, {id:"party", n:"🥳 派對帽", price:450},
+  {id:"santa", n:"🎅 聖誕帽", price:600}, {id:"helmet", n:"⛑️ 安全帽", price:800}, {id:"wizard", n:"🧙 魔法帽", price:900}, {id:"crown", n:"👑 小皇冠", price:1500}, {id:"halo", n:"😇 天使光環", price:2000}];
+const DECOS33 = [{id:"flag", n:"🚩 彩色小旗", price:300}, {id:"balloon", n:"🎈 氣球", price:400}, {id:"butterfly", n:"🦋 蝴蝶", price:500}, {id:"dog", n:"🐶 看門小狗", price:800},
+  {id:"rainbow", n:"🌈 彩虹", price:1200}, {id:"fountain", n:"⛲ 噴水池", price:1500}, {id:"castle", n:"🏰 小城堡", price:5000}, {id:"trophy", n:"🏆 大金盃", price:8000}];
+const DECO_MAX33 = 4;
+function drawDeco33(){
+  let list = []; try{ const k = SV.kids[SV.cur]; list = (k && k.eq && k.eq.deco) || []; }catch(e){}
+  list.slice(0, DECO_MAX33).forEach((id, i) => { const s = SPR["deco_" + id]; if(!s) return; const sc = Math.min(1.6, (OY - 2) / s.height), w = Math.round(s.width * sc), h = Math.round(s.height * sc);
+    ctx.drawImage(s, 150 + i * 62 + Math.round((40 - w) / 2), OY - h - 1, w, h); });
+}
+
+/* ---------- 植物升級（每種植物 Lv.1～5）---------- */
+const BASE33 = {}; for(const d of DEF_ORDER) BASE33[d] = Object.assign({}, DEF[d]);
+const PLV_MAX = 5;
+const plvPrice = (d, l) => Math.round((80 + BASE33[d].cost) * Math.pow(1.7, l) / 10) * 10;
+function applyUpg33(K){
+  for(const d of DEF_ORDER){ const B = BASE33[d]; if(!B) continue; const l = K && K.plv ? Math.min(PLV_MAX, +K.plv[d] || 0) : 0, D = DEF[d];
+    for(const f of ["dmg", "hp", "gain", "amt", "regen", "cd", "cost"]) if(B[f] != null) D[f] = B[f];
+    if(!l) continue;
+    if(B.dmg) D.dmg = Math.round(B.dmg * (1 + .08 * l)); if(B.hp > 5) D.hp = Math.round(B.hp * (1 + .10 * l)); if(B.gain) D.gain = Math.round(B.gain * (1 + .06 * l));
+    if(B.amt) D.amt = Math.round(B.amt * (1 + .08 * l)); if(B.regen) D.regen = B.regen * (1 + .1 * l);
+    D.cd = Math.round(B.cd * (1 - .05 * l) * 10) / 10; D.cost = Math.max(25, Math.round(B.cost * (1 - .03 * l) / 5) * 5); }
+}
+const plvSum = K => Object.values((K && K.plv) || {}).reduce((a, b) => a + (+b || 0), 0);
+function plvTxt(d, l){ const B = BASE33[d], p = [];
+  if(B.dmg) p.push(`⚔ +${8 * l}%`); if(B.gain) p.push(`☀ +${6 * l}%`); if(B.hp > 5) p.push(`❤ +${10 * l}%`); p.push(`⏱ 充能 -${5 * l}%`); p.push(`花費 ☀${Math.max(25, Math.round(B.cost * (1 - .03 * l) / 5) * 5)}`); return p.join("　"); }
+
+/* ---------- 帶上場：12 格起跳，最多 20 格 ---------- */
+function deckMax(k){ k = k || kid(); return Math.min(20, 12 + Math.min(6, Math.floor(clears(k) / 6)) + Math.min(2, +((k.upg || {}).bag) || 0)); }
+function deckRuleTxt(k){ k = k || kid(); const nx = Math.floor(clears(k) / 6) < 6 ? `再過關 ${6 - clears(k) % 6} 次多 1 格` : "過關加格已滿"; return `基本 12 格＋每過關 6 次多 1 格（最多 +6，${nx}）＋🛒🎒種子背包最多 +2。`; }
+
+/* ---------- 🛒 商店（分頁）---------- */
+const PERM33 = [
+  {k:"startSun", n:"晨光加倍", e:"🌅", d:l => `每關開始多 ${50 * l} ☀`, prices:[150, 450, 1000, 2000]},
+  {k:"streak",   n:"連對太陽花", e:"🌞", d:l => `連對加成 +${50 + 25 * l}`, prices:[180, 600, 1400]},
+  {k:"guard",    n:"愛心加一", e:"💖", d:l => `花園愛心 ${3 + l} 顆`, prices:[250, 1800]},
+  {k:"bag",      n:"種子背包", e:"🎒", d:l => `帶上場多 ${l} 格`, prices:[900, 2500]},
+  {k:"books",    n:"書本守衛加倍", e:"📚", d:l => l ? "每一排有 2 本書本守衛" : "每一排 1 本書本守衛", prices:[3000]}];
+const ITEMS33 = [
+  {k:"sun",    n:"陽光罐",     e:"🫙", d:"戰鬥中馬上 +150 ☀", price:40},
+  {k:"cd",     n:"快速充能",   e:"⏩", d:"所有種子馬上充好", price:60},
+  {k:"ice",    n:"冰凍炸彈",   e:"🧊", d:"全場殭屍冰凍 4 秒", price:80},
+  {k:"books",  n:"書本補給",   e:"📘", d:"每一排補回書本守衛", price:100},
+  {k:"heart",  n:"愛心藥水",   e:"🧪", d:"多 1 顆愛心", price:120},
+  {k:"meteor", n:"流星雨",     e:"☄️", d:"全場殭屍受到 400 傷害（殭屍王 10%）", price:150},
+  {k:"coin2",  n:"雙倍金幣券", e:"🎟️", d:"這一關拿到的金幣 ×2", price:200}];
+const ITEM_MAX33 = 9;
+const BOXES33 = [{k:"box", n:"神秘種子包", e:"🎁", d:"隨機：道具 ×2、造型、或 100～600 金幣", price:300}, {k:"gold", n:"黃金神秘包", e:"💝", d:"開 3 次！一定有 1 個還沒有的造型（全收集就換金幣）", price:1200}];
+let shopTab = "plants";
+const SHOP_TABS33 = [["plants", "🌱 植物"], ["plv", "⬆️ 植物升級"], ["perm", "💪 永久強化"], ["item", "🎒 道具"], ["cos", "🎩 造型"], ["box", "🎁 神秘包"]];
+const permLv = (k, p) => Math.min(p.prices.length, +((k.upg || {})[p.k]) || 0);
+const cosList33 = () => [...THEMES33.filter(t => t.id).map(t => ["theme", t]), ...HATS33.map(h => ["hat", h]), ...DECOS33.map(d => ["deco", d])];
+const cosOwn = (k, t, id) => !!((k.cos || {})[t + "_" + id]);
+function buyOK(k, price){ if(k.coins < price){ toast(`還差 🪙 ${price - k.coins}`); return false; } k.coins -= price; return true; }
+const priceBtn = (k, price, data, txt) => `<button class="pbtn sun" ${data} ${k.coins < price ? "disabled" : ""}>🪙 ${price} ${txt || "購買"}</button>`;
+renderShop = function(){
+  const k = kid(); migrate33(k); $("shopCoins").textContent = `🪙 ${k.coins}`;
+  const tb = $("shopTabs"); if(tb) tb.innerHTML = SHOP_TABS33.map(([t, n]) => `<button class="${shopTab === t ? "on" : ""}" data-shoptab="${t}">${n}</button>`).join("");
+  let h = "";
+  if(shopTab === "plants"){
+    h = DEF_ORDER.filter(d => DEF[d].price > 0).map(d => { const D = DEF[d], own = defOwnedBy(k, d);
+      return `<div class="card ${own ? "" : "off"}"><img src="${sprURL(d, 72)}" alt=""><h3>${D.el} ${esc(D.n)}</h3><p>${D.sub ? D.sub + "屬性｜" : ""}種一株 ${D.cost} ☀<br>${esc(D.d)}</p>${own ? `<b>✅ 已擁有</b>` : priceBtn(k, D.price, `data-sbuy="${d}"`, "解鎖")}</div>`; }).join("")
+      + `<div class="card"><h3>🌱 其他植物怎麼拿到？</h3><p>每過關 1 次就累積 1 次，最多累積 70 次會拿到 ${DEF_ORDER.filter(d => DEF[d].need).length} 種過關植物！現在累積 <b>${clears(k)}</b> 次，已經有 <b>${DEF_ORDER.filter(d => defOwnedBy(k, d)).length}</b>／${DEF_ORDER.length} 種。打敗👑殭屍王還會掉落🌟稀有植物。</p><button class="pbtn sky" data-go="dex">📖 打開植物圖鑑</button></div>`;
+  } else if(shopTab === "plv"){
+    const own = DEX_ORDER.filter(d => defOwnedBy(k, d) && BASE33[d]);
+    h = `<div class="card wide shopx"><h3>⬆️ 植物升級（每種最高 Lv.${PLV_MAX}）</h3><p>每升 1 級：攻擊 +8%、產陽光 +6%、血量 +10%、充能快 5%、花費少 3%。等級越高越貴。<br>（連線對戰時大家公平，不套用升級；植物越強，殭屍也會稍微變強一點）已升級 ${plvSum(k)} 次。</p></div>`
+      + own.map(d => { const D = BASE33[d], l = Math.min(PLV_MAX, +k.plv[d] || 0);
+        return `<div class="card"><img src="${sprURL(d, 64)}" alt=""><h3>${D.el} ${esc(D.n)} <span class="plv">Lv.${l}</span></h3><p>${l ? plvTxt(d, l) : "還沒升級"}</p>${l >= PLV_MAX ? `<b>🏅 滿級</b>` : `<small>下一級：${plvTxt(d, l + 1)}</small>` + priceBtn(k, plvPrice(d, l + 1), `data-plv="${d}"`, `升到 Lv.${l + 1}`)}</div>`; }).join("");
+  } else if(shopTab === "perm"){
+    h = PERM33.map(p => { const l = permLv(k, p), mx = p.prices.length;
+      return `<div class="card"><div style="font-size:54px">${p.e}</div><h3>${p.n} <span class="plv">Lv.${l}/${mx}</span></h3><p>現在：${l ? p.d(l) : "還沒買"}${l < mx ? `<br>下一級：${p.d(l + 1)}` : ""}</p>${l >= mx ? `<b>🏅 滿級</b>` : priceBtn(k, p.prices[l], `data-perm="${p.k}"`, `升到 Lv.${l + 1}`)}</div>`; }).join("")
+      + `<div class="card"><h3>🎒 帶上場格數</h3><p>現在最多帶 <b>${deckMax(k)}</b> 種。<br><small>${deckRuleTxt(k)}</small></p></div>`;
+  } else if(shopTab === "item"){
+    h = `<div class="card wide shopx"><h3>🎒 戰鬥道具</h3><p>戰鬥中按上面的「🎒」打開背包使用（戰場會暫停）。每種道具每一關用 1 次，最多存 ${ITEM_MAX33} 個。</p></div>`
+      + ITEMS33.map(it => { const n = +k.items[it.k] || 0;
+        return `<div class="card"><div style="font-size:54px">${it.e}</div><h3>${it.n}</h3><p>${it.d}<br>擁有 <b>${n}</b> 個</p>${n >= ITEM_MAX33 ? `<b>🎒 背包滿了</b>` : priceBtn(k, it.price, `data-item="${it.k}"`)}</div>`; }).join("");
+  } else if(shopTab === "cos"){
+    const eq = k.eq, sw = t => `<span class="thsw">${[t.sky, t.a, t.b, t.edge].map(c => `<i style="background:${c}"></i>`).join("")}</span>`;
+    h = `<div class="card wide shopx"><h3>🎨 草地主題</h3><p>換整片花園的顏色。</p></div>` + THEMES33.map(t => { const own = !t.id || cosOwn(k, "theme", t.id), on = (eq.theme || "") === t.id;
+        return `<div class="card">${sw(t)}<h3>${t.n}</h3>${own ? `<button class="pbtn ${on ? "mint" : "gray"}" data-eqtheme="${t.id || "-"}">${on ? "✅ 使用中" : "換上"}</button>` : priceBtn(k, t.price, `data-cos="theme" data-id="${t.id}"`)}</div>`; }).join("")
+      + `<div class="card wide shopx"><h3>🎩 植物帽子</h3><p>花園裡的植物都會戴上這頂帽子（一次戴一頂）。</p></div>` + HATS33.map(t => { const own = cosOwn(k, "hat", t.id), on = eq.hat === t.id;
+        return `<div class="card"><img src="${sprURL("hat_" + t.id, 56)}" alt=""><h3>${t.n}</h3>${own ? `<button class="pbtn ${on ? "mint" : "gray"}" data-eqhat="${t.id}">${on ? "✅ 戴著（點一下拿下）" : "戴上"}</button>` : priceBtn(k, t.price, `data-cos="hat" data-id="${t.id}"`)}</div>`; }).join("")
+      + `<div class="card wide shopx"><h3>🏡 花園裝飾</h3><p>放在花園上方的天空邊，最多擺 ${DECO_MAX33} 個（已擺 ${eq.deco.length}）。</p></div>` + DECOS33.map(t => { const own = cosOwn(k, "deco", t.id), on = eq.deco.includes(t.id);
+        return `<div class="card"><img src="${sprURL("deco_" + t.id, 56)}" alt=""><h3>${t.n}</h3>${own ? `<button class="pbtn ${on ? "mint" : "gray"}" data-eqdeco="${t.id}">${on ? "✅ 擺著（點一下收起）" : "擺出來"}</button>` : priceBtn(k, t.price, `data-cos="deco" data-id="${t.id}"`)}</div>`; }).join("");
+  } else {
+    const left = cosList33().filter(([t, o]) => !cosOwn(k, t, o.id)).length;
+    h = BOXES33.map(b => `<div class="card"><div style="font-size:60px">${b.e}</div><h3>${b.n}</h3><p>${b.d}</p>${priceBtn(k, b.price, `data-box="${b.k}"`, "打開")}</div>`).join("")
+      + `<div class="card"><h3>📦 還沒收集的造型</h3><p>還有 <b>${left}</b>／${cosList33().length} 個造型沒有。</p></div>`;
+  }
+  $("shopList").innerHTML = h;
+};
+function boxRoll(k, wantCos){
+  const left = cosList33().filter(([t, o]) => !cosOwn(k, t, o.id));
+  const r = Math.random();
+  if(left.length && (wantCos || r < .3)){ const [t, o] = left[rnd(left.length)]; k.cos[t + "_" + o.id] = 1; return `${o.n}（新造型！）`; }
+  if(r < .7){ const it = ITEMS33[rnd(ITEMS33.length)]; k.items[it.k] = Math.min(ITEM_MAX33, (+k.items[it.k] || 0) + 2); return `${it.e} ${it.n} ×2`; }
+  const c = 100 + rnd(11) * 50; k.coins += c; return `🪙 ${c} 金幣`;
+}
+function boxOpen(k, b){
+  const got = []; if(b.k === "box") got.push(boxRoll(k, false));
+  else { got.push(boxRoll(k, true)); got.push(boxRoll(k, false)); got.push(boxRoll(k, false)); if(!cosList33().some(([t, o]) => !cosOwn(k, t, o.id)) && !/新造型/.test(got[0])){ k.coins += 400; got[0] = "🪙 400 金幣（造型全收集了！）"; } }
+  save(); sfx.win && sfx.win();
+  modal(`<h2>${b.e} ${b.n} 打開了！</h2><div class="help"><ul>${got.map(x => `<li>${x}</li>`).join("")}</ul></div><div class="trow"><button class="pbtn sun" data-act="close">太棒了！</button></div>`);
+}
+document.addEventListener("click", ev => {
+  const b = ev.target.closest("button"); if(!b || b.disabled) return; const d = b.dataset;
+  if(d.shoptab){ shopTab = d.shoptab; renderShop(); return; }
+  if(curScreen === "shop"){ const k = kid(); migrate33(k);
+    if(d.sbuy){ const D = DEF[d.sbuy]; if(!D || defOwnedBy(k, d.sbuy) || !buyOK(k, D.price)) return; k.unlock[d.sbuy] = true; save(); sfx.win(); toast(`🌱 解鎖了 ${D.el} ${D.n}！`); renderShop(); return; }
+    if(d.plv){ const dd = d.plv, l = +k.plv[dd] || 0; if(!BASE33[dd] || !defOwnedBy(k, dd) || l >= PLV_MAX || !buyOK(k, plvPrice(dd, l + 1))) return; k.plv[dd] = l + 1; save(); sfx.win(); toast(`⬆️ ${DEF[dd].el} ${DEF[dd].n} 升到 Lv.${l + 1}！`); renderShop(); return; }
+    if(d.perm){ const p = PERM33.find(x => x.k === d.perm), l = p ? permLv(k, p) : 99; if(!p || l >= p.prices.length || !buyOK(k, p.prices[l])) return; k.upg[p.k] = l + 1; save(); sfx.win(); toast(`${p.e} ${p.n} 升到 Lv.${l + 1}！`); renderShop(); return; }
+    if(d.item){ const it = ITEMS33.find(x => x.k === d.item); if(!it || (+k.items[it.k] || 0) >= ITEM_MAX33 || !buyOK(k, it.price)) return; k.items[it.k] = (+k.items[it.k] || 0) + 1; save(); toast(`${it.e} 買了 ${it.n}！`); renderShop(); return; }
+    if(d.cos){ const L = d.cos === "theme" ? THEMES33 : d.cos === "hat" ? HATS33 : DECOS33, o = L.find(x => x.id === d.id); if(!o || cosOwn(k, d.cos, o.id) || !buyOK(k, o.price)) return;
+      k.cos[d.cos + "_" + o.id] = 1; if(d.cos === "theme") k.eq.theme = o.id; else if(d.cos === "hat") k.eq.hat = o.id; else if(k.eq.deco.length < DECO_MAX33) k.eq.deco.push(o.id); save(); sfx.win(); toast(`🎉 得到 ${o.n}！`); renderShop(); return; }
+    if(d.eqtheme){ const id = d.eqtheme === "-" ? "" : d.eqtheme; if(id && !cosOwn(k, "theme", id)) return; k.eq.theme = id; save(); renderShop(); return; }
+    if(d.eqhat){ if(!cosOwn(k, "hat", d.eqhat)) return; k.eq.hat = k.eq.hat === d.eqhat ? "" : d.eqhat; save(); renderShop(); return; }
+    if(d.eqdeco){ if(!cosOwn(k, "deco", d.eqdeco)) return; const i = k.eq.deco.indexOf(d.eqdeco); if(i >= 0) k.eq.deco.splice(i, 1); else if(k.eq.deco.length >= DECO_MAX33){ toast(`最多擺 ${DECO_MAX33} 個，先收起一個`); return; } else k.eq.deco.push(d.eqdeco); save(); renderShop(); return; }
+    if(d.box){ const bx = BOXES33.find(x => x.k === d.box); if(!bx || !buyOK(k, bx.price)) return; boxOpen(k, bx); renderShop(); return; }
+  }
+  if(d.act === "bag"){ openBag33(); return; }
+  if(d.use){ useItem33(d.use); return; }
+});
+
+/* ---------- 🎒 戰鬥中用道具（戰場暫停）---------- */
+const bagOK33 = () => G && !G.done && !G.net && !G.asking && G.phase !== "quiz";
+function openBag33(){
+  if(!bagOK33()){ if(G && G.net) toast("連線對戰不能用道具喔"); return; }
+  const k = kid(); migrate33(k); G.paused = true; G.used33 = G.used33 || {};
+  modal(`<h2>🎒 道具背包</h2><p>戰場已暫停。每種道具每一關用 1 次。</p><div class="bagl">${ITEMS33.map(it => { const n = +k.items[it.k] || 0, used = G.used33[it.k];
+    return `<button class="pbtn ${n && !used ? "sun" : "gray"}" data-use="${it.k}" ${n && !used ? "" : "disabled"}>${it.e} ${it.n}<small>${it.d}｜${used ? "這關用過了" : `剩 ${n}`}</small></button>`; }).join("")}</div>
+    <p><small>道具在 🛒 種子商店「🎒 道具」買。</small></p><div class="trow"><button class="pbtn mint" data-act="resume">▶ 繼續防守</button></div>`);
+}
+function useItem33(key){
+  if(!G || G.done || G.net) return; const k = kid(), it = ITEMS33.find(x => x.k === key); G.used33 = G.used33 || {};
+  if(!it || !(+k.items[key] > 0) || G.used33[key]) return;
+  k.items[key]--; G.used33[key] = 1; save();
+  switch(key){
+    case "sun": addSun(150); break;
+    case "cd": G.seedCd = {}; break;
+    case "ice": for(const m of G.mons) if(!m.dead) m.freeze = Math.max(m.freeze || 0, MON[m.type].king ? 1.5 : 4); break;
+    case "books": for(let r = 0; r < ROWS; r++) G.guards[r] = Math.max(G.guards[r], 1); break;
+    case "heart": G.hearts++; if(G.hearts > G.maxHearts) G.maxHearts = G.hearts; break;
+    case "meteor": for(const m of G.mons.slice()) if(!m.dead && !m.under){ hurt(m, MON[m.type].king ? m.max * .1 : 400, true); puff(m.x + 10, rowY(m.row) + 10, "#ff8a00", 10); } G.shake = .3; break;
+    case "coin2": G.coin2 = true; break;
+  }
+  closeModal(); G.paused = false; lastT = performance.now(); renderSeeds(); hud();
+  toast(`${it.e} 用了 ${it.n}！`);
+}
+const __credit32 = credit;
+credit = function(n, who){ __credit32(G && G.coin2 && n > 0 ? n * 2 : n, who); };
+
+/* ---------- 畫面小改 ---------- */
+const __hud33 = hud;
+hud = function(){ __hud33(); if(!G) return; const b = $("bagbtn"); if(!b) return;
+  const show = !G.net && !G.done; b.classList.toggle("on", show); const dis = !bagOK33(); if(b.disabled !== dis) b.disabled = dis; };
+const __rs33 = renderSeeds;
+renderSeeds = function(){ __rs33(); if(!G) return; const s = $("seeds"); if(!s) return;
+  s.classList.toggle("two", seedList().length > 8);
+  if(!G.net && !G.team){ const k = kid(); s.querySelectorAll(".seed[data-seed]").forEach(b => { const l = +(k.plv || {})[b.dataset.seed] || 0; if(l && !b.querySelector(".lv")) b.insertAdjacentHTML("beforeend", `<span class="lv">Lv${l}</span>`); }); } };
+renderSide = function(){
+  const types = []; for(const w of (G.waves || [])) for(const t of w) if(MON[t] && !types.includes(t)) types.push(t);
+  const list = (types.length ? MON_ORDER.filter(t => types.includes(t) && !MON[t].king) : MON_ORDER.filter(t => !MON[t].king)).map(k => [k, k === "boss" ? G.bossName : MON[k].n, MON[k].d]);
+  $("side").innerHTML = `<div class="sb" id="sideStat"></div><div class="mg">${list.map(([k, n, d]) => `<div><img src="${sprURL(k + "0", 44)}" alt="">${esc(n)}<br><small>${esc(d)}</small></div>`).join("")}</div>
+    <p>💡 每一波開始前先答題存陽光，再種花。戰鬥中可按「📝 答題」，戰場會完全暫停。</p>`;
+};
+const __rd33 = renderDex;
+renderDex = function(){
+  const zt = dexTab === "zomb"; if(zt) dexTab = "dz"; __rd33(); if(zt) dexTab = "zomb";
+  const tb = $("dexTabs"); tb.insertAdjacentHTML("beforeend", `<button data-dextab="zomb">👾 殭屍</button>`); tb.querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.dextab === dexTab));
+  if(!zt) return; const k = kid(), cl = clears(k), zs = MON_ORDER.filter(t => !MON[t].king && t !== "boss");
+  $("dexBody").innerHTML = `<p class="lvnote">👾 殭屍圖鑑：新殭屍會隨著過關次數慢慢出現（現在累積過關 <b>${cl}</b> 次）。看「💡」學怎麼對付它們！</p><div class="dex">${zs.map(t => { const M = MON[t], need = MON[t].z33 ? zNeed33(t) : 0, seen = !MON[t].z33 || (k.zseen || {})[t] || cl >= need;
+    return `<div class="card dexc ${seen ? "" : "off"}"><img src="${sprURL(seen ? t + "0" : t + "0", 64)}" alt="" style="${seen ? "" : "filter:brightness(0) opacity(.35)"}"><h4>${seen ? `${M.e || "🧟"} ${esc(M.n)}` : "？？？"}</h4>
+      ${seen ? `<p>${esc(M.d)}</p><small class="hg">💡 ${esc(M.tip || "")}</small>` : `<p class="lk">累積過關 ${need} 次會出現</p>`}</div>`; }).join("")}</div>`;
+};
+function zNeed33(t){ const g = SV.cur, T = g === "g2" ? NEWZ33_G2 : NEWZ33; return t === "mini" ? (T.splitter || T.giant || 11) : (T[t] != null ? T[t] : 99); }
+const __go33 = go;
+go = function(s){
+  if(s === "game" && G && !G.u33){ G.u33 = 1; const K = G.net || G.team ? null : kid(); applyUpg33(K);
+    if(K){ G.mult *= 1 + Math.min(.35, plvSum(K) * .003); if(+(K.upg || {}).books > 0) G.guards = G.guards.map(v => Math.max(v, 2)); }
+    runStart33(); }
+  else if(s === "dex" || s === "shop" || s === "title") applyUpg33(kid());
+  __go33(s);
+};
+
+/* ---------- 📝 不重複出題：每個孩子、每個題庫一個「抽題袋」（存檔裡，重新整理也記得）---------- */
+const NQC33 = {}, SJC33 = {};
+const subj33 = q => SJC33[q.id] || (SJC33[q.id] = subjOfQ(q));
+const normQ33 = q => NQC33[q.id] || (NQC33[q.id] = String(q.q || "").replace(/[\s，。、！？：；「」（）()【】,.!?:;"'`~\-＿_]/g, "") + "|" + (q.o || []).map(o => String(o).replace(/\s/g, "")).join("|"));
+const tmplQ33 = q => String(q.q || "").replace(/[0-9０-９]+(\.[0-9]+)?/g, "#").replace(/\s/g, "").slice(0, 40);
+function uniqQ33(list){ const seen = new Set(), ids = new Set(), out = []; for(const q of list){ if(!q || ids.has(q.id)) continue; const n = normQ33(q); if(seen.has(n)) continue; seen.add(n); ids.add(q.id); out.push(q); } return out; }
+const WIDE33 = {};
+function wideQs33(g){ const wk = semWeek(), key = g + "@" + wk; if(WIDE33[key]) return WIDE33[key];
+  let l = openUnitQs(g); if(g !== "g2") for(const c of CARDS) l = l.concat(cardQs(c.id, g)); return (WIDE33[key] = uniqQ33(l)); }
+function qHolder33(who){
+  if(G.team){ const p = G.team.players[who != null && who >= 0 ? who : (G.net ? G.net.me : G.team.turn % G.team.players.length)]; if(!p) return null;
+    const K = p.prof && SV.kids[p.prof]; if(K){ migrate33(K); return {K, g:p.g || p.prof, id:"k:" + p.prof, p}; } p.mem = p.mem || {qbag:{}, qseen:{}}; return {K:p.mem, g:p.g, id:"p:" + p.name, p}; }
+  const K = kid(); migrate33(K); return {K, g:G.g, id:"k:" + SV.cur, p:null};
+}
+function ruOf33(H){ G.ru33 = G.ru33 || {}; return (G.ru33[H.id] = G.ru33[H.id] || {ids:new Set(), norms:new Set(), tmpl:[]}); }
+function bagPick33(H, key, pool, subj){
+  const bag = (H.K.qbag[key] = H.K.qbag[key] || {u:[]}), ru = ruOf33(H), ids = new Set(pool.map(q => q.id));
+  bag.u = bag.u.filter(id => ids.has(id)); if(bag.p) bag.p = bag.p.filter(id => ids.has(id)); const used = new Set(bag.u);
+  let cand = pool.filter(q => !used.has(q.id) && !ru.ids.has(q.id) && !ru.norms.has(normQ33(q)));
+  if(!cand.length) return null;
+  const seen = H.K.qseen || {}, recent = new Set(ru.tmpl.slice(-4));
+  const tiers = [q => !seen[q.id] && (!subj || subj33(q) === subj) && !recent.has(tmplQ33(q)), q => (!subj || subj33(q) === subj) && !recent.has(tmplQ33(q)), q => !recent.has(tmplQ33(q)), () => true];
+  for(const f of tiers){ const c = cand.filter(f); if(c.length){ cand = c; break; } }
+  // 上一袋最近才出過的放最後：先出很久沒出的
+  const pv = bag.p || [], pi = {}; pv.forEach((id, i) => pi[id] = i + 1);
+  cand.sort((a, b) => (pi[a.id] || 0) - (pi[b.id] || 0)); const lo = pi[cand[0].id] || 0, top = cand.filter(x => (pi[x.id] || 0) <= lo + Math.max(0, Math.floor(pv.length / 3)));
+  const q = top[rnd(top.length)]; bag.u.push(q.id); return q;
+}
+function markQ33(H, q, how){
+  const ru = ruOf33(H); ru.ids.add(q.id); ru.norms.add(normQ33(q)); ru.tmpl.push(tmplQ33(q)); if(ru.tmpl.length > 8) ru.tmpl.shift();
+  H.K.qseen = H.K.qseen || {}; H.K.qseen[q.id] = 1; (G.qLog33 = G.qLog33 || []).push({id:q.id, who:H.id, how});
+}
+function basePool33(H){ if(G.team) return (H.p && H.p.pool && H.p.pool.length ? H.p.pool : openUnitQs(H.g)); return G.pool || []; }
+function pickQ33(who){
+  const H = qHolder33(who); if(!H) return null;
+  const base = uniqQ33(basePool33(H)), key = G.team ? "open|" + H.g : G.map33 ? "map|" + H.g : G.cid + "|" + H.g, ru = ruOf33(H);
+  const subj = G.team ? null : (G.card && G.card.subject !== "綜合" ? G.card.subject : null);
+  ru.n = (ru.n || 0) + 1;
+  // 1) 上一次闖關答錯的題目：第 3 題起每 4 題複習 1 題
+  if(ru.n >= 3 && (ru.n - 3) % 4 === 0 && G.revQ && G.revQ[H.id] && G.revQ[H.id].length){
+    const all = base.concat(wideQs33(H.g)); while(G.revQ[H.id].length){ const id = G.revQ[H.id].shift(), q = all.find(x => x.id === id);
+      if(q && !ru.ids.has(q.id)){ H.K.qrev = (H.K.qrev || []).filter(x => x.id !== id); markQ33(H, q, "review"); save(); return q; } } }
+  // 2) 這一關的題庫（抽題袋）
+  let q = bagPick33(H, key, base, null); if(q){ markQ33(H, q, "base"); save(); return q; }
+  // 3) 抽題袋抽完了：這一輪還沒出過的，開新的一袋
+  if(base.some(x => !ru.ids.has(x.id) && !ru.norms.has(normQ33(x)))){ H.K.qbag[key] = {u:[], p:(H.K.qbag[key] || {}).u || []}; q = bagPick33(H, key, base, null); if(q){ markQ33(H, q, "base2"); save(); return q; } }
+  // 4) 題目太少：加入同年級其他已開放單元（同科目優先）
+  const wide = wideQs33(H.g), wk = "all|" + H.g;
+  q = bagPick33(H, wk, wide, subj); if(!q && wide.some(x => !ru.ids.has(x.id) && !ru.norms.has(normQ33(x)))){ H.K.qbag[wk] = {u:[], p:((H.K.qbag[wk] || {}).u || []).slice(-300)}; q = bagPick33(H, wk, wide, subj); }
+  if(q){ markQ33(H, q, "wide"); save(); return q; }
+  // 5) 全部都出過了，才重複（離最近出過的越遠越好）
+  G.qRepeat33 = (G.qRepeat33 || 0) + 1; let pool = base.length ? base : wide; if(!pool.length) return null; { const bad = new Set((H.K.qrev || []).filter(x => x.r >= (+H.K.runN || 0)).map(x => x.id)), p2 = pool.filter(x => !bad.has(x.id)); if(p2.length) pool = p2; }
+  const lastIdx = {}; (G.qLog33 || []).forEach((x, i) => { if(x.who === H.id) lastIdx[x.id] = i; });
+  const c = pool.slice().sort((a, b) => (lastIdx[a.id] ?? -1) - (lastIdx[b.id] ?? -1)).slice(0, Math.max(1, Math.ceil(pool.length / 3)));
+  q = c[rnd(c.length)]; markQ33(H, q, "repeat"); save(); return q;
+}
+nextQ = function(){
+  if(!G) return; clearTimeout(G.autoT);
+  const q = pickQ33();
+  if(!q){ toast("這個年級目前開放的單元還沒有題目"); closeAsk(); if(G.phase === "quiz") beginPrep(); return; }
+  G.q = q; G.qs = {tries:0, picked:[], done:false, order:shuffle(q.o.map((_, i) => i)), msel:null, fb:null, who:G.team ? (G.net ? G.net.me : G.team.turn % G.team.players.length) : -1, hint:false};
+  renderQ(); const box = $("qpw") || $("qp"); if(box) box.scrollTop = 0; if($("qp")) $("qp").scrollTop = 0;
+};
+function qReview33(q, who){
+  if(!G || !q) return; let H = null; try{ H = qHolder33(G.team ? who : -1); }catch(e){} if(!H || !H.K) return;
+  H.K.qrev = (H.K.qrev || []).filter(x => x.id !== q.id); H.K.qrev.push({id:q.id, r:+H.K.runN || 0}); if(H.K.qrev.length > 40) H.K.qrev.splice(0, H.K.qrev.length - 40);
+  ruOf33(H).ids.add(q.id); save();
+}
+function runStart33(){
+  G.ru33 = {}; G.qLog33 = []; G.qRepeat33 = 0; G.revQ = {};
+  const hs = []; if(G.team){ G.team.players.forEach((p, i) => { if(!G.net || i === G.net.me) { const H = qHolder33(i); if(H) hs.push(H); } }); } else hs.push(qHolder33(-1));
+  for(const H of hs){ const K = H.K; K.runN = (+K.runN || 0) + 1; G.revQ[H.id] = (K.qrev || []).filter(x => x.r < K.runN).slice(-3).map(x => x.id); }
+  save();
+}
+
+/* ---------- 說明、更新提示、測試用 ---------- */
+const __help33 = helpHTML;
+helpHTML = function(){ return __help33() + `<h3>🆕 v3.3 新東西</h3><div class="help"><ul>
+  <li>👾 ${MON_ORDER.filter(t => MON[t].z33).length} 種新殭屍會隨過關次數出現：🎈 氣球會飛（要用會打天空的植物）、⛏️ 地道從後面冒出來（用回頭豌豆、地刺）、🚪 鐵門要用投手或岩漿⋯⋯第一次看到會有提示。</li>
+  <li>🌱 ${NEW_PLANTS33.length} 種新植物：過關 23～70 次陸續解鎖，商店還有 4 種限定植物。</li>
+  <li>⭐ 帶上場的格數會變多：${deckRuleTxt()}</li>
+  <li>🛒 商店分頁：植物升級（Lv.1～5）、永久強化、戰鬥道具（🎒）、帽子／草地主題／花園裝飾、神秘包。</li>
+  <li>📝 題目不重複：同一關會把題庫出完才重複；答錯的題目下一次闖關會再複習一次。</li></ul></div>`; };
+const __gt33 = go;
+go = function(s){ __gt33(s); if(s === "title" && !SV.seen33){ SV.seen33 = 1; save(); setTimeout(() => toast(`🆕 花園保衛戰 v${GARDEN_VERSION}：新殭屍、新植物、帶上場最多 20 種、商店大更新！`, 4200), 500); } };
+window.__g33 = {deckMax, applyUpg33, plvPrice, pickQ33, wideQs33, uniqQ33, normQ33, zAvail33, migrate33, PERM33, ITEMS33, BOXES33, THEMES33, HATS33, DECOS33, NEW_PLANTS33, NEWZ33, NEWZ33_G2,
+  get G(){ return G; }, get SV(){ return SV; }, useItem33, openBag33, boxOpen, z33, cardQs, openUnitQs};
+
+/* ========== v3.3 冒險地圖：一關一關解鎖，8 個世界（像 Switch 版）========== */
+const WORLDS33 = [
+  {id:"day",    n:"白天草地",   e:"🌞", zs:["door", "runner"],      king:"k_summon", rule:"day",
+   rd:"一般規則，先熟悉新殭屍。", th:{sky:"#8bd3ff", cloud:"#e6f6ff", side:"#4a8a32", a:"#6fbf4a", b:"#5cae3c", edge:"#3d7a2a"}, c1:"#bff0a6", c2:"#6fbf4a"},
+  {id:"night",  n:"夜晚墓園",   e:"🌙", zs:["digger", "summoner"],  king:"k_jump",   rule:"night",
+   rd:"晚上沒有天上掉的陽光，向日葵類只產一半；開場少 50 ☀。多靠答題！", th:{sky:"#1d2350", cloud:"#3a4380", side:"#2c3a2e", a:"#3f6b48", b:"#365e3f", edge:"#1f3324"}, c1:"#5b6aa8", c2:"#1d2350"},
+  {id:"pool",   n:"游泳池",     e:"🏊", zs:["splitter", "healer"],  king:"k_storm",  rule:"pool",
+   rd:"第 2、4 排是水道：只能種會攻擊的植物（向日葵、牆、地雷會沉下去）。", th:{sky:"#9fe3ff", cloud:"#ffffff", side:"#c9b48a", a:"#79c95a", b:"#68b84b", edge:"#a8926a"}, c1:"#a8e8ff", c2:"#3fa9e0"},
+  {id:"fog",    n:"濃霧",       e:"🌫️", zs:["balloon", "mini"],     king:"k_stomp",  rule:"fog",
+   rd:"右半邊被濃霧蓋住，看不到殭屍！種🏮暖暖燈籠可以照亮附近。", th:{sky:"#aab4c0", cloud:"#d7dde5", side:"#3f5e45", a:"#5c8a5e", b:"#517d53", edge:"#36513b"}, c1:"#d7dde5", c2:"#7d8a99"},
+  {id:"roof",   n:"屋頂",       e:"🏠", zs:["catapult"],            king:"k_bomb",   rule:"roof",
+   rd:"屋頂斜斜的：直直射的子彈威力減半，投手類（西瓜、玉米、葡萄⋯）威力 +25%。", th:{sky:"#ffcf9a", cloud:"#fff3e0", side:"#7a3b2a", a:"#b5523b", b:"#a3462f", edge:"#6b2f20"}, c1:"#ffcf9a", c2:"#b5523b"},
+  {id:"snow",   n:"雪地冰原",   e:"❄️", zs:["ice"],                 king:"k_iron",   rule:"snow",
+   rd:"好冷：種子充能慢 30%，殭屍也走慢一點；🥶冰凍殭屍會凍住植物，🏮燈籠旁邊不怕冷。", th:{sky:"#cfe8ff", cloud:"#ffffff", side:"#8fb0c4", a:"#e3eff7", b:"#cfe0ec", edge:"#9fb9cb"}, c1:"#ffffff", c2:"#9fc9e8"},
+  {id:"desert", n:"沙漠",       e:"🏜️", zs:["giant"],               king:"k_storm",  rule:"desert",
+   rd:"好熱：殭屍走快 15%，向日葵類陽光多 20%。🦍巨人會丟小鬼！", th:{sky:"#ffe08a", cloud:"#fff6d8", side:"#c99a4a", a:"#e8c27a", b:"#dcb46a", edge:"#b5853a"}, c1:"#ffe9a8", c2:"#d9a441"},
+  {id:"castle", n:"殭屍王城堡", e:"🏰", zs:[],                      king:"k_iron",   rule:"castle",
+   rd:"最後的城堡：所有殭屍都會來、血多 15%，每一關最後都是👑殭屍王！", th:{sky:"#3a1f4f", cloud:"#5b3a75", side:"#4a4a55", a:"#6f6f7a", b:"#62626c", edge:"#3a3a44"}, c1:"#8e6fb0", c2:"#3a1f4f"}];
+const STAGES_PER33 = 5, MAP_N33 = WORLDS33.length * STAGES_PER33;
+const mapCid33 = i => `map:${Math.floor(i / STAGES_PER33) + 1}-${i % STAGES_PER33 + 1}`;
+const mapIdx33 = cid => { const m = /^map:(\d+)-(\d+)$/.exec(String(cid || "")); return m ? (+m[1] - 1) * STAGES_PER33 + (+m[2] - 1) : -1; };
+const mapW33 = i => WORLDS33[Math.floor(i / STAGES_PER33)];
+const isBoss33 = i => i % STAGES_PER33 === STAGES_PER33 - 1 || mapW33(i).rule === "castle";
+function mapCleared33(k, i){ return (+((k.wins || {})[mapCid33(i)]) || 0) > 0 || i < (+((k.map33 || {}).mig) || 0); }
+function mapOpen33(k, i){ return i === 0 || mapCleared33(k, i - 1); }
+function mapFrontier33(k){ for(let i = 0; i < MAP_N33; i++) if(!mapCleared33(k, i)) return i; return MAP_N33; }
+function mapZs33(i){ const wi = Math.floor(i / STAGES_PER33), out = []; for(let w = 0; w <= Math.min(wi, 6); w++) for(const z of WORLDS33[w].zs) if(!out.includes(z)) out.push(z);
+  if(wi < 7){ const cur = WORLDS33[wi].zs; return out.filter(z => !cur.includes(z)).concat(cur); } return out; }
+// 關卡卡片：放進 UNITS（g:"map" 不會出現在一般選關），題目＝這個年級所有已開放單元（同一個抽題袋 map|年級）
+for(let i = 0; i < MAP_N33; i++){ const W = mapW33(i), cid = mapCid33(i), boss = isBoss33(i) ? `${W.n}👑${MON[W.rule === "castle" ? KING_ORDER[i % KING_ORDER.length] : W.king].n}` : `${W.n}大魔王`;
+  UNITS[cid] = {id:cid, g:"map", unit:false, map:true, subject:"綜合", name:`${W.e} ${W.n} ${Math.floor(i / STAGES_PER33) + 1}-${i % STAGES_PER33 + 1}`, u4:"", u6:"", b4:boss, b6:boss, boss}; UNITS[cid].u4 = UNITS[cid].u6 = UNITS[cid].name; }
+function mapPool33(cid){ UQ[cid] = ALLG.flatMap(g => wideQs33(g)); }
+let MAPSEL33 = 0;
+
+/* ---------- 開始地圖關卡（startLevel 包一層：重玩也會走這裡）---------- */
+const __sl33 = startLevel;
+startLevel = function(cid){
+  const i = mapIdx33(cid); if(i < 0){ __sl33(cid); return; }
+  const k = kid(); migrate33(k);
+  if(!mapOpen33(k, i)){ toast("🔒 先過前一關才能玩這一關喔"); return; }
+  mapPool33(cid); const W = mapW33(i), wi = Math.floor(i / STAGES_PER33), si = i % STAGES_PER33;
+  ZOVR33 = mapZs33(i);
+  try{ __sl33(cid); if(!G || G.cid !== cid) return;
+    G.map33 = {i, wi, si, rule:W.rule}; G.world33 = W; MAPSEL33 = i;
+    const lvE = Math.min(6, 1 + Math.floor(wi * .6) + (si === STAGES_PER33 - 1 ? 1 : 0) + Math.min(2, +k.wins[cid] || 0));
+    G.lv = lvE; G.waves = waveDefs(G.g, lvE, 1);
+    W.zs.forEach((z, j) => { if(![].concat(...G.waves).includes(z)){ const w = G.waves[Math.min(G.waves.length - 1, j)]; w.splice(1 + rnd(Math.max(1, w.length - 1)), 0, z); } });
+    G.mult *= (1 + .07 * wi + .03 * si) / (1 + 0.18 * (+k.wins[cid] || 0)) * (1 + 0.18 * (lvE - 1)) * (W.rule === "castle" ? 1.15 : 1);
+    G.kingType = isBoss33(i) ? (W.rule === "castle" ? KING_ORDER[i % KING_ORDER.length] : W.king) : null;
+    if(!G.kingType) G.bossName = `${W.n}大魔王`;
+    rule33(G);
+    renderSide(); renderSeeds();
+    setTimeout(() => { if(G && G.map33 && !G.done) toast(`${W.e} ${W.n} 第 ${si + 1} 關${isBoss33(i) ? "（👑魔王關）" : ""}<br><small>📜 ${W.rd}</small>`, 4200); }, 400);
+  } finally { ZOVR33 = null; }
+};
+function rule33(G){
+  const r = G.map33.rule;
+  if(r === "night"){ G.sun = Math.max(75, G.sun - 50); G.trickle = -1e9; }
+  if(r === "night" || r === "desert") for(const d of DEF_ORDER){ const D = DEF[d]; if(D.kind === "gen" && D.gain) D.gain = Math.max(5, Math.round(D.gain * (r === "night" ? .5 : 1.2))); }
+}
+const POOL_ROWS33 = [1, 3], FOG_COL33 = 5;
+const WATER_NO33 = ["wall", "shield", "gen", "heal", "mine", "spike", "sticky", "chomp", "anchor"];
+const waterOK33 = d => { const D = DEF[d]; return D && (D.inst || !(WATER_NO33.includes(D.kind) || D.ground)); };
+const __pp33 = placePlant;
+placePlant = function(r, c){
+  const k = G && G.sel, M = G && G.map33;
+  if(M && M.rule === "pool" && k && k !== "shovel" && POOL_ROWS33.includes(r) && !waterOK33(k) && !G.plants[r][c]){ toast(`🌊 水道只能種會攻擊的植物！${DEF[k].el} ${DEF[k].n} 會沉下去`); return; }
+  const had = G && G.plants[r] && G.plants[r][c];
+  __pp33(r, c);
+  if(M && M.rule === "snow" && k && DEF[k] && !had && G.plants[r][c] && G.plants[r][c].type === k) G.seedCd[k] = DEF[k].cd * 1.3;
+};
+const __nm33 = newMon;
+newMon = function(type, row, x){ const m = __nm33(type, row, x), M = G && G.map33; if(!M) return m;
+  if(M.rule === "desert") m.sp *= 1.15; else if(M.rule === "snow") m.sp *= .9; return m; };
+const __dz33 = dzTick;
+dzTick = function(dt){ __dz33(dt); if(!G || !G.map33 || G.map33.rule !== "roof") return;
+  for(const s of G.shots) if(!s.r33){ s.r33 = 1; if(s.k === "lob") s.dmg *= 1.25; else if(!s.air) s.dmg *= .5; } };
+// 世界的草地顏色（蓋過造型主題）、水道、濃霧
+const __gt33b = gTheme;
+gTheme = function(){ if(!G || !G.world33) return __gt33b(); const W = G.world33, T = W.th;
+  if(W.rule === "pool" && !T.cell) T.cell = (r, c) => POOL_ROWS33.includes(r) ? ((c + (r === 1 ? 0 : 1)) % 2 ? "#4fb8e8" : "#45aadb") : ((r + c) % 2 ? T.a : T.b);
+  if(W.rule === "roof" && !T.cell) T.cell = (r, c) => (r % 2 ? (c % 2 ? T.a : T.b) : (c % 2 ? T.b : T.a));
+  return T; };
+const __d31o33b = draw31Over;
+draw31Over = function(visT){
+  __d31o33b(visT); if(!G || !G.map33) return; const r0 = G.map33.rule;
+  if(r0 === "pool") for(const m of G.mons) if(!m.dead && !m.fly && !m.under && POOL_ROWS33.includes(m.row) && m.x > OX && m.x < FIELD_R){ ctx.fillStyle = "rgba(255,255,255,.75)"; ctx.fillRect(Math.round(m.x) - 2, rowY(m.row) + CELL - 12, 26, 4); }
+  if(r0 === "fog"){ const lit = new Set();
+    for(let r = 0; r < ROWS; r++) for(let c = 0; c < COLS; c++){ const p = G.plants[r][c]; if(p && p.type === "lantern") for(let dr = -1; dr <= 1; dr++) for(let dc = -2; dc <= 2; dc++) lit.add((r + dr) + "," + (c + dc)); }
+    for(let r = 0; r < ROWS; r++) for(let c = FOG_COL33; c <= COLS; c++){ if(lit.has(r + "," + c)) continue; const x = c < COLS ? colX(c) : FIELD_R, w = c < COLS ? CELL : W - FIELD_R;
+      ctx.fillStyle = "rgba(214,220,230,.93)"; ctx.fillRect(x, rowY(r), w, CELL); ctx.fillStyle = "rgba(255,255,255,.55)"; ctx.fillRect(x + ((r * 13 + c * 7) % 24), rowY(r) + 8 + ((r * 5 + c * 11) % 20), 18, 6); } }
+  if(r0 === "night"){ ctx.fillStyle = "rgba(10,14,40,.18)"; ctx.fillRect(0, OY, W, ROWS * CELL); }
+  if(r0 === "snow"){ ctx.fillStyle = "#ffffff"; for(let i = 0; i < 18; i++){ const x = (i * 53 + Math.floor(visT * 12) * (i % 3 + 1)) % W, y = OY + (i * 37 + Math.floor(visT * 20) * (i % 2 + 1)) % (ROWS * CELL); ctx.fillRect(x, y, 2, 2); } }
+};
+// 打完：記錄、世界魔王第一次過關給獎勵
+const __win33 = winLevel;
+winLevel = function(){
+  const M = G && !G.done && G.map33 ? G.map33 : null, k = M ? kid() : null, first = M && !mapCleared33(k, M.i);
+  __win33();
+  if(M && first && isBoss33(M.i) && M.si === STAGES_PER33 - 1){ k.coins += 300 + 100 * M.wi; save(); G.mapBonus33 = 300 + 100 * M.wi; }
+};
+const __sr33 = showResult;
+showResult = function(win, stars, acc){
+  __sr33(win, stars, acc); if(!G || !G.map33) return; const i = G.map33.i, row = document.querySelector("#ovb .trow:last-of-type"); if(!row) return;
+  const tl = row.querySelector('[data-act="tolevels"]'); if(tl){ tl.removeAttribute("data-act"); tl.dataset.mapback = "1"; tl.textContent = "🗺️ 回冒險地圖"; }
+  if(win && i + 1 < MAP_N33) row.insertAdjacentHTML("afterbegin", `<button class="pbtn sun" data-mapgo="${i + 1}">▶ 下一關：${esc(UNITS[mapCid33(i + 1)].name)}</button>`);
+  if(win && i + 1 < MAP_N33 && (i + 1) % STAGES_PER33 === 0) row.insertAdjacentHTML("beforebegin", `<div class="unl">🗺️ 新世界解鎖：${WORLDS33[(i + 1) / STAGES_PER33].e} ${WORLDS33[(i + 1) / STAGES_PER33].n}！${G.mapBonus33 ? `　🪙 世界魔王獎勵 +${G.mapBonus33}` : ""}</div>`);
+  if(win && i + 1 >= MAP_N33) row.insertAdjacentHTML("beforebegin", `<div class="unl">🏆 冒險地圖全破！你是花園大英雄！</div>`);
+};
+const __ql33 = quitLevel;
+quitLevel = function(){ const m = G && G.map33; __ql33(); if(m) go("map"); };
+
+/* ---------- 🗺️ 地圖畫面 ---------- */
+function renderMap33(){
+  const k = kid(); migrate33(k); const fr = mapFrontier33(k), el = $("mapBody"); if(!el) return;
+  $("mapTitle").textContent = `🗺️ 冒險地圖｜${kidName(SV.cur)}`; $("mapCoins").textContent = `⭐ ${Array.from({length:MAP_N33}, (_, i) => +(k.stars[mapCid33(i)] || 0)).reduce((a, b) => a + b, 0)}／${MAP_N33 * 3}`;
+  const mig = +k.map33.mig || 0;
+  el.innerHTML = `<p class="lvnote">🗺️ 一關打完才會打開下一關，每個世界有自己的殭屍和特別規則，最後一關是👑魔王關。過關的關卡可以一直重玩（每次都算過關次數，會解鎖新植物）。${mig ? `<br>🎒 舊進度已經換算：前 ${mig} 關算過關了（植物一個都不會被鎖回去）。` : ""}</p>`
+    + WORLDS33.map((W, wi) => { const s0 = wi * STAGES_PER33, open = mapOpen33(k, s0), done = Array.from({length:STAGES_PER33}, (_, j) => mapCleared33(k, s0 + j)).filter(Boolean).length;
+      const zs = W.zs.length ? W.zs : ["giant", "catapult", "balloon"];
+      return `<div class="mapw ${open ? "" : "lockw"}" style="background:linear-gradient(135deg,${W.c1},${W.c2})"><div class="mwh"><span class="mwe">${open ? W.e : "🔒"}</span><div><h3>世界 ${wi + 1}：${W.n}</h3><small>${open ? `📜 ${W.rd}` : "打完前一個世界的魔王關就會打開"}</small></div><span class="mwc">${done}/${STAGES_PER33}</span></div>
+        <div class="mwz">${open ? (W.zs.length ? "新殭屍：" : "全部殭屍：") + zs.map(z => `<span><img src="${sprURL(z + "0", 32)}" alt="">${MON[z].e} ${esc(MON[z].n)}</span>`).join("") + `<span><img src="${sprURL((W.rule === "castle" ? "k_iron" : W.king) + "0", 32)}" alt="">👑 ${esc(MON[W.rule === "castle" ? "k_iron" : W.king].n)}</span>` : ""}</div>
+        <div class="mpath">${Array.from({length:STAGES_PER33}, (_, j) => { const i = s0 + j, cl = mapCleared33(k, i), op = mapOpen33(k, i), st = +(k.stars[mapCid33(i)] || 0), boss = isBoss33(i);
+          return `<button class="mnode ${cl ? "clr" : op ? "op" : "lk"} ${i === fr ? "cur" : ""} ${boss ? "boss" : ""}" data-mapgo="${i}" ${op ? "" : "disabled"}><b>${boss ? "👑" : ""}${wi + 1}-${j + 1}</b><small>${cl ? (st ? "⭐".repeat(st) : "✅") : op ? "▶ 開打" : "🔒"}</small></button>`; }).join(`<i class="mlink"></i>`)}</div></div>`; }).join("");
+  const cur = el.querySelector(".mnode.cur"); if(cur) setTimeout(() => cur.scrollIntoView({block:"center"}), 30);
+}
+const __go33m = go;
+go = function(s){ __go33m(s); if(s === "map") renderMap33(); };
+document.addEventListener("click", ev => {
+  const b = ev.target.closest("button"); if(!b || b.disabled) return; const d = b.dataset;
+  if(d.mapgo != null){ const i = +d.mapgo; if(G){ cancelAnimationFrame(raf); if(G) clearTimeout(G.autoT); closeAsk(true); G = null; } closeModal(); startLevel(mapCid33(i)); return; }
+  if(d.mapback){ quitLevel(); return; }
+});
+window.__g33.map = {WORLDS33, mapCid33, mapIdx33, mapOpen33, mapCleared33, mapFrontier33, mapZs33, isBoss33, MAP_N33, renderMap33, waterOK33};
 /* ---------- 題目面板 ---------- */
 const FMT = {multi:"☑️ 複選", read:"📖 閱讀題組", table:"📊 看表格", order:"🔢 排順序", match:"🔗 配對", tf:"⭕❌ 是非"};
 function nextQ(){
@@ -2519,7 +3294,7 @@ function answer(oi, ev){
     if(first){ G.stats.first++; G.stats.streak++; G.stats.best = Math.max(G.stats.best, G.stats.streak); if(K) K.right++;
       if(P){ P.first++; P.chips++; G.chips++; extra += `<br>🎖️ 戰備籌碼 +1（團隊共 ${G.chips}）`; }
       if(q.d === 3){ G.stats.hard++; if(G.stats.hard === 1 || G.stats.hard % 5 === 0) trait("rebel", "第一次就答對 ★★★ 挑戰題"); }
-      if(G.stats.streak % 3 === 0){ const b = K && K.upg.streak ? 75 : 50; gain += b; extra += `<br>🔥 連對 ${G.stats.streak} 題，加成 +${b}！`; }
+      if(G.stats.streak % 3 === 0){ const b = 50 + 25 * Math.min(4, (K && +K.upg.streak) || 0); gain += b; extra += `<br>🔥 連對 ${G.stats.streak} 題，加成 +${b}！`; }
       if(G.stats.streak === 8) trait("focus", "一關裡連續答對 8 題");
     } else { G.stats.retry++; G.stats.streak = 0; if(st.tries >= 3) trait("grit", "錯了好幾次還是把題目答對"); }
     const coin = first ? 5 : 2; if(K) K.coins += coin; G.coinsGot += coin;
@@ -2532,10 +3307,10 @@ function answer(oi, ev){
     if(oi >= 0 && !st.picked.includes(oi)) st.picked.push(oi);
     G.stats.streak = 0; sfx.bad(); if(G.net) netAnswered(false, false, 0);
     const afr = askForResult(false, false);
-    if(st.tries === 1){ G.stats.wrong.push(q.id); if(!G.team) G.again.push({q, after:G.stats.ans + 3}); }
+    if(st.tries === 1){ G.stats.wrong.push(q.id); qReview33(q, st.who); }   // v3.3：答錯的題目這一輪不再出現，下一次闖關再複習
     const why = oi >= 0 && sec.w ? sec.w[String(oi)] : "";
     const ansTxt = q.mm && Array.isArray(q.mo) ? "請看上面標出的正確答案。" : `✅ 正確答案：${esc(q.o[sec.c])}`;
-    st.fb = {cls:"hint", html:`<b>🤔 這題先看答案，不扣陽光！</b>${afr}${why ? `<br>❌ ${esc(why)}` : ""}<br>${ansTxt}<br>📖 ${esc(sec.e || sec.h || "再讀一次題目的關鍵字。")}${q.u && sec.h ? `<br>💡 ${esc(sec.h)}` : ""}<br><small>這題稍後會再出現，再練習一次。</small>${afterBtns(false)}`};
+    st.fb = {cls:"hint", html:`<b>🤔 這題先看答案，不扣陽光！</b>${afr}${why ? `<br>❌ ${esc(why)}` : ""}<br>${ansTxt}<br>📖 ${esc(sec.e || sec.h || "再讀一次題目的關鍵字。")}${q.u && sec.h ? `<br>💡 ${esc(sec.h)}` : ""}<br><small>這題下一次闖關會再複習一次。</small>${afterBtns(false)}`};
     if(q.mm) st.msel = null;
     renderQ(); hud();
   }
@@ -2642,10 +3417,10 @@ document.addEventListener("click", ev => {
   if(d.kid){ SV.cur = d.kid; save(); renderTitle(); return; }
   if(d.sub){ subTab = d.sub; renderLevels(); return; }
   if(d.lv){ startLevel(d.lv); return; }
-  if(d.buy){ const D = DEF[d.buy], k = kid(); if(k.coins >= D.price){ k.coins -= D.price; k.unlock[d.buy] = 1; save(); toast(`🌱 解鎖 ${D.n}！`); renderShop(); } return; }
-  if(d.upg){ const U = UPGRADES.find(u => u.k === d.upg), k = kid(); if(k.coins >= U.price){ k.coins -= U.price; k.upg[U.k] = 1; save(); toast(`${U.e} 買到 ${U.n}！`); renderShop(); } return; }
+  if(d.buy){ return; }   // v3.3：商店改到 g8
+  if(d.upg){ return; }   // v3.3：商店改到 g8（永久升級有等級）
   if(d.seed){ if(!G || G.done || G.asking) return; G.sel = G.sel === d.seed ? null : d.seed;
-    if(G.sel && G.sel !== "shovel"){ const D = DEF[G.sel]; if(G.sun < D.cost){ toast(`還差 ${D.cost - G.sun} ☀，答對題目就有！`); G.sel = null; } else if(G.seedCd[G.sel] > 0){ toast("種子還在充能中⋯"); G.sel = null; } else toast(D.inst ? `${D.el} 點殭屍那一格，馬上丟下「${D.n}」（有植物的格子也可以）` : `🌱 點草地種下「${D.n}」`, 1300); }
+    if(G.sel && G.sel !== "shovel"){ const D = DEF[G.sel]; if(sunOf() < D.cost){ toast(`還差 ${D.cost - sunOf()} ☀，答對題目就有！`); G.sel = null; } else if(G.seedCd[G.sel] > 0){ toast("種子還在充能中⋯"); G.sel = null; } else toast(D.inst ? `${D.el} 點殭屍那一格，馬上丟下「${D.n}」（有植物的格子也可以）` : `🌱 點草地種下「${D.n}」`, 1300); }
     else if(G.sel === "shovel") toast("🧹 點要移除的植物（退一半陽光）", 1300);
     renderSeedsLight(); return; }
   if(!G && (d.opt !== undefined || d.mtog !== undefined || d.mmap !== undefined)) return;
