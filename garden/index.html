@@ -326,6 +326,17 @@ input.story{width:100%;font:inherit;font-size:18px;padding:10px;border:3px solid
 .mnode small{display:block;font-size:13px}.mnode.clr{background:#d9f7e3}.mnode.op{background:#ffe066}.mnode.lk{background:#c9c9c9;color:#555;box-shadow:none}
 .mnode.boss{border-color:#9b1030;width:96px}.mnode.cur{animation:askpulse 1.1s ease-in-out infinite;outline:4px solid #fff;outline-offset:-9px}
 @media (max-width:600px){.mnode{width:58px;min-height:56px;font-size:15px}.mnode.boss{width:64px}.mnode small{font-size:11px}.mwe{font-size:30px}.mwh h3{font-size:17px}}
+
+/* v3.3.1 答題面板：最上面的拖移把手＋清掉重選 */
+.qtb331{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:-4px -6px 8px;padding:6px;background:#e8f1fb;border:3px solid var(--line)}
+.qtb331 .qgrip{border:3px solid var(--line);background:#cfe3ff;font-weight:900;font-size:18px;padding:6px 14px;touch-action:none;cursor:grab;box-shadow:3px 3px 0 #0004;user-select:none;-webkit-user-select:none}
+.qtb331 .qgrip:active{cursor:grabbing;background:#b6d4ff}
+.qtb331 .qclr331{border:3px dashed #b23a48;background:#fff5f5;color:#8a1c2b;font-weight:900;font-size:17px;padding:6px 12px}
+.qtb331 .qtiph331{font-size:12px;color:#5b6475;font-weight:700;margin-left:auto}
+@media (max-width:600px){.qtb331 .qgrip{font-size:16px;padding:5px 10px}.qtb331 .qclr331{font-size:15px;padding:5px 9px}.qtb331 .qtiph331{display:none}}
+#qp.qmv331{background:transparent !important;pointer-events:none;z-index:30}   /* 拖走之後在上方狀態列的上面，把手不會被蓋住 */
+#qp.qmv331 #qpw{pointer-events:auto}
+#qpw.qdragged{position:fixed !important;right:auto !important;bottom:auto !important;margin:0 !important;z-index:20;height:auto !important;max-height:calc(100vh - 8px);overflow-y:auto}
 </style>
 </head>
 <body>
@@ -761,7 +772,7 @@ window.SB_STUDY = {init(h){ H = h; }, open, close, semWeek, unitOpen, clockSVG, 
 /* 雙寶知識花園保衛戰（塔防＋答題複習）
    題庫與「雙寶複習冒險隊」同一份；答案、提示、解說都加密，作答後才解開
    存檔：localStorage「shuangbao-garden-save」（和寵物遊戲的存檔完全分開） */
-const GARDEN_VERSION = "3.3.0";
+const GARDEN_VERSION = "3.3.1";
 // v3：兩個家庭（家庭密碼登入，和冒險隊共用登入）。咪萌家沿用原本的花園存檔；奶哥家用自己的存檔
 const FAM = (window.SB_FAMILY && SB_FAMILY.current()) || null, FAMID = FAM ? FAM.id : "mimeng", NAIGE = FAMID === "naige";
 const SAVE_KEY = NAIGE ? "shuangbao-garden-save-naige" : "shuangbao-garden-save";
@@ -3070,7 +3081,7 @@ helpHTML = function(){ return __help33() + `<h3>🆕 v3.3 新東西</h3><div cla
   <li>🛒 商店分頁：植物升級（Lv.1～5）、永久強化、戰鬥道具（🎒）、帽子／草地主題／花園裝飾、神秘包。</li>
   <li>📝 題目不重複：同一關會把題庫出完才重複；答錯的題目下一次闖關會再複習一次。</li></ul></div>`; };
 const __gt33 = go;
-go = function(s){ __gt33(s); if(s === "title" && !SV.seen33){ SV.seen33 = 1; save(); setTimeout(() => toast(`🆕 花園保衛戰 v${GARDEN_VERSION}：新殭屍、新植物、帶上場最多 20 種、商店大更新！`, 4200), 500); } };
+go = function(s){ __gt33(s); if(s === "title" && !SV.seen33){ if(+SV.seen33 >= 2) return; const first = !SV.seen33; SV.seen33 = 2; save(); setTimeout(() => toast(first ? `🆕 花園保衛戰 v${GARDEN_VERSION}：新殭屍、新植物、帶上場最多 20 種、商店大更新！<br>✥ 答題框最上面的「拖移」可以按住移動答題框（連點兩下回原位）` : `🆕 v${GARDEN_VERSION}：答題框最上面多了「✥ 拖移」，按住可以移動答題框（連點兩下回原位）；複選／排序／配對的「↺ 清掉重選」也移到最上面了`, 4600), 500); } };
 window.__g33 = {deckMax, applyUpg33, plvPrice, pickQ33, wideQs33, uniqQ33, normQ33, zAvail33, migrate33, PERM33, ITEMS33, BOXES33, THEMES33, HATS33, DECOS33, NEW_PLANTS33, NEWZ33, NEWZ33_G2,
   get G(){ return G; }, get SV(){ return SV; }, useItem33, openBag33, boxOpen, z33, cardQs, openUnitQs};
 
@@ -3208,6 +3219,65 @@ document.addEventListener("click", ev => {
   if(d.mapback){ quitLevel(); return; }
 });
 window.__g33.map = {WORLDS33, mapCid33, mapIdx33, mapOpen33, mapCleared33, mapFrontier33, mapZs33, isBoss33, MAP_N33, renderMap33, waterOK33};
+
+/* ========== v3.3.1：答題面板最上面的「✥ 拖移」把手＋「↺ 清掉重選」 ========== */
+const QPOS_KEY33 = "shuangbao-garden-qpos";
+function qposGet33(){ try{ const o = JSON.parse(localStorage.getItem(QPOS_KEY33) || "null"); return o && isFinite(o.l) && isFinite(o.t) ? o : null; }catch(e){ return null; } }
+function qposSet33(p){ try{ if(p) localStorage.setItem(QPOS_KEY33, JSON.stringify({l:Math.round(p.l), t:Math.round(p.t)})); else localStorage.removeItem(QPOS_KEY33); }catch(e){} }
+function qDragClamp33(l, t){
+  const pw = $("qpw"), w = pw.offsetWidth, h = pw.offsetHeight, vw = window.innerWidth, vh = window.innerHeight;
+  const hy = Math.min(48, h);   // 上下至少留把手那一排
+  return {l:Math.max(0, Math.min(l, vw - w)), t:Math.max(Math.min(t, vh - hy), 0)};   // 左右整個面板都在畫面裡（把手、清掉重選一直看得到）
+}
+function qDragApply33(){
+  const qp = $("qp"), pw = $("qpw"); if(!qp || !pw) return;
+  const p = qposGet33(), on = qp.classList.contains("on");
+  qp.classList.toggle("qmv331", !!(p && on));
+  if(!p || !on){ if(pw.classList.contains("qdragged")){ pw.classList.remove("qdragged"); pw.style.left = pw.style.top = pw.style.width = ""; } return; }
+  if(!pw.classList.contains("qdragged")){ const r = pw.getBoundingClientRect(); pw.style.width = Math.round(r.width) + "px"; pw.classList.add("qdragged"); }
+  const c = qDragClamp33(p.l, p.t); pw.style.left = c.l + "px"; pw.style.top = c.t + "px";
+}
+function qDragBar33(){
+  const q = G && G.q, st = G && G.qs, multi = !!(q && st && q.mm && Array.isArray(q.ms) && Array.isArray(q.mo) && !st.done && !st.fb);
+  return `<div class="qtb331"><button class="qgrip" type="button" data-qdrag="1" aria-label="拖移答題面板（連點兩下回到原位）">✥ 拖移</button>`
+    + (multi ? `<button class="qclr331" type="button" data-mclr="1">↺ 清掉重選</button>` : "")
+    + `<span class="qtiph331">按住拖移可以移動答題框・連點兩下回原位</span></div>`;
+}
+const __rq331 = renderQ;
+renderQ = function(){ __rq331(); const pw = $("qpw"); if(pw && G && G.q && !pw.querySelector(".qtb331")) pw.insertAdjacentHTML("afterbegin", qDragBar33()); qDragApply33(); };
+new MutationObserver(qDragApply33).observe($("qp"), {attributes:true, attributeFilter:["class"]});
+window.addEventListener("resize", () => { const p = qposGet33(); if(p){ qDragApply33(); const c = qDragClamp33(p.l, p.t); if(c.l !== p.l || c.t !== p.t) qposSet33(c); } });
+
+(function(){
+  let D = null, lastTap = 0, lastX = 0, lastY = 0;
+  const handle = ev => ev.target.closest && ev.target.closest("[data-qdrag]");
+  document.addEventListener("pointerdown", ev => {
+    const h = handle(ev); if(!h) return; ev.preventDefault(); ev.stopPropagation();
+    const r = $("qpw").getBoundingClientRect();
+    D = {id:ev.pointerId, x0:ev.clientX, y0:ev.clientY, l0:r.left, t0:r.top, moved:false};
+    try{ h.setPointerCapture(ev.pointerId); }catch(e){}
+  }, true);
+  document.addEventListener("pointermove", ev => {
+    if(!D || ev.pointerId !== D.id) return; ev.preventDefault(); ev.stopPropagation();
+    const dx = ev.clientX - D.x0, dy = ev.clientY - D.y0;
+    if(!D.moved && Math.hypot(dx, dy) < 6) return; D.moved = true;
+    const c = qDragClamp33(D.l0 + dx, D.t0 + dy), pw = $("qpw");
+    if(!pw.classList.contains("qdragged")){ pw.style.width = Math.round(pw.getBoundingClientRect().width) + "px"; pw.classList.add("qdragged"); }
+    pw.style.left = c.l + "px"; pw.style.top = c.t + "px"; D.cur = c;
+  }, {capture:true, passive:false});
+  const end = ev => {
+    if(!D || ev.pointerId !== D.id) return; ev.preventDefault(); ev.stopPropagation();
+    const d = D; D = null; const now = performance.now();
+    if(d.moved){ if(d.cur) qposSet33(d.cur); qDragApply33(); lastTap = 0; return; }
+    // 連點兩下（沒有拖動）：回到原本的位置
+    if(now - lastTap < 450 && Math.hypot(ev.clientX - lastX, ev.clientY - lastY) < 30){ lastTap = 0; qposSet33(null); qDragApply33(); if(typeof toast === "function") toast("✥ 答題框回到原本的位置", 1400); return; }
+    lastTap = now; lastX = ev.clientX; lastY = ev.clientY;
+  };
+  document.addEventListener("pointerup", end, true);
+  document.addEventListener("pointercancel", ev => { if(D && ev.pointerId === D.id){ if(D.moved && D.cur) qposSet33(D.cur); D = null; } }, true);
+  document.addEventListener("click", ev => { if(handle(ev)){ ev.preventDefault(); ev.stopPropagation(); } }, true);
+  document.addEventListener("dblclick", ev => { if(handle(ev)){ ev.preventDefault(); ev.stopPropagation(); } }, true);
+})();
 /* ---------- 題目面板 ---------- */
 const FMT = {multi:"☑️ 複選", read:"📖 閱讀題組", table:"📊 看表格", order:"🔢 排順序", match:"🔗 配對", tf:"⭕❌ 是非"};
 function nextQ(){
@@ -3244,7 +3314,7 @@ function mqHTML(q){
     body = `<p class="mnote">🔗 每一列點一個代號</p><div class="mlegend">${(q.mch || []).map(c => `<span>${esc(c)}</span>`).join("")}</div>${q.ms.map((it, r) =>
       `<div class="mrow"><b>${right ? "✅ " : ""}${esc(it)}</b>${(q.mch || []).map((c, v) => `<button class="mc ${(right ? right[r] === v : sel[r] === v) ? "on" : ""}" data-mmap="${r}" data-v="${v}" ${lock ? "disabled" : ""}>${esc(String(c).split(" ")[0])}</button>`).join("")}</div>`).join("")}`;
   }
-  const act = lock ? "" : `<div class="mact"><button class="pbtn mint" data-msub="1" ${mqReady(q, sel) ? "" : "disabled"}>✅ 送出答案</button><button class="pbtn gray" data-mclr="1">↺ 重選</button></div>`;
+  const act = lock ? "" : `<div class="mact"><button class="pbtn mint" data-msub="1" ${mqReady(q, sel) ? "" : "disabled"}>✅ 送出答案</button></div>`;
   return `<div class="mq">${body}${act}</div>`;
 }
 function quizModeHTML(){
