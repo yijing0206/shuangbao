@@ -516,7 +516,7 @@ function renderHome(){
   <div class="stats"><span class="chip">🔥 最高連對 ${K.best.streak}</span><span class="chip">🧠 不看提示連對 ${K.best.run}</span><span class="chip">🌟 單日最多 ${K.best.day} 星</span><span class="chip">✅ 解開 ${Object.values(K.solved).filter(x => x.ok).length} 題</span></div>
   <div class="sea">${D.islands.filter(islAvail).map(I => { const open = islOpen(I), tot = D.problems.filter(p => p.isl === I.id && eligible(p)).length, got = solvedIn(p => p.isl === I.id && eligible(p));
     return `<button class="isl ${open ? "" : "lock"} ${open && !got ? "new" : ""}" style="--c:${I.c}" data-isl="${I.id}"><span class="e">${I.e}</span><b>${I.n}</b><small>${I.about}</small>${open ? `<span class="prog">${got} / ${tot}</span>` : `<span class="prog">還差 ⭐ ${I.need[G()] - K.stars}</span>`}</button>`; }).join("")}</div>
-  <div class="links"><a class="btn sm" href="../">🐾 雙寶複習冒險隊</a><a class="btn sm" href="../garden/">🌻 花園保衛戰</a><button class="btn sm" data-a="fam">🔁 切換家庭</button></div>
+  <div class="links"><a class="btn sm" href="../">🐾 雙寶複習冒險隊</a><a class="btn sm" href="../garden/">🌻 花園保衛戰</a><a class="btn sm" href="../think/">🧭 思考冒險島</a><button class="btn sm" data-a="fam">🔁 切換家庭</button></div>
   <p class="pb">版本 v${MATH_VERSION}｜存檔在這台平板（${SAVE_KEY}）</p>`;
 }
 function renderIsland(id){
