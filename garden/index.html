@@ -416,6 +416,101 @@ input.story{width:100%;font:inherit;font-size:18px;padding:10px;border:3px solid
 </div></section>
 <div id="ov"><div class="card" id="ovb"></div></div>
 <div id="toast"></div>
+<script>/* 雙寶「專心作答」守門員 SBGuard v1（所有遊戲共用）
+   只收回「亂猜的那一題」的獎勵；不改存檔、不扣已存的金幣／星星。每個孩子（key）各有自己的等級與專心度。 */
+(function(){
+  if(window.SBGuard) return;
+  var SK = "sbguard-v1", MEM = {};
+  function all(){ try{ var s = JSON.parse(sessionStorage.getItem(SK) || "null"); if(s && typeof s === "object") return s; }catch(e){} return MEM; }
+  function ld(k){ var v = all()[k || ""]; return v && typeof v.lvl === "number" ? {lvl:v.lvl, honest:v.honest || 0} : {lvl:0, honest:0}; }
+  function sv(k, v){ var a = all(); a[k || ""] = v; MEM = a; try{ sessionStorage.setItem(SK, JSON.stringify(a)); }catch(e){} }
+  var CFG = {
+    shortLen:10, shortMs:1200, baseMs:1400, perChar:50, minMs:2000, maxMs:4000,   // 第一次作答：讀題至少要的時間（依題目長度；很短的題目放寬）
+    rapidMs:3000,        // 同一題錯了之後，3 秒內又送出 → 連點亂試
+    chainFastMs:4500, chainN:3,   // 連續 3 次「答錯＋很快就送出（4.5 秒內，長題為讀題門檻的 2 倍內）」→ 亂猜
+    locks:[0, 0, 5, 10, 15],      // 第 1 次警告；第 2、3、4 次起冷卻 5／10／15 秒
+    decayEvery:3,        // 連續 3 題認真答對 → 等級降 1
+    gateMs:4000          // 亂猜後解說至少要讀 4 秒才能往下
+  };
+  var CX = {}, ovEl = null, tick = null, gate = {until:0, sel:""}, gateT = null;
+  function now(){ return Date.now(); }
+  function cx(k){ k = k || ""; return CX[k] || (CX[k] = {cur:null, rnd:{n:0, g:0}, chain:0}); }
+  function minFor(len){ return len <= CFG.shortLen ? CFG.shortMs : Math.max(CFG.minMs, Math.min(CFG.maxMs, CFG.baseMs + len * CFG.perChar)); }
+  function css(){
+    if(document.getElementById("sbg-css")) return; var s = document.createElement("style"); s.id = "sbg-css";
+    s.textContent = "#sbg-ov{position:fixed;inset:0;z-index:2147483000;display:none;align-items:center;justify-content:center;background:rgba(30,35,50,.55);padding:16px;touch-action:none}" +
+      "#sbg-ov.on{display:flex}#sbg-ov .sbg-card{background:#fffdf6;color:#2b2f3a;border-radius:20px;max-width:420px;width:100%;padding:22px 20px 18px;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.35);font-family:inherit}" +
+      "#sbg-ov .sbg-e{font-size:46px;line-height:1.1}#sbg-ov h2{margin:6px 0 4px;font-size:24px;color:#2b2f3a}#sbg-ov p{margin:6px 0;font-size:16px;line-height:1.5;color:#4a4f5c}" +
+      "#sbg-ov .sbg-n{font-size:56px;font-weight:900;color:#e0662f;line-height:1.1;margin:4px 0;min-height:62px}#sbg-ov button{margin-top:10px;font-size:18px;font-weight:800;padding:12px 26px;border-radius:14px;border:0;background:#f4a43a;color:#fff;cursor:pointer;min-height:48px}" +
+      "#sbg-ov button[disabled]{background:#c9c9c9;cursor:default}.sbg-meter{display:inline-block;font-size:13px;font-weight:700;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.75);color:#555;white-space:nowrap}" +
+      ".sbg-meter b{letter-spacing:1px;color:#2f9e6b}.sbg-meter.low b{color:#e0662f}.sbg-gate{opacity:.45!important}" +
+      "#sbg-toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);z-index:2147482999;background:#2b2f3a;color:#fff;padding:9px 16px;border-radius:12px;font-size:15px;display:none}";
+    document.head.appendChild(s);
+  }
+  function dots(k){ var miss = Math.min(5, cx(k).rnd.g); return new Array(5 - miss + 1).join("●") + new Array(miss + 1).join("○"); }
+  var G = {
+    cfg:CFG,
+    state:function(k){ var s = ld(k), c = cx(k); return {lvl:s.lvl, honest:s.honest, round:{n:c.rnd.n, g:c.rnd.g}, locked:!!(ovEl && ovEl.classList.contains("on")), gateLeft:Math.max(0, gate.until - now())}; },
+    reset:function(k){ sv(k, {lvl:0, honest:0}); CX[k || ""] = null; },   // 只給測試用，不動遊戲存檔
+    round:function(k){ cx(k).rnd = {n:0, g:0}; G.refresh(); },
+    meterHTML:function(k){ var g = cx(k).rnd.g; return '<span class="sbg-meter' + (g >= 2 ? " low" : "") + '" data-sbgk="' + (k || "") + '" title="專心度：認真讀題、想過再答，點點才會滿（不跟別人比）">🎯 專心度 <b>' + dots(k) + '</b></span>'; },
+    refresh:function(){ document.querySelectorAll(".sbg-meter").forEach(function(e){ var k = e.getAttribute("data-sbgk") || "", h = dots(k), b = e.querySelector("b"); if(b && b.textContent !== h) b.textContent = h; e.classList.toggle("low", cx(k).rnd.g >= 2); }); },
+    /* 出新題時呼叫：text＝題目文字；extra＝選項大約多長；k＝孩子代號（沒有就空） */
+    begin:function(text, extra, k){ var len = String(text || "").length + (extra || 0), t = now(); cx(k).cur = {last:t, lastWrong:0, min:minFor(len), tries:0, guessed:false, len:len}; },
+    /* 每次送出答案呼叫（ok＝這次答得對不對）。回傳 {guess, why, lvl, action:'none'|'warn'|'lock', sec} */
+    judge:function(ok, k){
+      var c = cx(k), cur = c.cur, t = now(), r = {guess:false, why:"", lvl:ld(k).lvl, action:"none", sec:0};
+      if(!cur) return r;
+      var dt = t - cur.last, first = cur.tries === 0, why = ""; cur.tries++;
+      if(first && dt < cur.min) why = "fast";
+      else if(!first && cur.lastWrong && t - cur.lastWrong < CFG.rapidMs) why = "rapid";
+      if(!ok){ if(dt < Math.max(CFG.chainFastMs, cur.min * 2)) c.chain++; else c.chain = 0; if(!why && c.chain >= CFG.chainN) why = "chain"; cur.lastWrong = t; }
+      else c.chain = 0;
+      cur.last = t; c.rnd.n++;
+      var s = ld(k);
+      if(why && !cur.guessed){
+        cur.guessed = true; c.chain = 0; c.rnd.g++; s.lvl++; s.honest = 0; sv(k, s);
+        r.guess = true; r.why = why; r.lvl = s.lvl; r.action = s.lvl <= 1 ? "warn" : "lock"; r.sec = CFG.locks[Math.min(s.lvl, CFG.locks.length - 1)] || 0;
+      } else if(why){ r.guess = true; r.why = why; r.lvl = s.lvl; }
+      else if(ok && !cur.guessed){ s.honest++; if(s.honest >= CFG.decayEvery){ s.honest = 0; if(s.lvl > 0) s.lvl--; } sv(k, s); r.lvl = s.lvl; }
+      G.refresh();
+      return r;
+    },
+    /* 顯示警告／冷卻畫面；done 在關閉後呼叫。o.gateSel＝亂猜後暫時不能按的「下一題」按鈕選擇器 */
+    show:function(res, done, o){
+      if(!res || !res.guess || res.action === "none"){ if(done) done(); return false; }
+      css(); o = o || {};
+      if(!ovEl){ ovEl = document.createElement("div"); ovEl.id = "sbg-ov"; ovEl.setAttribute("role", "alertdialog"); document.body.appendChild(ovEl); }
+      var reason = res.why === "fast" ? "題目還沒讀完就送出了。" : res.why === "rapid" ? "同一題連續很快地亂點。" : "連續好幾題都很快地答錯。";
+      var lock = res.action === "lock", left = res.sec;
+      ovEl.innerHTML = '<div class="sbg-card"><div class="sbg-e">' + (lock ? "🧘" : "🐢") + '</div><h2>' + (lock ? "冷靜一下，再想一次" : "先看清楚題目再作答喔") + '</h2><p>' + reason + '這一題先不給獎勵，把解說看懂更重要。</p>' +
+        (lock ? '<div class="sbg-n" id="sbg-n">' + left + '</div><p id="sbg-s">倒數結束就可以繼續（這段時間不能作答）</p>' : '') +
+        '<button id="sbg-b" ' + (lock ? "disabled" : "") + '>' + (lock ? "請等一下…" : "好，我會看清楚") + '</button></div>';
+      ovEl.classList.add("on");
+      var b = ovEl.querySelector("#sbg-b"), nEl = ovEl.querySelector("#sbg-n"), closed = false;
+      function close(){ if(closed) return; closed = true; clearInterval(tick); ovEl.classList.remove("on"); ovEl.innerHTML = ""; G.gate(o.gateSel, CFG.gateMs); if(o.onClose) o.onClose(); if(done) done(); }
+      b.onclick = close;
+      if(lock){ var end = now() + left * 1000; clearInterval(tick); tick = setInterval(function(){ var l = Math.max(0, Math.ceil((end - now()) / 1000)); if(nEl && nEl.textContent !== String(l)) nEl.textContent = l; if(l <= 0){ clearInterval(tick); b.disabled = false; b.textContent = "好，我再看一次解說"; var s = ovEl.querySelector("#sbg-s"); if(s) s.textContent = "準備好了就按下去"; } }, 250); }
+      return true;
+    },
+    /* 亂猜後：解說至少讀 ms 毫秒，符合 sel 的按鈕（下一題等）暫時不能按 */
+    gate:function(sel, ms){
+      if(!sel || !(ms > 0)) return; css(); gate = {until:now() + ms, sel:sel}; clearInterval(gateT);
+      function paint(on){ document.querySelectorAll(gate.sel).forEach(function(e){ e.classList.toggle("sbg-gate", on); }); }
+      paint(true); gateT = setInterval(function(){ if(now() >= gate.until){ clearInterval(gateT); paint(false); gate = {until:0, sel:""}; } else paint(true); }, 400);
+    },
+    gateLeft:function(){ return Math.max(0, gate.until - now()); }
+  };
+  document.addEventListener("click", function(ev){
+    if(!gate.until || now() >= gate.until || !gate.sel) return;
+    var t = ev.target && ev.target.closest ? ev.target.closest(gate.sel) : null; if(!t) return;
+    ev.stopPropagation(); ev.preventDefault();
+    css(); var el = document.getElementById("sbg-toast"); if(!el){ el = document.createElement("div"); el.id = "sbg-toast"; document.body.appendChild(el); }
+    el.textContent = "📖 先把解說讀完喔（還要 " + Math.ceil((gate.until - now()) / 1000) + " 秒）"; el.style.display = "block"; clearTimeout(el._t); el._t = setTimeout(function(){ el.style.display = "none"; }, 1400);
+  }, true);
+  window.SBGuard = G;
+})();
+</script>
 <script>/* ===== 雙寶家庭登入（冒險隊／花園保衛戰共用）v9 =====
    兩個家庭：咪萌家、奶哥家。家庭密碼不存明碼：只放「加鹽 PBKDF2 雜湊」用來檢查，
    雲端家庭資料夾的代碼也是從密碼算出來的（不知道密碼就找不到另一家的資料）。
@@ -713,9 +808,10 @@ function flip(i){
 function newQuiz(f){
   const qs = shuffle(H.getQs(f.u.uid)).slice(0, 10);
   V.qz = {uid:f.u.uid, qs, i:0, st:null, first:0, wrong:[], end:false};
+  if(window.SBGuard) SBGuard.round();
   nextQ();
 }
-function nextQ(){ const z = V.qz; const q = z.qs[z.i]; z.st = q ? {order:shuffle(q.o.map((_, i) => i)), picked:[], done:false, fb:null} : null; }
+function nextQ(){ const z = V.qz; const q = z.qs[z.i]; z.st = q ? {order:shuffle(q.o.map((_, i) => i)), picked:[], done:false, fb:null} : null; if(q && window.SBGuard) SBGuard.begin(q.q, q.o.join("").length / 2); }
 function quizHTML(f){
   if(!V.qz || V.qz.uid !== f.u.uid) newQuiz(f);
   const z = V.qz;
@@ -727,7 +823,7 @@ function quizHTML(f){
       <div class="sm-row"><button class="sm-btn sun" data-sm="qre">🔁 再練一次（換題目）</button><button class="sm-btn mint" data-sm="back">🗺️ 回地圖</button></div>`;
   }
   const q = z.qs[z.i], st = z.st, sec = st.done ? H.secret(q) : null;
-  let h = `<div class="sm-row"><span class="sm-chip">第 ${z.i + 1} / ${z.qs.length} 題</span>${q.fmt === "tf" ? `<span class="sm-chip">⭕❌ 是非</span>` : ""}${canSpeak() ? `<button class="sm-tts" data-sm="sayq">🔊 唸題目</button>` : ""}</div>`;
+  let h = `<div class="sm-row"><span class="sm-chip">第 ${z.i + 1} / ${z.qs.length} 題</span>${window.SBGuard ? SBGuard.meterHTML() : ""}${q.fmt === "tf" ? `<span class="sm-chip">⭕❌ 是非</span>` : ""}${canSpeak() ? `<button class="sm-tts" data-sm="sayq">🔊 唸題目</button>` : ""}</div>`;
   h += clocksHTML(q) + `<div class="sm-q">${esc(q.q)}</div><div class="sm-opts">${st.order.map((oi, n) => { const bad = st.picked.includes(oi), ok = sec && sec.c === oi;
     return `<button class="sm-opt ${bad ? "bad" : ""} ${ok ? "ok" : ""}" data-l="${"ABCD"[n]}" data-sm="ans" data-o="${oi}" ${st.done || bad ? "disabled" : ""}>${esc(q.o[oi])}</button>`; }).join("")}</div>`;
   if(st.fb) h += `<div class="sm-fb ${st.fb.c}">${st.fb.h}</div><div class="sm-row"><button class="sm-btn sun" data-sm="qn">${z.i < z.qs.length - 1 ? "下一題 ▶" : "看成績 ⭐"}</button></div>`;
@@ -736,10 +832,13 @@ function quizHTML(f){
 function answer(oi){
   const z = V.qz, q = z.qs[z.i], st = z.st; if(!q || st.done) return;
   const sec = H.secret(q); st.done = true;
-  if(oi === sec.c){ if(!st.picked.length) z.first++; st.fb = {c:"good", h:`<b>✅ 答對了！</b><br>${esc(sec.e || "")}`}; if(H.onReward) H.onReward(V.g, "q", 1); }
+  const gj = window.SBGuard ? SBGuard.judge(oi === sec.c) : null;   // v9.3：亂猜偵測（答太快＝這題不給獎勵）
+  if(oi === sec.c && gj && gj.guess){ z.wrong.push(q); st.fb = {c:"hint", h:`<b>🐢 答得太快了，這題先不算分</b><br>先把解說看懂：${esc(sec.e || "")}<br><small>這題會放進「再看一次」的清單。</small>`}; }
+  else if(oi === sec.c){ if(!st.picked.length) z.first++; st.fb = {c:"good", h:`<b>✅ 答對了！</b><br>${esc(sec.e || "")}`}; if(H.onReward) H.onReward(V.g, "q", 1); }
   else { st.picked.push(oi); z.wrong.push(q); const why = sec.w && sec.w[String(oi)];
     st.fb = {c:"hint", h:`<b>🤔 再想一想～正確答案是「${esc(q.o[sec.c])}」</b>${why ? `<br>❌ ${esc(why)}` : ""}<br>📖 ${esc(sec.e || "")}${sec.h ? `<br>💡 ${esc(sec.h)}` : ""}`}; }
   renderUnit();
+  if(gj && gj.guess) SBGuard.show(gj, null, {gateSel:'[data-sm="qn"]'});
 }
 function finishQuiz(){
   const z = V.qz; z.end = true; const acc = z.first / z.qs.length, st = acc >= 0.9 ? 3 : acc >= 0.7 ? 2 : 1;
@@ -772,7 +871,7 @@ window.SB_STUDY = {init(h){ H = h; }, open, close, semWeek, unitOpen, clockSVG, 
 /* 雙寶知識花園保衛戰（塔防＋答題複習）
    題庫與「雙寶複習冒險隊」同一份；答案、提示、解說都加密，作答後才解開
    存檔：localStorage「shuangbao-garden-save」（和寵物遊戲的存檔完全分開） */
-const GARDEN_VERSION = "3.3.1";
+const GARDEN_VERSION = "3.4.0";
 // v3：兩個家庭（家庭密碼登入，和冒險隊共用登入）。咪萌家沿用原本的花園存檔；奶哥家用自己的存檔
 const FAM = (window.SB_FAMILY && SB_FAMILY.current()) || null, FAMID = FAM ? FAM.id : "mimeng", NAIGE = FAMID === "naige";
 const SAVE_KEY = NAIGE ? "shuangbao-garden-save-naige" : "shuangbao-garden-save";
@@ -1095,7 +1194,7 @@ function baseG(cid, g, card, lv, easy){
     stats:{ans:0, first:0, retry:0, wrong:[], kills:0, streak:0, best:0, hard:0}, newTraits:[], lostHeart:false, done:false,
     trickle:0, coinsGot:0, lastRow:-1, warned:{}, prepT:0, chips:0};
 }
-function startLevel(cid){
+function startLevel(cid){ if(window.SBGuard) SBGuard.round();
   const g = SV.cur, k = kid(), c = cardOf(cid), easy = !!SV.set.easy, lv = 1 + (k.wins[cid] || 0);
   if(!c || !unitOpenWk(c)){ toast("這個單元還沒開放喔"); return; }
   G = Object.assign(baseG(cid, g, c, lv, easy), {
@@ -3058,6 +3157,7 @@ nextQ = function(){
   const q = pickQ33();
   if(!q){ toast("這個年級目前開放的單元還沒有題目"); closeAsk(); if(G.phase === "quiz") beginPrep(); return; }
   G.q = q; G.qs = {tries:0, picked:[], done:false, order:shuffle(q.o.map((_, i) => i)), msel:null, fb:null, who:G.team ? (G.net ? G.net.me : G.team.turn % G.team.players.length) : -1, hint:false};
+  if(window.SBGuard) SBGuard.begin((q.p || "") + q.q, (q.mm ? (q.ms || []).join("").length : 0) + q.o.join("").length / 2);   // v3.4：亂猜守門員開始計時
   renderQ(); const box = $("qpw") || $("qp"); if(box) box.scrollTop = 0; if($("qp")) $("qp").scrollTop = 0;
 };
 function qReview33(q, who){
@@ -3288,6 +3388,7 @@ function nextQ(){
   else { if(G.qi >= G.pool.length){ G.pool = shuffle(G.pool); G.qi = 0; } q = G.pool[G.qi++]; if(G.q && q && q.id === G.q.id && G.pool.length > 1){ q = G.pool[G.qi % G.pool.length]; G.qi++; } }
   if(!q){ toast("這個年級目前開放的單元還沒有題目"); closeAsk(); if(G.phase === "quiz") beginPrep(); return; }
   G.q = q; G.qs = {tries:0, picked:[], done:false, order:shuffle(q.o.map((_, i) => i)), msel:null, fb:null, who:G.team ? (G.net ? G.net.me : G.team.turn % G.team.players.length) : -1, hint:false};
+  if(window.SBGuard) SBGuard.begin((q.p || "") + q.q, (q.mm ? (q.ms || []).join("").length : 0) + q.o.join("").length / 2);   // v3.4：亂猜偵測開始計時
   renderQ(); const box = $("qpw") || $("qp"); if(box) box.scrollTop = 0; if($("qp")) $("qp").scrollTop = 0;
 }
 const qReward = q => 80 + (q.d === 3 ? 30 : 0) + (isLongQ(q) ? 30 : 0);
@@ -3340,7 +3441,7 @@ function renderQ(){
   const unitC = q.u && UNITS[q.u];
   $("qp").classList.toggle("big", q.g === "g2");
   let h = quizModeHTML();
-  h += `<div class="qh"><span class="tag" style="background:${S0.c}">${S0.el} ${subj}</span>${q.d === 3 ? `<span class="tag hard">★★★ 挑戰</span>` : ""}${fmt ? `<span class="tag fmt">${fmt}</span>` : ""}<span class="tag">答對 +${qReward(q)} ☀</span>${G.stats.streak >= 2 ? `<span class="tag stk">🔥 連對 ${G.stats.streak}</span>` : ""}
+  h += `<div class="qh"><span class="tag" style="background:${S0.c}">${S0.el} ${subj}</span>${q.d === 3 ? `<span class="tag hard">★★★ 挑戰</span>` : ""}${fmt ? `<span class="tag fmt">${fmt}</span>` : ""}<span class="tag">答對 +${qReward(q)} ☀</span>${G.stats.streak >= 2 ? `<span class="tag stk">🔥 連對 ${G.stats.streak}</span>` : ""}${window.SBGuard ? SBGuard.meterHTML() : ""}
     ${SBS && SBS.canSpeak() ? `<button class="ttsb" data-tts="1">🔊 唸題目</button>` : ""}${unitC && unitC.points.length ? `<button class="ttsb hintb" data-hintc="1">💡 重點卡</button>` : ""}</div>`;
   if(st.hint && unitC) h += `<div class="hintc"><b>💡 ${esc(unitC.name)}・學習重點</b><ul>${unitC.points.map(p => `<li>${esc(p).replace(/｜/g, "；")}</li>`).join("")}</ul></div>`;
   h += ctxHTML(q) + (SBS ? SBS.clocksHTML(q) : "") + `<div class="qq">${esc(q.q)}</div>`;
@@ -3358,8 +3459,9 @@ function answer(oi, ev){
   const sec = secret(q);
   const P = G.team ? G.team.players[st.who] : null, solo = !P, K = P ? (P.prof ? SV.kids[P.prof] : null) : kid();
   const trait = (k2, why) => { if(solo) gainTrait(k2, why); };
+  const gj = window.SBGuard ? SBGuard.judge(oi === sec.c) : null, gs = !!(gj && gj.guess);   // v3.4：答太快／連點亂猜 → 這題不給獎勵
   st.tries++; G.stats.ans++; if(K) K.ans++; if(P) P.ans++;
-  if(oi === sec.c){
+  if(oi === sec.c && !gs){
     st.done = true; const first = st.tries === 1; let gain = first ? qReward(q) : 25, extra = "";
     if(first){ G.stats.first++; G.stats.streak++; G.stats.best = Math.max(G.stats.best, G.stats.streak); if(K) K.right++;
       if(P){ P.first++; P.chips++; G.chips++; extra += `<br>🎖️ 戰備籌碼 +1（團隊共 ${G.chips}）`; }
@@ -3374,15 +3476,18 @@ function answer(oi, ev){
     renderQ(); hud(); renderSeedsLight();
   } else {
     st.done = true;
-    if(oi >= 0 && !st.picked.includes(oi)) st.picked.push(oi);
+    if(oi >= 0 && oi !== sec.c && !st.picked.includes(oi)) st.picked.push(oi);
     G.stats.streak = 0; sfx.bad(); if(G.net) netAnswered(false, false, 0);
     const afr = askForResult(false, false);
     if(st.tries === 1){ G.stats.wrong.push(q.id); qReview33(q, st.who); }   // v3.3：答錯的題目這一輪不再出現，下一次闖關再複習
     const why = oi >= 0 && sec.w ? sec.w[String(oi)] : "";
     const ansTxt = q.mm && Array.isArray(q.mo) ? "請看上面標出的正確答案。" : `✅ 正確答案：${esc(q.o[sec.c])}`;
-    st.fb = {cls:"hint", html:`<b>🤔 這題先看答案，不扣陽光！</b>${afr}${why ? `<br>❌ ${esc(why)}` : ""}<br>${ansTxt}<br>📖 ${esc(sec.e || sec.h || "再讀一次題目的關鍵字。")}${q.u && sec.h ? `<br>💡 ${esc(sec.h)}` : ""}<br><small>這題下一次闖關會再複習一次。</small>${afterBtns(false)}`};
+    let loss = 0;   // 亂猜的小處罰：只扣「這場戰場上的陽光」，不碰已存的金幣、星星
+    if(gs && gj.lvl >= 2){ loss = 25 * Math.min(3, gj.lvl - 1); const own = G.team && G.team.split ? planter() : G; const had = G.team && G.team.split ? own.sun : G.sun; loss = Math.min(loss, Math.max(0, had)); if(G.team && G.team.split) own.sun -= loss; else G.sun -= loss; }
+    st.fb = {cls:"hint", html:`<b>${gs ? "🐢 答得太快了，這題先不算分" + (loss ? "，陽光 -" + loss + " ☀" : "") + "！" : "🤔 這題先看答案，不扣陽光！"}</b>${afr}${why ? `<br>❌ ${esc(why)}` : ""}<br>${ansTxt}<br>📖 ${esc(sec.e || sec.h || "再讀一次題目的關鍵字。")}${q.u && sec.h ? `<br>💡 ${esc(sec.h)}` : ""}<br><small>這題下一次闖關會再複習一次。</small>${afterBtns(false)}`};
     if(q.mm) st.msel = null;
     renderQ(); hud();
+    if(gs) SBGuard.show(gj, null, {gateSel:'[data-next],[data-askmore],[data-playon]'});
   }
 }
 function mqSubmit(ev){
