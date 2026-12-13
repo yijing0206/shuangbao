@@ -96,11 +96,11 @@ main{max-width:640px;margin:0 auto;padding:4px 14px 20px}
 <div class="ov" id="ov"><div class="sheet" id="sheet"></div></div>
 <div class="show" id="show"></div>
 <div class="toast" id="toast"></div>
-<script src="data.js?v=1.0.0"></script>
+<script src="data.js?v=1.1.0"></script>
 <script>
 (function(){
 "use strict";
-const KOR_VERSION = "1.0.0";
+const KOR_VERSION = "1.1.0";
 const D = window.KDATA, KEY = "shuangbao-korean-save";
 const $ = s => document.querySelector(s), esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const ORDER = D.units.flatMap(u => u.lines.map(l => l.id));
@@ -235,8 +235,8 @@ function vCourse(){ let h = '<div class="card"><h2>課程：旅行・日常口�
   return h; }
 function vUnit(u){ let h = '<button class="back" data-a="back">← 課程</button><div class="card"><h2>' + u.e + " " + esc(u.t) + '</h2><div class="muted">' + esc(u.d) + '　・　綠＝존댓말　金＝격식체　粉＝반말</div><div class="row" style="margin-top:10px"><button class="btn pk" data-a="quiz" data-u="' + u.id + '">🎯 小測驗（聽力＋回話）</button><button class="btn mt" data-a="addall" data-u="' + u.id + '">＋ 全部加入每日複習</button></div></div>';
   u.lines.forEach(l => h += lineCard(l, {tag:SV.srs[l.id] ? '<span class="pill p-mint">複習中</span>' : ""})); return h; }
-function vStars(){ let h = '<div class="card"><h2>追星專區</h2><div class="muted">每句都很短、很好用。📺 是作品裡真的出現的句子，✏️ 是呼應作品的原創例句。影片都來自官方頻道。</div></div><div class="sgrid">';
-  D.stars.forEach(s => h += '<button class="scard" data-a="star" data-s="' + s.id + '"><div class="th" style="background-image:url(https://i.ytimg.com/vi/' + s.vids[0].id + '/mqdefault.jpg)"></div><div class="nm" style="border-top:4px solid ' + s.col + '">' + s.e + " " + esc(s.name) + '<small>' + esc(s.sub) + '</small></div></button>');
+function vStars(){ let h = '<div class="card"><h2>追星專區</h2><div class="muted">每句都很短、很好用。📺 是作品裡真的出現的句子，✏️ 是呼應作品的原創例句。影片都來自官方頻道。</div></div><h3 style="margin:14px 4px 8px">宜靜的追星名單</h3><div class="sgrid">';
+  D.stars.forEach(s => { if(s.id === "s-bts") h += '</div><h3 style="margin:18px 4px 8px">更多明星</h3><div class="sgrid">'; h += '<button class="scard" data-a="star" data-s="' + s.id + '"><div class="th" style="background-image:url(https://i.ytimg.com/vi/' + s.vids[0].id + '/mqdefault.jpg)"></div><div class="nm" style="border-top:4px solid ' + s.col + '">' + s.e + " " + esc(s.name) + '<small>' + esc(s.sub) + '</small></div></button>'; });
   h += '</div><button class="unit" data-a="deok"><span class="e">📣</span><span class="t"><b>덕질 應援用語包</b><span class="muted">本命、入坑、恭喜回歸、今天也辛苦了…</span></span><span>›</span></button>'; return h; }
 function vStar(s){ SV.seenStar[s.id] = 1; save(); checkBadges();
   let h = '<button class="back" data-a="back">← 追星</button><div class="card" style="border-top:5px solid ' + s.col + '"><h2>' + s.e + " " + esc(s.name) + '</h2><div class="muted">' + esc(s.sub) + '</div>';
