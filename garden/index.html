@@ -492,10 +492,17 @@ input.story{width:100%;font:inherit;font-size:18px;padding:10px;border:3px solid
       var c = cx(k), cur = c.cur, t = now(), r = {guess:false, why:"", lvl:ld(k).lvl, action:"none", sec:0};
       if(!cur) return r;
       var dt = t - cur.last, first = cur.tries === 0, why = ""; cur.tries++;
-      if(first && dt < cur.min) why = "fast";
-      else if(!first && cur.lastWrong && t - cur.lastWrong < CFG.rapidMs) why = "rapid";
+      // 只要答對就算答對，不論多快都不判為亂猜；只有答錯才檢查
+      if(!ok){
+        if(first && dt < cur.min) why = "fast";
+        else if(!first && cur.lastWrong && t - cur.lastWrong < CFG.rapidMs) why = "rapid";
+      }
       if(!ok){ if(dt < Math.max(CFG.chainFastMs, cur.min * 2)) c.chain++; else c.chain = 0; if(!why && c.chain >= CFG.chainN) why = "chain"; cur.lastWrong = t; }
-      else c.chain = 0;
+      else {
+        c.chain = 0; cur.guessed = false;
+        // 答對後不留下先前的解說等待
+        if(gate.until){ clearInterval(gateT); document.querySelectorAll(".sbg-gate").forEach(function(e){ e.classList.remove("sbg-gate"); }); gate = {until:0, sel:""}; }
+      }
       cur.last = t; c.rnd.n++;
       var s = ld(k);
       if(why && !cur.guessed){
@@ -871,9 +878,8 @@ function quizHTML(f){
 function answer(oi){
   const z = V.qz, q = z.qs[z.i], st = z.st; if(!q || st.done) return;
   const sec = H.secret(q); st.done = true;
-  const gj = window.SBGuard ? SBGuard.judge(oi === sec.c) : null;   // v9.3：亂猜偵測（答太快＝這題不給獎勵）
-  if(oi === sec.c && gj && gj.guess){ z.wrong.push(q); st.fb = {c:"hint", h:`<b>🐢 答得太快了，這題先不算分</b><br>先把解說看懂：${esc(sec.e || "")}<br><small>這題會放進「再看一次」的清單。</small>`}; }
-  else if(oi === sec.c){ if(!st.picked.length) z.first++; st.fb = {c:"good", h:`<b>✅ 答對了！</b><br>${esc(sec.e || "")}`}; if(H.onReward) H.onReward(V.g, "q", 1); }
+  const gj = window.SBGuard ? SBGuard.judge(oi === sec.c) : null;   // 答對一律算對；只有快速答錯才檢查亂猜
+  if(oi === sec.c){ if(!st.picked.length) z.first++; st.fb = {c:"good", h:`<b>✅ 答對了！</b><br>${esc(sec.e || "")}`}; if(H.onReward) H.onReward(V.g, "q", 1); }
   else { st.picked.push(oi); z.wrong.push(q); const why = sec.w && sec.w[String(oi)];
     st.fb = {c:"hint", h:`<b>🤔 再想一想～正確答案是「${esc(q.o[sec.c])}」</b>${why ? `<br>❌ ${esc(why)}` : ""}<br>📖 ${esc(sec.e || "")}${sec.h ? `<br>💡 ${esc(sec.h)}` : ""}`}; }
   renderUnit();
@@ -910,7 +916,7 @@ window.SB_STUDY = {init(h){ H = h; }, open, close, semWeek, unitOpen, clockSVG, 
 /* 雙寶知識花園保衛戰（塔防＋答題複習）
    題庫與「雙寶複習冒險隊」同一份；答案、提示、解說都加密，作答後才解開
    存檔：localStorage「shuangbao-garden-save」（和寵物遊戲的存檔完全分開） */
-const GARDEN_VERSION = "3.5.0";
+const GARDEN_VERSION = "3.5.1";
 // v3：兩個家庭（家庭密碼登入，和冒險隊共用登入）。咪萌家沿用原本的花園存檔；奶哥家用自己的存檔
 const FAM = (window.SB_FAMILY && SB_FAMILY.current()) || null, FAMID = FAM ? FAM.id : "mimeng", NAIGE = FAMID === "naige";
 const SAVE_KEY = NAIGE ? "shuangbao-garden-save-naige" : "shuangbao-garden-save";
@@ -3605,7 +3611,7 @@ function rvMulti35(){
 function answerReview35(oi){
   const R = RV35; if(!R || !R.q || !R.st || R.st.done) return;
   const q = R.q, st = R.st, sec = secret(q), K = R.H.K;
-  const gj = window.SBGuard ? SBGuard.judge(oi === sec.c) : null, gs = !!(gj && gj.guess);
+  const gj = window.SBGuard ? SBGuard.judge(oi === sec.c) : null, gs = oi !== sec.c && !!(gj && gj.guess);
   st.tries++; st.done = true;
   const active = !!(R.game && G === R.game && !G.done);
   if(oi === sec.c && !gs){
@@ -3836,7 +3842,7 @@ function answer(oi, ev){
   const sec = secret(q);
   const P = G.team ? G.team.players[st.who] : null, solo = !P, K = P ? (P.prof ? SV.kids[P.prof] : null) : kid();
   const trait = (k2, why) => { if(solo) gainTrait(k2, why); };
-  const gj = window.SBGuard ? SBGuard.judge(oi === sec.c) : null, gs = !!(gj && gj.guess);   // v3.4：答太快／連點亂猜 → 這題不給獎勵
+  const gj = window.SBGuard ? SBGuard.judge(oi === sec.c) : null, gs = oi !== sec.c && !!(gj && gj.guess);   // v3.5.1：答對一律給獎勵，只有答錯才檢查亂猜
   st.tries++; G.stats.ans++; if(K) K.ans++; if(P) P.ans++;
   if(oi === sec.c && !gs){
     st.done = true; const first = st.tries === 1; let gain = first ? qReward(q) : 25, extra = "";
@@ -3859,7 +3865,7 @@ function answer(oi, ev){
     const afr = askForResult(false, false);
     if(oi !== sec.c){ if(!G.stats.wrong.includes(q.id)) G.stats.wrong.push(q.id); qReview33(q, st.who); }   // v3.5：答錯就收進錯題複習，複習答對才移除
     let loss = 0;   // 亂猜的小處罰：只扣「這場戰場上的陽光」，不碰已存的金幣、星星
-    if(gs && gj.lvl >= 2){ loss = 25 * Math.min(3, gj.lvl - 1); const own = G.team && G.team.split ? planter() : G; const had = G.team && G.team.split ? own.sun : G.sun; loss = Math.min(loss, Math.max(0, had)); if(G.team && G.team.split) own.sun -= loss; else G.sun -= loss; }
+    if(oi !== sec.c && gs && gj.lvl >= 2){ loss = 25 * Math.min(3, gj.lvl - 1); const own = G.team && G.team.split ? planter() : G; const had = G.team && G.team.split ? own.sun : G.sun; loss = Math.min(loss, Math.max(0, had)); if(G.team && G.team.split) own.sun -= loss; else G.sun -= loss; }
     st.fb = {cls:"hint", html:`<b>${gs ? "🐢 答得太快了，這題先不算分" + (loss ? "，陽光 -" + loss + " ☀" : "") + "！" : "🤔 這題先看答案，不扣陽光！"}</b>${afr}${explain35(q, oi)}<small>${oi !== sec.c ? "📒 已收進「錯題複習」，之後複習答對就會移除。" : (st.review35 ? "📒 這題還留在「錯題複習」，慢慢讀題再複習一次。" : "")}</small>${afterBtns(false)}`};
     if(q.mm) st.msel = null;
     renderQ(); hud();

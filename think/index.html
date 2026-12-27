@@ -243,10 +243,17 @@ svg.fig{width:100%;height:auto;display:block;max-height:42vh;font-family:var(--s
       var c = cx(k), cur = c.cur, t = now(), r = {guess:false, why:"", lvl:ld(k).lvl, action:"none", sec:0};
       if(!cur) return r;
       var dt = t - cur.last, first = cur.tries === 0, why = ""; cur.tries++;
-      if(first && dt < cur.min) why = "fast";
-      else if(!first && cur.lastWrong && t - cur.lastWrong < CFG.rapidMs) why = "rapid";
+      // 只要答對就算答對，不論多快都不判為亂猜；只有答錯才檢查
+      if(!ok){
+        if(first && dt < cur.min) why = "fast";
+        else if(!first && cur.lastWrong && t - cur.lastWrong < CFG.rapidMs) why = "rapid";
+      }
       if(!ok){ if(dt < Math.max(CFG.chainFastMs, cur.min * 2)) c.chain++; else c.chain = 0; if(!why && c.chain >= CFG.chainN) why = "chain"; cur.lastWrong = t; }
-      else c.chain = 0;
+      else {
+        c.chain = 0; cur.guessed = false;
+        // 答對後不留下先前的解說等待
+        if(gate.until){ clearInterval(gateT); document.querySelectorAll(".sbg-gate").forEach(function(e){ e.classList.remove("sbg-gate"); }); gate = {until:0, sel:""}; }
+      }
       cur.last = t; c.rnd.n++;
       var s = ld(k);
       if(why && !cur.guessed){
@@ -441,7 +448,7 @@ if(document.readyState === "loading") document.addEventListener("DOMContentLoade
 <script>/* ===== 思考冒險島・探險手札 ===== */
 (function(){
 "use strict";
-const THINK_VERSION = "1.1.0", SAVE_KEY = "shuangbao-think-save", KEY = "shuangbao★思考冒險島";
+const THINK_VERSION = "1.1.1", SAVE_KEY = "shuangbao-think-save", KEY = "shuangbao★思考冒險島";
 const D = THINK_DATA, QB = {}; D.q.forEach(q => QB[q.id] = q);
 const $ = s => document.querySelector(s);
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -625,8 +632,8 @@ function submit(){ if(!Q || Q.done) return; const q = Q.q; let val;
   else { if(Q.tiles.length !== q.slots) return; val = Q.tiles.map(i => q.tiles[i]); }
   Q.tries++;
   const right = isRight(val), gj = window.SBGuard ? SBGuard.judge(right) : null;   // v1.1：亂猜偵測
-  if(gj && gj.guess) Q.gd = true;
-  if(right){ resolve(Q.gd ? 0 : Q.tries === 1 ? 2 : 1); if(gj && gj.guess) SBGuard.show(gj, null, {gateSel:'[data-a="next"]'}); return; }
+  if(right) Q.gd = false; else if(gj && gj.guess) Q.gd = true;
+  if(right){ resolve(Q.tries === 1 ? 2 : 1); return; }
   if(Q.tries === 1){ // 第一次錯：溫和鼓勵＋自動給線索，再試一次
     const card = $("#acard"); card.classList.remove("shake"); void card.offsetWidth; card.classList.add("shake");
     $("#msg").textContent = pick(["差一點！換個角度再想一次。", "還不是這個，看看下面的線索。", "沒關係，很多人第一次也這樣想。再試一次！"]);

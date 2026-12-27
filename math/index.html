@@ -330,10 +330,17 @@ window.MFIG = {svg, play, secD, arcD, FILL};
       var c = cx(k), cur = c.cur, t = now(), r = {guess:false, why:"", lvl:ld(k).lvl, action:"none", sec:0};
       if(!cur) return r;
       var dt = t - cur.last, first = cur.tries === 0, why = ""; cur.tries++;
-      if(first && dt < cur.min) why = "fast";
-      else if(!first && cur.lastWrong && t - cur.lastWrong < CFG.rapidMs) why = "rapid";
+      // 只要答對就算答對，不論多快都不判為亂猜；只有答錯才檢查
+      if(!ok){
+        if(first && dt < cur.min) why = "fast";
+        else if(!first && cur.lastWrong && t - cur.lastWrong < CFG.rapidMs) why = "rapid";
+      }
       if(!ok){ if(dt < Math.max(CFG.chainFastMs, cur.min * 2)) c.chain++; else c.chain = 0; if(!why && c.chain >= CFG.chainN) why = "chain"; cur.lastWrong = t; }
-      else c.chain = 0;
+      else {
+        c.chain = 0; cur.guessed = false;
+        // 答對後不留下先前的解說等待
+        if(gate.until){ clearInterval(gateT); document.querySelectorAll(".sbg-gate").forEach(function(e){ e.classList.remove("sbg-gate"); }); gate = {until:0, sel:""}; }
+      }
       cur.last = t; c.rnd.n++;
       var s = ld(k);
       if(why && !cur.guessed){
@@ -528,7 +535,7 @@ if(document.readyState === "loading") document.addEventListener("DOMContentLoade
 <script>/* ===== 雙寶數學島・動腦大冒險 ===== */
 (function(){
 "use strict";
-const MATH_VERSION = "1.2.0", SAVE_KEY = "shuangbao-math-save", KEY = "shuangbao★數學島";
+const MATH_VERSION = "1.2.1", SAVE_KEY = "shuangbao-math-save", KEY = "shuangbao★數學島";
 const D = MATH_DATA, PB = {}; D.problems.forEach(p => PB[p.id] = p);
 const RANK = {g2:1, g4:2, g6:3}, GNAME = {g2:"小二", g4:"小四", g6:"小六"};
 const $ = s => document.querySelector(s);
@@ -732,8 +739,8 @@ function submit(v){
   if(r === null){ $("#msg").className = "msg soft"; $("#msg").textContent = "先輸入答案喔～（分數可以打 1/3）"; return; }
   if(p.type !== "num"){ if(Q.wrongSet.has(v)) return; }
   const gj = window.SBGuard ? SBGuard.judge(!!r) : null;   // v1.2：亂猜偵測
-  if(gj && gj.guess) Q.gd = true;
-  if(r){ correct(v); if(gj && gj.guess) SBGuard.show(gj, null, {gateSel:'[data-a="next"]'}); return; }
+  if(r) Q.gd = false; else if(gj && gj.guess) Q.gd = true;
+  if(r){ correct(v); return; }
   Q.tries++; Q.wrongSet.add(v); K.streak = 0; $("#stk").textContent = "🔥 0";
   if(p.type === "mc"){ const b = document.querySelector(`[data-mc="${v}"]`); if(b){ b.classList.add("bad"); b.disabled = true; } }
   if(p.type === "tf"){ const b = document.querySelector(`[data-tf="${v}"]`); if(b){ b.classList.add("bad"); b.disabled = true; } }
