@@ -337,13 +337,41 @@ input.story{width:100%;font:inherit;font-size:18px;padding:10px;border:3px solid
 #qp.qmv331{background:transparent !important;pointer-events:none;z-index:30}   /* 拖走之後在上方狀態列的上面，把手不會被蓋住 */
 #qp.qmv331 #qpw{pointer-events:auto}
 #qpw.qdragged{position:fixed !important;right:auto !important;bottom:auto !important;margin:0 !important;z-index:20;height:auto !important;max-height:calc(100vh - 8px);overflow-y:auto}
+
+/* v3.5.0 */
+#hud .revb35{display:none;background:#d9ccff;font-size:17px}
+#hud .revb35.on{display:inline-block}
+.tag.rev35{background:#d9ccff;color:#3c2678;font-size:16px}
+.qback35{border:2px solid var(--line);background:#fffaf0;color:var(--ink);font-weight:800;font-size:15px;padding:6px 10px}
+.ans35{background:#d9f7e3;border:3px solid #137a43;color:#0b4a28;padding:8px 10px;margin:8px 0;font-size:19px;font-weight:900;overflow-wrap:anywhere}
+.opt.ok:after{content:" ✅ 正確答案";font-size:.8em;white-space:nowrap}
+.fb{scroll-margin-top:8px}
+.diag35{display:flex;flex-direction:column;gap:2px;margin:10px 0;padding:8px;background:#fff;border:2px dashed #8a7a5a}
+.step35{display:flex;align-items:center;gap:9px;padding:6px 8px;background:#eef6ff;border:2px solid #b8cce0;font-size:16px;line-height:1.4;overflow-wrap:anywhere}
+.step35 .ic35{font-size:25px;flex:0 0 auto}.step35 b{display:block;font-size:14px;color:#3d4d66}.step35 span{display:block}
+.step35.end35{background:#d9f7e3;border-color:#137a43;color:#0b4a28;font-weight:800}
+.arr35{text-align:center;font-size:12px;line-height:14px;color:#6b5b3e}
+#rv35{display:none;position:fixed;inset:0;z-index:100;background:rgba(8,16,10,.78);overflow:auto;padding:14px;-webkit-overflow-scrolling:touch}
+#rv35.on{display:block}
+.rvcard35{max-width:720px;margin:0 auto;padding:14px 16px 18px;text-align:left;background:var(--pan)}
+.rvtop35{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.rvtop35 h2{margin:0;font-size:26px}.rvtop35 .pbtn{font-size:17px;padding:8px 14px;min-height:44px}
+.rvnote35{font-size:16px;line-height:1.5;margin:8px 0}
+.rvlist35{display:grid;gap:8px}
+.rvitem35{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;width:100%;min-height:56px;padding:10px 12px;background:#fff;border:3px solid var(--line);font-size:17px;color:var(--ink)}
+.rvitem35 b{white-space:nowrap;color:#4b3294}
+.rvempty35{text-align:center;padding:24px 8px;font-size:18px}
+.need35{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:14px 0;font-size:17px}
+.need35>span:nth-child(odd){background:#fff3b0;border:2px solid var(--line);padding:8px}
+#rv35.rvg235 .qq,.rvg235 .qq{font-size:28px}.rvg235 .opt{font-size:24px}
+@media(max-width:600px){#hud .revb35{font-size:14px;padding:3px 6px}#rv35{padding:6px}.rvcard35{padding:10px}.rvtop35 h2{font-size:21px}.ans35{font-size:17px}}
 </style>
 </head>
 <body>
 <section class="scr on" id="scr-title"><div class="box">
   <div class="logo">
     <h1>🌻 雙寶知識花園保衛戰</h1>
-    <p>每一波開始前先答題存「知識陽光」，再種下守護植物，擋住錯字怪和粗心怪！</p>
+    <p>種下守護植物，擋住錯字怪和粗心怪！需要「知識陽光」時，再按按鈕答題。</p>
     <canvas id="titleArt" width="280" height="96"></canvas>
   </div>
   <p id="famLine" class="famline"></p>
@@ -351,6 +379,7 @@ input.story{width:100%;font:inherit;font-size:18px;padding:10px;border:3px solid
   <p id="titleWeek" style="color:#d8f5e0;font-weight:800;font-size:17px;margin:0 0 8px"></p>
   <div class="trow"><button class="pbtn pink mapbtn" data-go="map" style="font-size:26px;padding:14px 30px">🗺️ 冒險地圖</button><button class="pbtn sun" data-go="levels" style="font-size:22px;padding:12px 24px">📚 單元闖關</button></div>
   <div class="trow">
+    <button class="pbtn" id="titleRev35" data-v35="review" style="background:#d9ccff;font-size:22px">🔁 錯題複習 (0)</button>
     <button class="pbtn sun" data-go="net">🌐 連線對戰（各拿各的平板）</button>
     <button class="pbtn pink" data-go="team">👥 團體戰（同一台）</button>
     <button class="pbtn sky" data-study="1">📚 學習地圖・翻牌</button>
@@ -363,7 +392,7 @@ input.story{width:100%;font:inherit;font-size:18px;padding:10px;border:3px solid
   <a class="back" href="../">← 回到「雙寶複習冒險隊」（寵物遊戲）</a><br><a class="back" href="../math/">🧮 去「數學島・動腦大冒險」（新遊戲）</a>
 </div></section>
 <section class="scr" id="scr-levels">
-  <div class="top"><button class="pbtn gray" data-go="title" style="font-size:16px;padding:6px 12px">← 首頁</button><h2 id="lvTitle">選關卡</h2><span class="chip" id="lvCoins"></span></div>
+  <div class="top"><button class="pbtn gray" data-go="title" style="font-size:16px;padding:6px 12px">← 首頁</button><h2 id="lvTitle">選關卡</h2><button class="pbtn" data-v35="review" style="background:#d9ccff;font-size:16px;padding:6px 12px">🔁 錯題複習 (0)</button><span class="chip" id="lvCoins"></span></div>
   <div class="tabs" id="subTabs"></div>
   <div class="lvls" id="lvls"></div>
 </section>
@@ -373,7 +402,7 @@ input.story{width:100%;font:inherit;font-size:18px;padding:10px;border:3px solid
   <div class="shop" id="shopList"></div>
 </section>
 <section class="scr" id="scr-map">
-  <div class="top"><button class="pbtn gray" data-go="title" style="font-size:16px;padding:6px 12px">← 首頁</button><h2 id="mapTitle">🗺️ 冒險地圖</h2><span class="chip" id="mapCoins"></span></div>
+  <div class="top"><button class="pbtn gray" data-go="title" style="font-size:16px;padding:6px 12px">← 首頁</button><h2 id="mapTitle">🗺️ 冒險地圖</h2><button class="pbtn" data-v35="review" style="background:#d9ccff;font-size:16px;padding:6px 12px">🔁 錯題複習 (0)</button><span class="chip" id="mapCoins"></span></div>
   <div id="mapBody" class="mapb"></div>
 </section>
 <section class="scr" id="scr-team">
@@ -398,7 +427,8 @@ input.story{width:100%;font:inherit;font-size:18px;padding:10px;border:3px solid
     <button class="hb" data-act="pause" aria-label="暫停">⏸</button>
     <span class="hb sunv" id="sunv">☀ 0</span>
     <div id="wavebar"><i></i><span></span></div>
-    <button class="hb ask" id="askbtn" data-act="ask">📝 答題</button>
+    <button class="hb ask" id="askbtn" data-act="ask">☀️ 答題賺陽光</button>
+    <button class="hb revb35" id="revbtn35" data-v35="review">🔁 錯題複習 (0)</button>
     <button class="hb bagb" id="bagbtn" data-act="bag" aria-label="道具背包">🎒</button>
     <button class="hb gowave" id="gowave" data-act="gowave">▶ 開始防守</button>
     <span class="hb" id="pausetag">⏸ 答題中，戰場已暫停</span>
@@ -428,9 +458,9 @@ input.story{width:100%;font:inherit;font-size:18px;padding:10px;border:3px solid
     shortLen:10, shortMs:1200, baseMs:1400, perChar:50, minMs:2000, maxMs:4000,   // 第一次作答：讀題至少要的時間（依題目長度；很短的題目放寬）
     rapidMs:3000,        // 同一題錯了之後，3 秒內又送出 → 連點亂試
     chainFastMs:4500, chainN:3,   // 連續 3 次「答錯＋很快就送出（4.5 秒內，長題為讀題門檻的 2 倍內）」→ 亂猜
-    locks:[0, 0, 5, 10, 15],      // 第 1 次警告；第 2、3、4 次起冷卻 5／10／15 秒
+    locks:[0, 0, 2, 3, 4],        // 第 1 次警告；第 2、3、4 次起冷卻 2／3／4 秒（上限 4 秒）
     decayEvery:3,        // 連續 3 題認真答對 → 等級降 1
-    gateMs:4000          // 亂猜後解說至少要讀 4 秒才能往下
+    gateMs:1500          // 只有亂猜後，解說至少要讀 1.5 秒才能往下
   };
   var CX = {}, ovEl = null, tick = null, gate = {until:0, sel:""}, gateT = null;
   function now(){ return Date.now(); }
@@ -439,8 +469,8 @@ input.story{width:100%;font:inherit;font-size:18px;padding:10px;border:3px solid
   function css(){
     if(document.getElementById("sbg-css")) return; var s = document.createElement("style"); s.id = "sbg-css";
     s.textContent = "#sbg-ov{position:fixed;inset:0;z-index:2147483000;display:none;align-items:center;justify-content:center;background:rgba(30,35,50,.55);padding:16px;touch-action:none}" +
-      "#sbg-ov.on{display:flex}#sbg-ov .sbg-card{background:#fffdf6;color:#2b2f3a;border-radius:20px;max-width:420px;width:100%;padding:22px 20px 18px;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.35);font-family:inherit}" +
-      "#sbg-ov .sbg-e{font-size:46px;line-height:1.1}#sbg-ov h2{margin:6px 0 4px;font-size:24px;color:#2b2f3a}#sbg-ov p{margin:6px 0;font-size:16px;line-height:1.5;color:#4a4f5c}" +
+      "#sbg-ov.on{display:flex}#sbg-ov .sbg-card{background:#fffdf6;color:#2b2f3a;border-radius:20px;max-width:420px;max-height:92vh;overflow:auto;width:100%;padding:22px 20px 18px;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.35);font-family:inherit}" +
+      "#sbg-ov .sbg-e{font-size:46px;line-height:1.1}#sbg-ov .sbg-detail{background:#e5f8eb;border:2px solid #2f9e6b;border-radius:12px;padding:10px;margin:10px 0;text-align:left;font-size:17px;line-height:1.45;overflow-wrap:anywhere}#sbg-ov .sbg-detail p{color:#234}#sbg-ov h2{margin:6px 0 4px;font-size:24px;color:#2b2f3a}#sbg-ov p{margin:6px 0;font-size:16px;line-height:1.5;color:#4a4f5c}" +
       "#sbg-ov .sbg-n{font-size:56px;font-weight:900;color:#e0662f;line-height:1.1;margin:4px 0;min-height:62px}#sbg-ov button{margin-top:10px;font-size:18px;font-weight:800;padding:12px 26px;border-radius:14px;border:0;background:#f4a43a;color:#fff;cursor:pointer;min-height:48px}" +
       "#sbg-ov button[disabled]{background:#c9c9c9;cursor:default}.sbg-meter{display:inline-block;font-size:13px;font-weight:700;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.75);color:#555;white-space:nowrap}" +
       ".sbg-meter b{letter-spacing:1px;color:#2f9e6b}.sbg-meter.low b{color:#e0662f}.sbg-gate{opacity:.45!important}" +
@@ -470,7 +500,7 @@ input.story{width:100%;font:inherit;font-size:18px;padding:10px;border:3px solid
       var s = ld(k);
       if(why && !cur.guessed){
         cur.guessed = true; c.chain = 0; c.rnd.g++; s.lvl++; s.honest = 0; sv(k, s);
-        r.guess = true; r.why = why; r.lvl = s.lvl; r.action = s.lvl <= 1 ? "warn" : "lock"; r.sec = CFG.locks[Math.min(s.lvl, CFG.locks.length - 1)] || 0;
+        r.guess = true; r.why = why; r.lvl = s.lvl; r.action = s.lvl <= 1 ? "warn" : "lock"; r.sec = Math.min(4, CFG.locks[Math.min(s.lvl, CFG.locks.length - 1)] || 0);
       } else if(why){ r.guess = true; r.why = why; r.lvl = s.lvl; }
       else if(ok && !cur.guessed){ s.honest++; if(s.honest >= CFG.decayEvery){ s.honest = 0; if(s.lvl > 0) s.lvl--; } sv(k, s); r.lvl = s.lvl; }
       G.refresh();
@@ -482,23 +512,32 @@ input.story{width:100%;font:inherit;font-size:18px;padding:10px;border:3px solid
       css(); o = o || {};
       if(!ovEl){ ovEl = document.createElement("div"); ovEl.id = "sbg-ov"; ovEl.setAttribute("role", "alertdialog"); document.body.appendChild(ovEl); }
       var reason = res.why === "fast" ? "題目還沒讀完就送出了。" : res.why === "rapid" ? "同一題連續很快地亂點。" : "連續好幾題都很快地答錯。";
-      var lock = res.action === "lock", left = res.sec;
+      var lock = res.action === "lock", left = Math.min(4, res.sec);
       ovEl.innerHTML = '<div class="sbg-card"><div class="sbg-e">' + (lock ? "🧘" : "🐢") + '</div><h2>' + (lock ? "冷靜一下，再想一次" : "先看清楚題目再作答喔") + '</h2><p>' + reason + '這一題先不給獎勵，把解說看懂更重要。</p>' +
-        (lock ? '<div class="sbg-n" id="sbg-n">' + left + '</div><p id="sbg-s">倒數結束就可以繼續（這段時間不能作答）</p>' : '') +
+        (o.detail || '') +
+        (lock ? '<div class="sbg-n" id="sbg-n">' + left + '</div><p id="sbg-s">倒數結束會自動回到解說</p>' : '') +
         '<button id="sbg-b" ' + (lock ? "disabled" : "") + '>' + (lock ? "請等一下…" : "好，我會看清楚") + '</button></div>';
       ovEl.classList.add("on");
       var b = ovEl.querySelector("#sbg-b"), nEl = ovEl.querySelector("#sbg-n"), closed = false;
-      function close(){ if(closed) return; closed = true; clearInterval(tick); ovEl.classList.remove("on"); ovEl.innerHTML = ""; G.gate(o.gateSel, CFG.gateMs); if(o.onClose) o.onClose(); if(done) done(); }
+      // 解說從出現時就開始計時，和冷卻時間重疊，不讓孩子多等一輪
+      var shownAt = now();
+      G.gate(o.gateSel, Math.max(CFG.gateMs, lock ? left * 1000 : 0));
+      function close(){ if(closed) return; closed = true; clearInterval(tick); ovEl.classList.remove("on"); ovEl.innerHTML = "";
+        var remain = CFG.gateMs - (now() - shownAt);
+        if(remain > 0) G.gate(o.gateSel, remain); else { clearInterval(gateT); document.querySelectorAll(".sbg-gate").forEach(function(e){ e.classList.remove("sbg-gate"); }); gate = {until:0, sel:""}; }
+        if(o.onClose) o.onClose(); if(done) done(); }
       b.onclick = close;
-      if(lock){ var end = now() + left * 1000; clearInterval(tick); tick = setInterval(function(){ var l = Math.max(0, Math.ceil((end - now()) / 1000)); if(nEl && nEl.textContent !== String(l)) nEl.textContent = l; if(l <= 0){ clearInterval(tick); b.disabled = false; b.textContent = "好，我再看一次解說"; var s = ovEl.querySelector("#sbg-s"); if(s) s.textContent = "準備好了就按下去"; } }, 250); }
+      if(lock){ var end = now() + left * 1000; clearInterval(tick); tick = setInterval(function(){ var l = Math.max(0, Math.ceil((end - now()) / 1000)); if(nEl && nEl.textContent !== String(l)) nEl.textContent = l; if(l <= 0){ clearInterval(tick); close(); } }, 100); }
       return true;
     },
     /* 亂猜後：解說至少讀 ms 毫秒，符合 sel 的按鈕（下一題等）暫時不能按 */
     gate:function(sel, ms){
       if(!sel || !(ms > 0)) return; css(); gate = {until:now() + ms, sel:sel}; clearInterval(gateT);
       function paint(on){ document.querySelectorAll(gate.sel).forEach(function(e){ e.classList.toggle("sbg-gate", on); }); }
-      paint(true); gateT = setInterval(function(){ if(now() >= gate.until){ clearInterval(gateT); paint(false); gate = {until:0, sel:""}; } else paint(true); }, 400);
+      paint(true); gateT = setInterval(function(){ if(now() >= gate.until){ clearInterval(gateT); paint(false); gate = {until:0, sel:""}; } else paint(true); }, 100);
     },
+    saveCtx:function(k){ return cx(k).cur; },
+    loadCtx:function(v, k){ cx(k).cur = v || null; },
     gateLeft:function(){ return Math.max(0, gate.until - now()); }
   };
   document.addEventListener("click", function(ev){
@@ -871,7 +910,7 @@ window.SB_STUDY = {init(h){ H = h; }, open, close, semWeek, unitOpen, clockSVG, 
 /* 雙寶知識花園保衛戰（塔防＋答題複習）
    題庫與「雙寶複習冒險隊」同一份；答案、提示、解說都加密，作答後才解開
    存檔：localStorage「shuangbao-garden-save」（和寵物遊戲的存檔完全分開） */
-const GARDEN_VERSION = "3.4.0";
+const GARDEN_VERSION = "3.5.0";
 // v3：兩個家庭（家庭密碼登入，和冒險隊共用登入）。咪萌家沿用原本的花園存檔；奶哥家用自己的存檔
 const FAM = (window.SB_FAMILY && SB_FAMILY.current()) || null, FAMID = FAM ? FAM.id : "mimeng", NAIGE = FAMID === "naige";
 const SAVE_KEY = NAIGE ? "shuangbao-garden-save-naige" : "shuangbao-garden-save";
@@ -1242,12 +1281,13 @@ function spendSun(n){ if(G.team && G.team.split) planter().sun -= n; else G.sun 
 function startQuiz(){
   if(!G || G.done) return;
   if(G.net){ netBetween(); return; }
-  G.phase = "quiz"; G.quizGoal = quizCount(); G.quizLeft = G.quizGoal; G.sel = null; G.dz = null; G.warns = [];
+  // v3.5：開局、每波之間直接進入準備種花，只有玩家需要陽光時才主動答題
+  G.sel = null; G.dz = null; G.warns = [];
   const next = G.wave + 1;
+  beginPrep();
   const head = G.wave < 0 ? (G.team ? "👥 團體戰開始！" : `🌻 ${esc(unitName(G.card, G.g))}`) : (next === G.waves.length - 1 ? (G.kingType && MON[G.kingType] ? `⚠️ 下一波是👑殭屍王：${MON[G.kingType].e} ${MON[G.kingType].n}！` : "⚠️ 下一波是大魔王！") : `打退第 ${G.wave + 1} 波！`);
-  const sub = G.team ? `大家輪流答題，每人 ${G.quizGoal / G.team.players.length} 題，存陽光和戰備籌碼 🎖️` : `準備時間：先答 ${G.quizGoal} 題收集 ☀，不限時，答完再種花！`;
-  banner(`${head}<br><span style="font-size:18px">${sub}</span>`, 3200, next === G.waves.length - 1);
-  openAsk();
+  const sub = G.team && G.team.split ? "各自在自己的路種植物，需要陽光再按「☀️ 答題賺陽光」" : "先種植物；需要陽光時，再按「☀️ 答題賺陽光」";
+  banner(head + '<br><span style="font-size:18px">' + sub + '</span>', 3200, next === G.waves.length - 1);
 }
 function beginPrep(){
   if(!G || G.done) return;
@@ -1271,6 +1311,7 @@ function closeAsk(silent){
   try{ if(window.speechSynthesis) speechSynthesis.cancel(); }catch(e){}
   lastT = performance.now();
   if(!silent && G) hud();
+  if(G && G.net && typeof netSync35 === "function") netSync35();
   const hd = $("hud"); if(hd) hd.style.minHeight = "";
 }
 
@@ -1281,7 +1322,7 @@ function placePlant(r, c){
   if(k === "shovel"){ const p = G.plants[r][c]; if(p){ G.plants[r][c] = null; addSun(Math.floor(DEF[p.type].cost / 2), planter()); puff(colX(c) + 24, rowY(r) + 24, "#c8a070"); } G.sel = null; hud(); renderSeedsLight(); return; }
   const D = DEF[k];
   if(G.plants[r][c]){ toast("這格已經有植物了"); return; }
-  if(sunOf() < D.cost){ toast("☀ 不夠！按「📝 答題」或等準備時間再收集陽光"); G.sel = null; renderSeedsLight(); return; }
+  if(sunOf() < D.cost){ needSun35(k); return; }
   if((G.seedCd[k] || 0) > 0){ toast("種子還在充能中⋯"); return; }
   const hp = D.hp * (D.kind === "wall" ? homeBonus(k) : 1);
   G.plants[r][c] = {type:k, hp, max:hp, t:D.kind === "gen" ? 4 : 0.5 + Math.random() * 0.4, hit:0, bob:Math.random() * 6, arm:D.arm || 0, own:G.team ? G.team.planter : -1};
@@ -1311,7 +1352,7 @@ function startWave(){
   G.spawnQ = list.map((t, i) => ({type:t, at:surge && i >= s0 ? (1.2 + s0 * gap + (i - s0) * 0.8) : (i === 0 ? 1.2 : 0) + i * gap, surge:surge && i === s0}));
   G.dzWaveT = 0; G.dz = null; G.warns = [];
   G.spawnT = 0; G.phase = "wave"; G.sel = null; G.warned = {};
-  if(G.wave < G.waves.length - 1) banner(`第 ${G.wave + 1} 波怪獸來了！（Lv.${monLv()}）<br><span style="font-size:18px">來不及就按「📝 答題」，戰場會暫停</span>`, 2200);
+  if(G.wave < G.waves.length - 1) banner(`第 ${G.wave + 1} 波怪獸來了！（Lv.${monLv()}）<br><span style="font-size:18px">需要陽光就按「☀️ 答題賺陽光」，戰場會暫停</span>`, 2200);
   else banner(G.kingType ? `⚠️ 👑 殭屍王這一波開始了！` : `⚠️ 大魔王這一波開始了！`, 2000, true);
   hud(); renderSeeds();
 }
@@ -1338,7 +1379,7 @@ function useSkill(k, remote){
 }
 
 function update(dt){
-  if(!G || G.paused || (G.asking && !G.net) || G.done) return;
+  if(!G || G.paused || G.asking || (G.net && netFrozen35()) || G.done) return;
   if(G.phase === "won" || G.phase === "lost" || G.phase === "quiz" || G.phase === "prep"){
     for(const f of G.fx){ f.life -= dt; f.x += f.vx * dt; f.y += f.vy * dt; f.vy += 140 * dt; }
     G.fx = G.fx.filter(f => f.life > 0);
@@ -1467,7 +1508,7 @@ function draw(){
   ctx.fillStyle = "#6d4c41"; ctx.fillRect(0, OY + ROWS * CELL, W, H - OY - ROWS * CELL);
   if(!G) return;
   if(G.team && G.team.split){ for(const p of G.team.players) for(const r of p.rows){ ctx.fillStyle = p.color; ctx.globalAlpha = G.team.players[G.team.planter] === p && (G.phase === "prep" || G.sel) ? .28 : .12; ctx.fillRect(OX, rowY(r), COLS * CELL, CELL); ctx.globalAlpha = 1; ctx.fillRect(OX - 6, rowY(r) + 2, 4, CELL - 4); } }
-  const calm = !!(G.asking || G.paused); if(!calm) G.calmT = null; else if(G.calmT == null) G.calmT = G.t; const visT = calm ? G.calmT : G.t; /* 答題／暫停時畫面完全靜止，不閃 */
+  const calm = !!(G.asking || G.paused || (G.net && netFrozen35())); if(!calm) G.calmT = null; else if(G.calmT == null) G.calmT = G.t; const visT = calm ? G.calmT : G.t; /* 答題／暫停時畫面完全靜止，不閃 */
   const dangerRows = new Set(G.mons.filter(m => !m.dead && m.x < DANGER_X).map(m => m.row));
   for(const r of dangerRows){
     const pulse = 0.22 + 0.28 * Math.abs(Math.sin(visT * 8));
@@ -1521,12 +1562,12 @@ function draw(){
   const lab = G.phase === "quiz" ? `準備答題 ${G.quizGoal - G.quizLeft + (G.qs && G.qs.done ? 0 : 1)}/${G.quizGoal}` : G.phase === "prep" ? "種植物，按「開始防守」" : `第 ${G.wave + 1}/${G.waves.length} 波`;
   ctx.fillText(lab, 8, 16); ctx.fillText(`Lv.${G.lv}`, W - 46, 16);
   if(G.paused){ ctx.fillStyle = "rgba(0,0,0,.45)"; ctx.fillRect(0, 0, W, H); }
-  else if(G.asking && G.phase !== "quiz"){ ctx.fillStyle = "rgba(0,0,0,.18)"; ctx.fillRect(0, 0, W, H); ctx.fillStyle = "#fffaf0"; ctx.font = "bold 14px monospace"; ctx.fillText("⏸ 答題中，戰場已暫停", 150, 16); }
+  else if((G.asking || (G.net && netFrozen35())) && G.phase !== "quiz"){ ctx.fillStyle = "rgba(0,0,0,.18)"; ctx.fillRect(0, 0, W, H); ctx.fillStyle = "#fffaf0"; ctx.font = "bold 14px monospace"; ctx.fillText("⏸ 答題中，戰場已暫停", 150, 16); }
 }
 function loop(now){
   if(!G) return;
   const dt = Math.min(0.05, Math.max(0, (now - lastT) / 1000)); lastT = now;
-  if(G.net && G.net.guest) guestUpdate(dt); else if(!G.paused && (!G.asking || G.net)) update(dt);
+  if(G.net && G.net.guest){ if(!netFrozen35()) guestUpdate(dt); } else if(!G.paused && !G.asking && !(G.net && netFrozen35())) update(dt);
   if(G && G.net) netTick(dt);
   if(!G) return;
   draw(); const tk = Math.floor(now / 200); if(tk !== loop.tick){ loop.tick = tk; hud(); renderSeedsLight(); }
@@ -1557,7 +1598,7 @@ function hud(){
 function renderSide(){
   const mons = MON_ORDER.map(k => [k, k === "boss" ? G.bossName : MON[k].n, MON[k].d]);
   $("side").innerHTML = `<div class="sb" id="sideStat"></div><div class="mg">${mons.map(([k, n, d]) => `<div><img src="${sprURL(k + "0", 44)}" alt="">${esc(n)}<br><small>${esc(d)}</small></div>`).join("")}</div>
-    <p>💡 每一波開始前先答題存陽光，再種花。戰鬥中可按「📝 答題」，戰場會完全暫停。</p>`;
+    <p>💡 需要陽光時按「☀️ 答題賺陽光」，戰場會完全暫停。</p>`;
 }
 function renderSeeds(){
   if(!G) return;
@@ -1650,6 +1691,7 @@ function netEnter(code){
 function netStopRoom(){ for(const u of NET.unsub.concat(NET.funsub)) try{ u(); }catch(e){} NET.unsub = []; NET.funsub = []; }
 async function netLeave(silent){
   const fb = NET.fb, code = NET.code, d = NET.room;
+  if(fb && code && d && d.state === "battle") fb.F.updateDoc(nref("R-" + code), {["pets." + fb.uid + ".qa35"]:false, updatedAt:netNow()}).catch(() => {});
   netStopRoom(); NET.code = null; NET.room = null; NET.inBattle = false; NET.inPrep = false;
   cancelAnimationFrame(raf); if(G){ clearTimeout(G.autoT); } closeAsk(true); G = null; closeModal();
   if(fb && code && d){
@@ -1700,8 +1742,8 @@ function netStartPrep(d){
     team:{players:ps, turn:0, split:false, owned:[], planter:me}, net:{guest:true, prep:true, me, side, code:NET.code, prepT:0}});
   G.phase = "quiz"; G.quizGoal = d.moves.goal || NETGOAL; G.quizLeft = G.quizGoal;
   go("game"); fitCanvas(); renderSeeds(); renderSide();
-  banner(`🌐 連線準備！<br><span style="font-size:18px">每個人在自己的平板答 ${G.quizGoal} 題，存 ☀ 陽光和 🎖️ 籌碼</span>`, 3000, false, true);
-  openAsk(); cancelAnimationFrame(raf); lastT = performance.now(); raf = requestAnimationFrame(loop); setTimeout(fitCanvas, 60);
+  banner(`🌐 連線準備！<br><span style="font-size:18px">需要陽光時再按「☀️ 答題賺陽光」，準備好就按「✅ 我準備好了」</span>`, 3000, false, true);
+  closeAsk(true); hud(); cancelAnimationFrame(raf); lastT = performance.now(); raf = requestAnimationFrame(loop); setTimeout(fitCanvas, 60);
 }
 function netWriteMine(extra){
   if(!NET.code || !NET.fb) return; const u = NET.fb.uid, m = NET.mine;
@@ -1714,7 +1756,7 @@ function netAnswered(ok, first, gain){
 }
 function netPrepDone(){
   closeAsk(); if(!G) return; G.net.ready = true;
-  banner("✅ 你準備好了！<br><span style='font-size:18px'>等隊友答完就開打（可以按上面「📝 再答題」多存陽光）</span>", 3000, false, true);
+  banner("✅ 你準備好了！<br><span style='font-size:18px'>等隊友準備好就開打（需要陽光可以再按「☀️ 答題賺陽光」）</span>", 3000, false, true);
   netWriteMine({[`pets.${NET.fb.uid}.rdy`]:true}); hud();
 }
 
@@ -1749,13 +1791,13 @@ function netBetween(first){
 }
 function netTick(dt){
   if(!G || !G.net) return;
-  if(G.net.host && !G.done){
+  if(G.net.host && !G.done && !netFrozen35()){
     G.net.t += dt;
     if(G.phase === "prep"){ G.net.prepT -= dt; if(G.net.prepT <= 0) startWave(); }
     if(G.phase === "wave" && NET.sent > (G.net.sentDone || 0)){ const k = NET.sent - (G.net.sentDone || 0); G.net.sentDone = NET.sent;
       for(let i = 0; i < k; i++) spawnMon(i % 2 ? "fast" : "basic"); banner(`😈 對手送來 ${k} 隻怪獸！`, 1500); }
     netWrite(false);
-  }
+  } else if(G.net.host && !G.done && !G.net.prep){ netWrite(false); }   // 暫停中仍持續同步，讓隊友知道主持的平板還在
   if(G.net.guest && !G.net.prep && G.net.lastRx && Date.now() - G.net.lastRx > 25000 && !G.net.staleWarned && !G.done){ G.net.staleWarned = true; banner("📡 主持戰場的平板斷線了⋯<br><span style='font-size:18px'>按左上角 ⏸ 可以離開</span>", 4000, false, true); }
 }
 /* 主持的平板：收隊友的陽光、籌碼、指令 */
@@ -1794,7 +1836,7 @@ function netWrite(force){
   const cur = G.wave >= 0 && G.waves[G.wave] ? G.waves[G.wave].length : 1;
   const x31 = netEnc31();
   NET.fb.F.setDoc(nref(`F-${NET.code}-${G.net.side}`), {state:G.phase, round:G.wave, hp:{h:G.hearts, mh:G.maxHearts, sun:Math.round(G.sun), ch:G.chips, k:G.stats.kills, nw:G.waves.length, wl:cur, ws:G.spawnQ.length,
-    lv:G.lv, pt:Math.max(0, Math.ceil(G.net.prepT || 0)), gd:G.guards.join(""), ts:now, rs:G.rescue ? G.rescue.amt : 0, kk:G.kingKilled || ""}, pets:{p:pl}, moves:{m:ms.join("|"), e:es.join("|"), ev:NET.evs.slice(-6), w:x31.w, z:x31.z, tw:x31.tw, bl:x31.bl || "", bx:x31.bx || ""}, log:[], winner:G.netWin || "",
+    lv:G.lv, pt:Math.max(0, Math.ceil(G.net.prepT || 0)), gd:G.guards.join(""), ts:now, rs:G.rescue ? G.rescue.amt : 0, kk:G.kingKilled || "", pz:netFrozen35() ? 1 : 0}, pets:{p:pl}, moves:{m:ms.join("|"), e:es.join("|"), ev:NET.evs.slice(-6), w:x31.w, z:x31.z, tw:x31.tw, bl:x31.bl || "", bx:x31.bx || ""}, log:[], winner:G.netWin || "",
     updatedAt:now, createdBy:NET.fb.uid, v:9}).catch(netErr);
 }
 /* 其他平板：照收到的戰場畫面顯示（怪獸位置會平滑補間） */
@@ -1804,6 +1846,7 @@ function netApplyField(d){
   const h = d.hp || {}, now = performance.now(); G.net.lastRx = Date.now(); G.net.staleWarned = false;
   if(h.ts) { NET.lat.push(Date.now() - h.ts); if(NET.lat.length > 300) NET.lat.shift(); }
   const prevPhase = G.phase;
+  G.net.remotePause35 = !!h.pz;
   G.phase = d.state; G.wave = d.round; G.hearts = h.h; G.maxHearts = h.mh; G.sun = h.sun; G.chips = h.ch; G.stats.kills = h.k || 0; G.lv = h.lv || 1; G.net.prepT = h.pt || 0;
   G.waves = Array.from({length:h.nw || 4}, (_, i) => i === G.wave ? Array(h.wl || 1).fill("x") : []); G.spawnQ = Array(h.ws || 0).fill(0);
   G.guards = String(h.gd || "11111").split("").map(Number);
@@ -1862,7 +1905,7 @@ function netGuestPlace(r, c){
   if(!me.rows.includes(r)){ toast(`這一排是隊友的路！你的路是第 ${me.rows.map(x => x + 1).join("、")} 排`); return; }
   if(k === "shovel"){ if(G.plants[r][c]){ netCmd({a:"x", r, c}); puff(colX(c) + 24, rowY(r) + 24, "#c8a070"); } G.sel = null; renderSeedsLight(); return; }
   const D = DEF[k]; if(G.plants[r][c]){ toast("這格已經有植物了"); return; }
-  if(G.sun < D.cost){ toast("☀ 不夠！按「📝 答題」存陽光"); G.sel = null; renderSeedsLight(); return; }
+  if(G.sun < D.cost){ needSun35(k); return; }
   if((G.seedCd[k] || 0) > 0){ toast("種子還在充能中⋯"); return; }
   netCmd({a:"p", r, c, k});
   G.plants[r][c] = {type:k, hp:D.hp, max:D.hp, t:1, hit:0, bob:0, arm:D.arm || 0, own:G.net.me, ghost:3};
@@ -1908,14 +1951,14 @@ function netResult(d){
     ${lat ? `<p style="font-size:13px;color:#5b6475">連線延遲平均約 ${lat} 毫秒</p>` : ""}
     <div class="trow" style="margin-top:12px"><button class="pbtn sun" data-netleave="1">🌐 回連線大廳</button><button class="pbtn mint" data-nethome="1">🌻 回首頁</button></div>`);
 }
-function netMenu(){ modal(`<h2>🌐 連線中｜房間 ${esc(NET.code || "")}</h2><p style="font-size:17px">連線時戰場不會暫停，隊友還在守喔！</p><div class="trow"><button class="pbtn sun" data-act="close">▶ 繼續</button><button class="pbtn gray" data-act="help">❓ 怎麼玩</button><button class="pbtn pink" data-netleave="1">🚪 離開連線</button></div>`); }
+function netMenu(){ modal(`<h2>🌐 連線中｜房間 ${esc(NET.code || "")}</h2><p style="font-size:17px">答題或看解說時，同隊戰場會暫停。</p><div class="trow"><button class="pbtn sun" data-act="close">▶ 繼續</button><button class="pbtn gray" data-act="help">❓ 怎麼玩</button><button class="pbtn pink" data-netleave="1">🚪 離開連線</button></div>`); }
 function netBar(tb){
   const d = NET.room; if(!d || !G || !G.net){ tb.style.display = "none"; return; }
   const host = d.moves.host === NET.fb.uid, all = netPlayers(d).every(([u, p]) => p.rdy);
   let h = `<span class="tchip chips">🎖️ ${G.chips}</span>`;
   h += G.team.players.map((p, i) => { const e = d.pets[p.uid] || {}; const st = G.net.prep ? (e.rdy ? "✅" : `📝${e.ans || 0}`) : `☀+${e.earn || 0}`;
     return `<span class="tchip ${i === G.net.me ? "on" : ""}" style="border-color:${p.color}"><i style="background:${p.color}"></i>${esc(p.fe)}${esc(p.name)} ${st}</span>`; }).join("");
-  if(G.net.prep){ if(host) h += `<button class="tchip sk" data-netgo="1">⚔️ 開打${all ? "！" : "（還有人在答）"}</button>`; if(G.net.ready && !G.asking) h += `<button class="tchip" data-netmore="1">📝 再答題</button>`; }
+  if(G.net.prep){ if(!G.net.ready && !G.asking) h += '<button class="tchip sk" data-v35="netready">✅ 我準備好了</button>'; if(host) h += `<button class="tchip sk" data-netgo="1">⚔️ 開打${all ? "！" : "（還有人在準備）"}</button>`; }
   else { if(G.phase === "wave") h += SKILLS.map(s => `<button class="tchip sk" data-skill="${s.k}" ${G.chips < s.cost ? "disabled" : ""} title="${s.d}">${s.n} 🎖️${s.cost}</button>`).join("");
     if(G.phase === "prep") h += `<span class="tchip">⏳ ${Math.max(0, Math.ceil(G.net.prepT || 0))} 秒後出怪</span>`;
     const me = G.team.players[G.net.me]; if(G.team.players.length > 1) h += `<span class="tchip">🛤️ 你的路：${me.rows.map(x => x + 1).join("、")}</span>`; }
@@ -1933,7 +1976,7 @@ function roomHTML(){
   return `<div class="card tcard"><h3>${vs ? "⚔️ 對戰房間" : "🤝 合作房間"}</h3><div class="ncode" id="netRoomCode">${esc(NET.code)}</div>
     <p class="tnote">把這 4 個數字告訴要一起玩的人（另一個家庭也可以），他們在「🌐 連線對戰」輸入就能加入。最多 4 人。</p>
     <div class="nsides">${sides}</div>
-    <div class="trow">${host ? `<button class="pbtn sun big" data-netstart="1" ${ok && d.state === "wait" ? "" : "disabled"}>▶ 開始（大家先答題）</button>` : `<p class="tnote">等房主按「開始」⋯</p>`}<button class="pbtn gray" data-netleave="1">🚪 離開房間</button></div>
+    <div class="trow">${host ? `<button class="pbtn sun big" data-netstart="1" ${ok && d.state === "wait" ? "" : "disabled"}>▶ 開始（準備花園）</button>` : `<p class="tnote">等房主按「開始」⋯</p>`}<button class="pbtn gray" data-netleave="1">🚪 離開房間</button></div>
     ${host && !ok ? `<p class="tnote">${vs ? "兩隊都要有人才能開始" : "至少 2 個人才能開始"}</p>` : ""}</div>`;
 }
 function renderNet(){
@@ -1946,7 +1989,7 @@ function renderNet(){
     <div class="card tcard"><h3>➕ 開一個房間</h3><div class="trow"><button class="pbtn sun" data-netnew="coop">🤝 合作守花園<br><small>2～4 人一起擋怪</small></button><button class="pbtn pink" data-netnew="vs">⚔️ 對戰<br><small>一對一、家庭對家庭</small></button></div></div>
     <div class="card tcard"><h3>🔢 輸入房間號碼加入</h3><div class="trow"><input id="netCode" class="story" inputmode="numeric" maxlength="4" placeholder="4 位數" style="max-width:160px;font-size:26px;text-align:center"><button class="pbtn mint" data-netjoin="input">加入</button></div></div>
     <div class="card tcard"><h3>📋 正在等人的房間</h3>${rooms.length ? rooms.map(([c, r]) => `<div class="nroom"><b>#${esc(c)}</b> ${r.m === "vs" ? "⚔️ 對戰" : "🤝 合作"}｜${esc(r.fe || "")} ${esc(r.fn || "")}・${esc(r.n || "")} 開的｜${r.c || 1}/4 人 <button class="pbtn mini sun" data-netjoin="${esc(c)}">加入</button></div>`).join("") : `<p class="tnote">現在沒有人在等。開一個房間，把號碼告訴朋友！</p>`}</div>
-    <div class="card tcard"><h3>📋 玩法</h3><p class="tnote">1️⃣ 一個人開房間，其他人（也可以是另一個家庭）輸入號碼，或在清單按「加入」。<br>2️⃣ 房主按「開始」：每個人在<b>自己的平板</b>答 ${NETGOAL} 題，答對存 ☀ 陽光、第一次就對拿 🎖️ 籌碼，全部存進隊伍。<br>3️⃣ 大家答完就一起開打：每個人種自己的路，戰鬥中也可以隨時按「📝 答題」補陽光（連線時戰場不會暫停）。<br>⚔️ 對戰：兩隊各守自己的花園；打倒 3 隻怪就送 1 隻去對手那邊。先被闖進的那隊輸，都守住就比愛心和打倒數。</p></div>`;
+    <div class="card tcard"><h3>📋 玩法</h3><p class="tnote">1️⃣ 一個人開房間，其他人（也可以是另一個家庭）輸入號碼，或在清單按「加入」。<br>2️⃣ 房主按「開始」：需要陽光時，每個人可以在<b>自己的平板</b>答題，答對存 ☀ 陽光、第一次就對拿 🎖️ 籌碼，全部存進隊伍；準備好按「✅ 我準備好了」。<br>3️⃣ 大家準備好就一起開打：每個人種自己的路，戰鬥中需要陽光時按「☀️ 答題賺陽光」（答題時同隊戰場會暫停）。<br>⚔️ 對戰：兩隊各守自己的花園；打倒 3 隻怪就送 1 隻去對手那邊。先被闖進的那隊輸，都守住就比愛心和打倒數。</p></div>`;
 }
 const _goNet = go; go = function(s){ _goNet(s); if(s === "net") netOpen(); };
 document.addEventListener("click", ev => {
@@ -2325,7 +2368,7 @@ function draw31Over(visT){
   const fl = .5 + .5 * Math.abs(Math.sin(visT * 9));
   for(const w of (G.warns || [])) if(w.kind !== "row") for(const [r, c] of w.cells){ ctx.strokeStyle = `rgba(229,72,77,${fl})`; ctx.lineWidth = 3; ctx.strokeRect(colX(c) + 2.5, rowY(r) + 2.5, CELL - 5, CELL - 5); }
   if(G.dz && G.dz.st === "warn" && G.dz.k !== "quake") for(const [r, c] of (G.dz.cells || [])){ ctx.strokeStyle = G.dz.shield ? `rgba(47,179,107,${fl})` : `rgba(255,138,0,${fl})`; ctx.lineWidth = 3; ctx.strokeRect(colX(c) + 2.5, rowY(r) + 2.5, CELL - 5, CELL - 5); }
-  const calm = !!(G.asking || G.paused), sh = G.shake > 0 && !calm ? `translate(${rnd(7) - 3}px,${rnd(7) - 3}px)` : ""; if(cv.style.transform !== sh) cv.style.transform = sh;
+  const calm = !!(G.asking || G.paused || (G.net && netFrozen35())), sh = G.shake > 0 && !calm ? `translate(${rnd(7) - 3}px,${rnd(7) - 3}px)` : ""; if(cv.style.transform !== sh) cv.style.transform = sh;
   if(G.tw){ for(const r of G.tw.rows){ const s = SPR.tornado; for(let i = 0; i < 2; i++) ctx.drawImage(s, Math.round(G.tw.x + i * 26 + Math.sin(visT * 20 + i) * 4), rowY(r) - 6, s.width * 2, s.height * 2); } }
   for(const z of (G.zaps || [])){ ctx.strokeStyle = z.sky ? "#fff3a0" : "#c9a7ff"; ctx.lineWidth = z.sky ? 4 : 3; ctx.globalAlpha = Math.min(1, z.life * 4); ctx.beginPath(); z.pts.forEach(([x, y], i) => i ? ctx.lineTo(x + (calm ? 0 : rnd(5) - 2), y + (calm ? 0 : rnd(5) - 2)) : ctx.moveTo(x, y)); ctx.stroke();
     ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 1; ctx.stroke(); ctx.globalAlpha = 1; }
@@ -2526,7 +2569,7 @@ placePlant = function(r, c){
   if(G.net && G.net.guest){ netGuestPlace(r, c); return; }
   if(G.team && (G.team.split || G.net) && !planter().rows.includes(r)){ toast(`這一排是別人的路喔！${esc(planter().name)} 的路是第 ${planter().rows.map(x => x + 1).join("、")} 排`); return; }
   if(!G.mons.some(m => !m.dead)){ toast(`${D.el} 現在沒有殭屍，等殭屍來了再丟！`); return; }
-  if(sunOf() < D.cost){ toast("☀ 不夠！按「📝 答題」存陽光"); G.sel = null; renderSeedsLight(); return; }
+  if(sunOf() < D.cost){ needSun35(k); return; }
   if((G.seedCd[k] || 0) > 0){ toast("種子還在充能中⋯"); return; }
   spendSun(D.cost); G.seedCd[k] = D.cd; G.sel = null; instantBomb(r, c, k); hud(); renderSeedsLight();
 };
@@ -2537,7 +2580,7 @@ netGuestPlace = function(r, c){
   if(G.net.prep){ toast("等大家答完題、開打後才能丟喔"); G.sel = null; renderSeedsLight(); return; }
   const me = G.team.players[G.net.me];
   if(!me.rows.includes(r)){ toast(`這一排是隊友的路！你的路是第 ${me.rows.map(x => x + 1).join("、")} 排`); return; }
-  if(G.sun < D.cost){ toast("☀ 不夠！按「📝 答題」存陽光"); G.sel = null; renderSeedsLight(); return; }
+  if(G.sun < D.cost){ needSun35(k); return; }
   if((G.seedCd[k] || 0) > 0){ toast("種子還在充能中⋯"); return; }
   netCmd({a:"p", r, c, k});
   G.blasts = (G.blasts || []).concat([{r, c, k, t:.35, max:.35, ghost:1}]);
@@ -2567,7 +2610,7 @@ netDec31 = function(mv, hp){ __dec31(mv, hp);
 /* 自動更新：平板「加到主畫面」會一直開著同一頁，回到畫面時看一下有沒有新版本（玩到一半不換） */
 (function(){
   const newer = (a, b) => { const x = String(a).split(".").map(Number), y = String(b).split(".").map(Number); for(let i = 0; i < 3; i++){ const p = x[i] || 0, q = y[i] || 0; if(p !== q) return p > q; } return false; };
-  const busy = () => !!(G && !G.done);
+  const busy = () => !!((G && !G.done) || (typeof RV35 !== "undefined" && RV35));
   let last = 0, want = null;
   function goNew(v){ const k = "sbg-upd-" + v; try{ if(sessionStorage.getItem(k)) return; sessionStorage.setItem(k, "1"); }catch(e){} try{ save(); }catch(e){} location.replace(location.pathname + "?v=" + encodeURIComponent(v) + location.hash); }
   async function check(force){
@@ -3075,7 +3118,7 @@ renderSide = function(){
   const types = []; for(const w of (G.waves || [])) for(const t of w) if(MON[t] && !types.includes(t)) types.push(t);
   const list = (types.length ? MON_ORDER.filter(t => types.includes(t) && !MON[t].king) : MON_ORDER.filter(t => !MON[t].king)).map(k => [k, k === "boss" ? G.bossName : MON[k].n, MON[k].d]);
   $("side").innerHTML = `<div class="sb" id="sideStat"></div><div class="mg">${list.map(([k, n, d]) => `<div><img src="${sprURL(k + "0", 44)}" alt="">${esc(n)}<br><small>${esc(d)}</small></div>`).join("")}</div>
-    <p>💡 每一波開始前先答題存陽光，再種花。戰鬥中可按「📝 答題」，戰場會完全暫停。</p>`;
+    <p>💡 需要陽光時按「☀️ 答題賺陽光」，戰場會完全暫停。</p>`;
 };
 const __rd33 = renderDex;
 renderDex = function(){
@@ -3134,10 +3177,9 @@ function pickQ33(who){
   const base = uniqQ33(basePool33(H)), key = G.team ? "open|" + H.g : G.map33 ? "map|" + H.g : G.cid + "|" + H.g, ru = ruOf33(H);
   const subj = G.team ? null : (G.card && G.card.subject !== "綜合" ? G.card.subject : null);
   ru.n = (ru.n || 0) + 1;
-  // 1) 上一次闖關答錯的題目：第 3 題起每 4 題複習 1 題
-  if(ru.n >= 3 && (ru.n - 3) % 4 === 0 && G.revQ && G.revQ[H.id] && G.revQ[H.id].length){
-    const all = base.concat(wideQs33(H.g)); while(G.revQ[H.id].length){ const id = G.revQ[H.id].shift(), q = all.find(x => x.id === id);
-      if(q && !ru.ids.has(q.id)){ H.K.qrev = (H.K.qrev || []).filter(x => x.id !== id); markQ33(H, q, "review"); save(); return q; } } }
+  // 1) 每答 2 題後穿插 1 題先前答錯的題目；複習答對才移出錯題清單
+  { const rq = pickRev35(H, ru); if(rq) return rq; }
+
   // 2) 這一關的題庫（抽題袋）
   let q = bagPick33(H, key, base, null); if(q){ markQ33(H, q, "base"); save(); return q; }
   // 3) 抽題袋抽完了：這一輪還沒出過的，開新的一袋
@@ -3157,12 +3199,13 @@ nextQ = function(){
   const q = pickQ33();
   if(!q){ toast("這個年級目前開放的單元還沒有題目"); closeAsk(); if(G.phase === "quiz") beginPrep(); return; }
   G.q = q; G.qs = {tries:0, picked:[], done:false, order:shuffle(q.o.map((_, i) => i)), msel:null, fb:null, who:G.team ? (G.net ? G.net.me : G.team.turn % G.team.players.length) : -1, hint:false};
+  markReviewState35();
   if(window.SBGuard) SBGuard.begin((q.p || "") + q.q, (q.mm ? (q.ms || []).join("").length : 0) + q.o.join("").length / 2);   // v3.4：亂猜守門員開始計時
   renderQ(); const box = $("qpw") || $("qp"); if(box) box.scrollTop = 0; if($("qp")) $("qp").scrollTop = 0;
 };
 function qReview33(q, who){
   if(!G || !q) return; let H = null; try{ H = qHolder33(G.team ? who : -1); }catch(e){} if(!H || !H.K) return;
-  H.K.qrev = (H.K.qrev || []).filter(x => x.id !== q.id); H.K.qrev.push({id:q.id, r:+H.K.runN || 0}); if(H.K.qrev.length > 40) H.K.qrev.splice(0, H.K.qrev.length - 40);
+  addRev35(H.K, q);
   ruOf33(H).ids.add(q.id); save();
 }
 function runStart33(){
@@ -3179,7 +3222,7 @@ helpHTML = function(){ return __help33() + `<h3>🆕 v3.3 新東西</h3><div cla
   <li>🌱 ${NEW_PLANTS33.length} 種新植物：過關 23～70 次陸續解鎖，商店還有 4 種限定植物。</li>
   <li>⭐ 帶上場的格數會變多：${deckRuleTxt()}</li>
   <li>🛒 商店分頁：植物升級（Lv.1～5）、永久強化、戰鬥道具（🎒）、帽子／草地主題／花園裝飾、神秘包。</li>
-  <li>📝 題目不重複：同一關會把題庫出完才重複；答錯的題目下一次闖關會再複習一次。</li></ul></div>`; };
+  <li>📝 題目不重複：同一關會把題庫出完才重複；答錯的題目會收進「🔁 錯題複習」，複習答對就移除。</li></ul></div>`; };
 const __gt33 = go;
 go = function(s){ __gt33(s); if(s === "title" && !SV.seen33){ if(+SV.seen33 >= 2) return; const first = !SV.seen33; SV.seen33 = 2; save(); setTimeout(() => toast(first ? `🆕 花園保衛戰 v${GARDEN_VERSION}：新殭屍、新植物、帶上場最多 20 種、商店大更新！<br>✥ 答題框最上面的「拖移」可以按住移動答題框（連點兩下回原位）` : `🆕 v${GARDEN_VERSION}：答題框最上面多了「✥ 拖移」，按住可以移動答題框（連點兩下回原位）；複選／排序／配對的「↺ 清掉重選」也移到最上面了`, 4600), 500); } };
 window.__g33 = {deckMax, applyUpg33, plvPrice, pickQ33, wideQs33, uniqQ33, normQ33, zAvail33, migrate33, PERM33, ITEMS33, BOXES33, THEMES33, HATS33, DECOS33, NEW_PLANTS33, NEWZ33, NEWZ33_G2,
@@ -3378,6 +3421,339 @@ window.addEventListener("resize", () => { const p = qposGet33(); if(p){ qDragApp
   document.addEventListener("click", ev => { if(handle(ev)){ ev.preventDefault(); ev.stopPropagation(); } }, true);
   document.addEventListener("dblclick", ev => { if(handle(ev)){ ev.preventDefault(); ev.stopPropagation(); } }, true);
 })();
+/* ========== v3.5.0：需要陽光才答題、錯題複習、圖解 ========== */
+let QIDX35 = null;
+function qById35(id){ if(!QIDX35){ QIDX35 = new Map(); for(const l of Object.values(MCQ)) for(const q of l) if(!QIDX35.has(q.id)) QIDX35.set(q.id, q); } return QIDX35.get(id); }
+function revList35(K){ return K && Array.isArray(K.qrev) ? K.qrev : []; }
+function revQs35(K){ const seen = new Set(), out = []; for(const x of revList35(K)){ if(!x || seen.has(x.id)) continue; const q = qById35(x.id); if(q){ seen.add(x.id); out.push(q); } } return out; }
+const hasRev35 = (K, id) => revList35(K).some(x => x && x.id === id);
+function addRev35(K, q){
+  if(!K || !q) return;
+  if(!Array.isArray(K.qrev)) K.qrev = [];
+  const old = K.qrev.find(x => x && x.id === q.id);
+  K.qrev = K.qrev.filter(x => !(x && x.id === q.id));
+  K.qrev.push(Object.assign({}, old || {}, {id:q.id, r:+K.runN || 0, n:((old && +old.n) || 0) + 1}));
+  save();
+}
+function clearRev35(K, q){
+  if(!K || !q || !hasRev35(K, q.id)) return false;
+  K.qrev = K.qrev.filter(x => !(x && x.id === q.id));
+  K.revDone35 = (+K.revDone35 || 0) + 1;
+  save(); return true;
+}
+function holder35(){
+  if(G && curScreen === "game"){
+    try{ return qHolder33(G.team ? (G.net ? G.net.me : (G.asking && G.qs && G.qs.who >= 0 ? G.qs.who : G.team.turn % G.team.players.length)) : -1); }catch(e){}
+  }
+  const K = kid(); migrate33(K); return {K, g:SV.cur, id:"k:" + SV.cur, p:null};
+}
+function pickRev35(H, ru){
+  ru.since35 = (ru.since35 || 0) + 1;
+  if(ru.since35 < 3) return null;
+  const list = revQs35(H.K); if(!list.length) return null;
+  const recent = new Set(), log = G.qLog33 || [];
+  for(let i = log.length - 1, n = 0; i >= 0 && n < 2; i--) if(log[i].who === H.id){ recent.add(log[i].id); n++; }
+  const cand = list.filter(q => !recent.has(q.id)); if(!cand.length) return null;
+  const last = {}; log.forEach((x, i) => { if(x.who === H.id) last[x.id] = i; });
+  cand.sort((a, b) => (last[a.id] ?? -1) - (last[b.id] ?? -1));
+  const q = cand[0]; ru.since35 = 0; markQ33(H, q, "review"); save(); return q;
+}
+function ansText35(q){
+  const sec = secret(q);
+  if(q.mm && Array.isArray(q.ms) && Array.isArray(q.mo) && Array.isArray(q.mo[sec.c])){
+    const r = q.mo[sec.c], short = i => String(q.ms[i] == null ? "" : q.ms[i]).split("、")[0];
+    if(q.mm === "set") return r.map(i => String(q.ms[i])).join("、");
+    if(q.mm === "seq") return r.map(short).join(" → ");
+    return r.map((v, i) => String(q.ms[i]) + "：" + String((q.mch || [])[v] == null ? "" : (q.mch || [])[v])).join("；");
+  }
+  return String(q.o[sec.c]);
+}
+function diagram35(q){
+  const sec = secret(q), ex = String(sec.e || sec.h || "再讀一次題目的關鍵字。");
+  let parts = (ex.match(/[^。！？；]+[。！？；]?/g) || [ex]).map(s => s.trim()).filter(Boolean);
+  if(parts.length > 3) parts = [parts[0], parts[1], parts.slice(2).join("")];
+  const steps = [];
+  if(sec.h && sec.h !== ex) steps.push({ic:"🔍", t:"先找線索", d:sec.h});
+  parts.forEach((p, i) => steps.push({ic:["🧩", "💡", "🔗"][i] || "💡", t:"想一想 " + (i + 1), d:p}));
+  steps.push({ic:"✅", t:"記住正確答案", d:ansText35(q)});
+  return '<div class="diag35" aria-label="解題步驟示意圖">' + steps.map((s, i) =>
+    (i ? '<div class="arr35" aria-hidden="true">⬇</div>' : '') +
+    '<div class="step35 ' + (i === steps.length - 1 ? "end35" : "") + '"><div class="ic35" aria-hidden="true">' + s.ic + '</div><div><b>' + esc(s.t) + '</b><span>' + esc(s.d) + '</span></div></div>'
+  ).join("") + '</div>';
+}
+function explain35(q, oi){
+  const sec = secret(q), why = oi >= 0 && oi !== sec.c && sec.w ? sec.w[String(oi)] : "";
+  return '<div class="ans35">✅ 正確答案：' + esc(ansText35(q)) + '</div>' +
+    (why ? '<div>❌ ' + esc(why) + '</div>' : '') +
+    '<div class="exp35">📖 解析：' + esc(sec.e || sec.h || "再讀一次題目的關鍵字。") + '</div>' + diagram35(q);
+}
+function guardDetail35(q){
+  const sec = secret(q);
+  return '<div class="sbg-detail"><b>✅ 正確答案：' + esc(ansText35(q)) + '</b><p>📖 ' + esc(sec.e || sec.h || "再讀一次題目的關鍵字。") + '</p></div>';
+}
+
+/* ---------- 連線：有人答題或看解說時，同隊戰場一起暫停（不改 Firebase 規則）---------- */
+function netSync35(){
+  if(!G || !G.net || !NET.code || !NET.fb) return;
+  const on = !!(G.asking && !G.done && !G.net.prep);
+  if(G.net.qa35 === on) return;
+  G.net.qa35 = on;
+  try{ NET.fb.F.updateDoc(nref("R-" + NET.code), {["pets." + NET.fb.uid + ".qa35"]:on, updatedAt:netNow()}).catch(netErr); }catch(e){}
+}
+function netFrozen35(){
+  if(!G || !G.net || G.done) return false;
+  if(G.asking) return true;
+  if(G.net.prep) return false;
+  if(G.net.host){
+    const d = NET.room; if(!d) return false;
+    return netPlayers(d, d.moves && d.moves.mode === "vs" ? G.net.side : undefined).some(([u, p]) => u !== NET.fb.uid && p && p.qa35);
+  }
+  return !!G.net.remotePause35;
+}
+
+/* ---------- 陽光不足：引導去答題 ---------- */
+let NEED35 = null;
+function needSun35(k){
+  if(!G || G.done || !DEF[k]) return;
+  const D = DEF[k], diff = Math.max(0, D.cost - sunOf());
+  G.sel = null;
+  NEED35 = {G, k};
+  G.asking = true; netSync35();
+  modal('<h2>☀️ 陽光還不夠</h2><div class="need35"><span>' + D.el + ' ' + esc(D.n) + '<br><b>需要 ' + D.cost + ' ☀</b></span><span>➜</span><span>現在有<br><b>' + sunOf() + ' ☀</b></span><span>➜</span><span>還差<br><b>' + diff + ' ☀</b></span></div>' +
+    '<p style="font-size:18px">答對一題就能賺陽光，答題時戰場會暫停。</p>' +
+    '<div class="trow"><button class="pbtn sun" data-v35="earn">☀️ 答題賺陽光</button><button class="pbtn gray" data-v35="cancel">🌱 換一株植物</button></div>');
+  hud(); renderSeedsLight();
+}
+function endNeed35(){
+  if(!NEED35) return;
+  const n = NEED35; NEED35 = null; closeModal();
+  if(G && G === n.G){ G.asking = false; lastT = performance.now(); netSync35(); hud(); }
+}
+
+/* ---------- 錯題複習專區 ---------- */
+let RV35 = null;
+function rvEl35(){
+  let e = $("rv35");
+  if(!e){ e = document.createElement("div"); e.id = "rv35"; e.setAttribute("role", "dialog"); e.setAttribute("aria-label", "錯題複習"); document.body.appendChild(e); }
+  return e;
+}
+function openReview35(){
+  if(!RV35){
+    const H = holder35(); if(!H) return;
+    const inGame = !!(G && curScreen === "game");
+    RV35 = {H, game:inGame ? G : null, prevAsking:inGame ? !!G.asking : false, prevPanel:inGame && $("qp").classList.contains("on"),
+      view:"list", q:null, st:null, solved:0, skipped:[],
+      guard:window.SBGuard && SBGuard.saveCtx ? SBGuard.saveCtx() : null};
+    if(inGame && !G.done){ G.asking = true; G.sel = null; netSync35(); hud(); }
+  }
+  RV35.view = "list"; renderReview35();
+}
+function closeReview35(){
+  if(!RV35) return;
+  const R = RV35; RV35 = null;
+  const e = $("rv35"); if(e){ e.classList.remove("on"); e.innerHTML = ""; }
+  try{ if(window.speechSynthesis) speechSynthesis.cancel(); }catch(err){}
+  if(window.SBGuard && SBGuard.loadCtx) SBGuard.loadCtx(R.guard);
+  if(R.game && G === R.game){
+    G.asking = !G.done && R.prevAsking;
+    if(G.asking && !R.prevPanel && !NEED35) G.asking = false;
+    // 原本還沒作答的題目，如果剛剛已經複習成功，就換一題，避免重複領獎勵
+    if(G.asking && G.q && G.qs && !G.qs.done && G.qs.review35){
+      const H = qHolder33(G.team ? G.qs.who : -1);
+      if(H && !hasRev35(H.K, G.q.id)){ G.q = null; G.qs = null; nextQ(); }
+    }
+    netSync35();
+    if(G.asking && $("qp").classList.contains("on")) renderQ();
+    hud(); renderSeedsLight();
+  } else if(!G && curScreen === "title") renderTitle();
+  lastT = performance.now(); refresh35();
+}
+function startReview35(id){
+  if(!RV35) return;
+  const R = RV35, list = revQs35(R.H.K);
+  let q = id ? list.find(x => x.id === id) : null;
+  if(!q){
+    q = list.find(x => !R.skipped.includes(x.id));
+    if(!q && list.length){ R.skipped = []; q = list.find(x => !R.q || x.id !== R.q.id) || list[0]; }
+  }
+  if(!q){ R.view = "list"; R.q = null; renderReview35(); return; }
+  R.q = q; R.view = "q";
+  R.st = {tries:0, picked:[], done:false, order:shuffle(q.o.map((_, i) => i)), msel:null, fb:null};
+  if(window.SBGuard) SBGuard.begin((q.p || "") + q.q, (q.mm ? (q.ms || []).join("").length : 0) + q.o.join("").length / 2);
+  renderReview35(); rvEl35().scrollTop = 0;
+}
+function rvSel35(){ const R = RV35, q = R.q, st = R.st; if(!Array.isArray(st.msel)) st.msel = q.mm === "map" ? q.ms.map(() => -1) : []; return st.msel; }
+function rvMulti35(){
+  const R = RV35, q = R.q, st = R.st, sel = rvSel35(), lock = st.done, right = lock ? q.mo[secret(q).c] : null;
+  let body = "";
+  if(q.mm === "set"){
+    body = '<p class="mnote">☑️ 把正確的全部勾起來，再按「送出答案」</p><div class="mitems">' + q.ms.map((it, i) => {
+      const on = sel.includes(i); let cls = on ? "on" : ""; if(right) cls = right.includes(i) ? "ok" : (on ? "bad" : "");
+      return '<button class="mi ' + cls + '" data-rv35="tog" data-i="' + i + '" ' + (lock ? "disabled" : "") + '><span class="bx">' + (right ? (right.includes(i) ? "✔" : "") : on ? "✔" : "") + '</span>' + esc(it) + '</button>';
+    }).join("") + '</div>';
+  } else if(q.mm === "seq"){
+    body = '<p class="mnote">🔢 照順序一個一個點（點錯再點一次可以取消）</p><div class="mitems">' + q.ms.map((it, i) => {
+      const pos = sel.indexOf(i);
+      return '<button class="mi ' + (right ? "ok" : pos >= 0 ? "on" : "") + '" data-rv35="tog" data-i="' + i + '" ' + (lock ? "disabled" : "") + '><span class="bx">' + (right ? right.indexOf(i) + 1 : pos >= 0 ? pos + 1 : "") + '</span>' + esc(it) + '</button>';
+    }).join("") + '</div><p class="mseq">' + (right ? "正確順序" : "你的順序") + '：' + (right || sel).map(i => esc(String(q.ms[i]).split("、")[0])).join(" → ") + '</p>';
+  } else {
+    body = '<p class="mnote">🔗 每一列點一個代號</p><div class="mlegend">' + (q.mch || []).map(c => '<span>' + esc(c) + '</span>').join("") + '</div>' + q.ms.map((it, r) =>
+      '<div class="mrow"><b>' + (right ? "✅ " : "") + esc(it) + '</b>' + (q.mch || []).map((c, v) => '<button class="mc ' + ((right ? right[r] === v : sel[r] === v) ? "on" : "") + '" data-rv35="map" data-i="' + r + '" data-v="' + v + '" ' + (lock ? "disabled" : "") + '>' + esc(String(c).split(" ")[0]) + '</button>').join("") + '</div>').join("");
+  }
+  return '<div class="mq">' + body + (lock ? "" : '<div class="mact"><button class="pbtn mint" data-rv35="submit" ' + (mqReady(q, sel) ? "" : "disabled") + '>✅ 送出答案</button></div>') + '</div>';
+}
+function answerReview35(oi){
+  const R = RV35; if(!R || !R.q || !R.st || R.st.done) return;
+  const q = R.q, st = R.st, sec = secret(q), K = R.H.K;
+  const gj = window.SBGuard ? SBGuard.judge(oi === sec.c) : null, gs = !!(gj && gj.guess);
+  st.tries++; st.done = true;
+  const active = !!(R.game && G === R.game && !G.done);
+  if(oi === sec.c && !gs){
+    clearRev35(K, q); R.solved++;
+    let reward = "";
+    const persistent = !R.H.id.startsWith("p:");
+    if(persistent){ K.coins = (+K.coins || 0) + 2; if(active) G.coinsGot += 2; }
+    if(active){
+      const gain = qReward(q);
+      addSun(gain, R.H.p);
+      if(G.net) netAnswered(true, false, gain);
+      reward = " +" + gain + " ☀";
+    }
+    if(persistent) reward += "　🪙 +2";
+    save(); sfx.ok();
+    st.fb = {cls:"good", html:'<b>🎉 複習成功！' + reward + '</b><div>這題已經移出錯題清單，你越來越厲害了！</div>' + explain35(q, oi)};
+  } else {
+    if(oi !== sec.c && oi >= 0) addRev35(K, q);
+    if(oi !== sec.c && oi >= 0) st.picked.push(oi);
+    sfx.bad();
+    if(!R.skipped.includes(q.id)) R.skipped.push(q.id);
+    st.fb = {cls:"hint", html:'<b>' + (gs ? "🐢 慢慢讀題再回答，這題先留在錯題清單。" : "🤔 沒關係，看懂解說，下次再試試看！") + '</b>' + explain35(q, oi) + '<div><small>📒 這題還在錯題複習清單裡。</small></div>'};
+  }
+  renderReview35(); refresh35();
+  const fb = $("rvfb35"); if(fb) fb.scrollIntoView({block:"start"});
+  if(gs) SBGuard.show(gj, null, {gateSel:'[data-rv35="next"],[data-rv35="close"],[data-rv35="list"],[data-rv35="start"]', detail:guardDetail35(q)});
+}
+function renderReview35(){
+  const R = RV35; if(!R) return;
+  const e = rvEl35(), K = R.H.K, list = revQs35(K);
+  const active = !!(R.game && G === R.game && !G.done);
+  let h = '<div class="rvtop35"><h2>🔁 錯題複習 (' + list.length + ')</h2><button class="pbtn gray" data-rv35="close">' + (active ? "✕ 回花園" : "✕ 關閉") + '</button></div>';
+  if(active) h += '<p class="rvnote35">⏸ 複習和看解說時，戰場已暫停。</p>';
+  if(R.view === "list"){
+    if(R.solved) h += '<div class="unl">🎉 這次複習成功 ' + R.solved + ' 題！</div>';
+    if(!list.length) h += '<div class="rvempty35"><div style="font-size:54px">🌻</div><b>目前沒有需要複習的錯題！</b><p>之後答錯的題目會自動收在這裡，想複習時隨時可以來。</p></div>';
+    else {
+      h += '<p class="rvnote35">答對一題，就把那一題移出錯題清單。' + (active ? "在花園裡複習答對，也能賺陽光！" : "複習答對可以拿金幣。") + '</p>' +
+        '<div class="trow" style="margin:12px 0"><button class="pbtn sun big" data-rv35="start">▶ 開始複習</button></div>' +
+        '<div class="rvlist35">' + list.map((q, i) => '<button class="rvitem35" data-rv35="pick" data-id="' + esc(q.id) + '"><span>' + (i + 1) + '. ' + esc((SUBJ[subj33(q)] || SUBJ["綜合"]).el + " " + q.q) + '</span><b>複習 ▶</b></button>').join("") + '</div>';
+    }
+  } else {
+    const q = R.q, st = R.st, sec = st.done ? secret(q) : null;
+    h += '<div class="qh"><span class="tag rev35">🔁 錯題複習</span><span class="tag">' + esc(subj33(q)) + '</span>' +
+      (q.mm && !st.done ? '<button class="ttsb" data-rv35="clear">↺ 清掉重選</button>' : '') + '</div>';
+    h += ctxHTML(q) + (SBS ? SBS.clocksHTML(q) : "") + '<div class="qq">' + esc(q.q) + '</div>';
+    if(q.mm && Array.isArray(q.ms) && Array.isArray(q.mo)) h += rvMulti35();
+    else h += '<div class="opts">' + st.order.map((oi, n) => {
+      const bad = st.picked.includes(oi), ok = sec && sec.c === oi;
+      return '<button class="opt ' + (bad ? "bad" : "") + " " + (ok ? "ok" : "") + '" data-l="' + "ABCD"[n] + '" data-rv35="opt" data-i="' + oi + '" ' + (st.done ? "disabled" : "") + '>' + esc(q.o[oi]) + '</button>';
+    }).join("") + '</div>';
+    if(st.fb){
+      h += '<div class="fb ' + st.fb.cls + '" id="rvfb35">' + st.fb.html + '<div class="nextrow">' +
+        (list.length ? '<button class="pbtn sun" data-rv35="next">下一題 ▶</button>' : '<button class="pbtn sun" data-rv35="close">🎉 全部複習完了</button>') +
+        '<button class="pbtn mint" data-rv35="list">📒 錯題清單</button></div></div>';
+    }
+  }
+  e.innerHTML = '<div class="rvcard35 card ' + (R.H.g === "g2" ? "rvg235" : "") + '">' + h + '</div>';
+  e.classList.add("on");
+}
+
+/* ---------- 入口與畫面更新 ---------- */
+function refresh35(){
+  let n = 0; try{ const H = holder35(); n = H ? revQs35(H.K).length : 0; }catch(e){}
+  document.querySelectorAll('[data-v35="review"]').forEach(b => {
+    const t = "🔁 錯題複習 (" + n + ")"; if(b.textContent !== t) b.textContent = t;
+  });
+  const rb = $("revbtn35");
+  if(rb && G) rb.classList.toggle("on", !G.done && !G.asking);
+}
+const __hud35 = hud;
+hud = function(){
+  __hud35(); if(!G) return;
+  const can = !G.done && (G.phase === "prep" || G.phase === "wave" || (G.net && G.net.prep));
+  $("askbtn").classList.toggle("on", !!can && !G.asking);
+  $("askbtn").classList.toggle("pulse", !!can && !G.asking);
+  $("pausetag").classList.toggle("on", !!G.asking || !!(G.net && netFrozen35()));
+  netSync35(); refresh35();
+};
+const __go35 = go;
+go = function(s){ __go35(s); refresh35(); };
+const __title35 = renderTitle;
+renderTitle = function(){ __title35(); refresh35(); };
+const __result35 = showResult;
+showResult = function(win, stars, acc){
+  if(RV35 && RV35.game && G === RV35.game){
+    const R = RV35; RV35 = null; const e = $("rv35"); if(e){ e.classList.remove("on"); e.innerHTML = ""; }
+    if(window.SBGuard && SBGuard.loadCtx) SBGuard.loadCtx(R.guard);
+  }
+  NEED35 = null;
+  __result35(win, stars, acc);
+  if(G && !G.team){
+    const row = document.querySelector("#ovb .trow:last-of-type");
+    if(row) row.insertAdjacentHTML("beforeend", '<button class="pbtn sky" data-v35="review">🔁 錯題複習 (' + revQs35(kid()).length + ')</button>');
+  }
+};
+const __renderQ35 = renderQ;
+renderQ = function(){
+  __renderQ35(); if(!G || !G.q || !G.qs) return;
+  const pw = $("qpw"), st = G.qs; if(!pw) return;
+  const H = qHolder33(G.team ? st.who : -1);
+  const qh = pw.querySelector(".qh");
+  if(qh && st.review35 && !qh.querySelector(".rev35")) qh.insertAdjacentHTML("afterbegin", '<span class="tag rev35">🔁 錯題複習</span>');
+  const bar = pw.querySelector(".qtb331");
+  if(bar){
+    if(!st.done) bar.insertAdjacentHTML("beforeend", '<button type="button" class="qback35" data-v35="backq">✕ 先回花園</button>');
+    else if(H && revQs35(H.K).length) bar.insertAdjacentHTML("beforeend", '<button type="button" class="qback35" data-v35="review">🔁 錯題複習 (' + revQs35(H.K).length + ')</button>');
+  }
+};
+function markReviewState35(){
+  if(!G || !G.q || !G.qs) return;
+  const H = qHolder33(G.team ? G.qs.who : -1);
+  G.qs.review35 = !!(H && hasRev35(H.K, G.q.id));
+}
+
+document.addEventListener("click", ev => {
+  const b = ev.target.closest && ev.target.closest("button"); if(!b) return;
+  const v = b.dataset.v35, r = b.dataset.rv35;
+  if(v === undefined && r === undefined) return;
+  ev.stopImmediatePropagation();
+  if(b.disabled) return;
+  if(window.SBGuard && SBGuard.state().locked) return;
+  if(v !== undefined){
+    if(v === "review"){ openReview35(); return; }
+    if(v === "earn"){ const n = NEED35; if(!n) return; NEED35 = null; closeModal(); if(G && G === n.G && !G.done){ G.asking = false; openAsk(); } return; }
+    if(v === "cancel"){ endNeed35(); return; }
+    if(v === "backq"){
+      if(!G || G.done) return;
+      closeAsk(); return;
+    }
+    if(v === "netready"){ if(G && G.net && G.net.prep) netPrepDone(); return; }
+    return;
+  }
+  const R = RV35; if(!R) return;
+  const st = R.st, q = R.q, i = Number(b.dataset.i);
+  if(r === "close"){ closeReview35(); return; }
+  if(r === "list"){ R.view = "list"; renderReview35(); return; }
+  if(r === "start" || r === "next"){ startReview35(); return; }
+  if(r === "pick"){ startReview35(b.dataset.id); return; }
+  if(!st || st.done) return;
+  if(r === "opt"){ answerReview35(i); return; }
+  if(r === "clear"){ st.msel = null; renderReview35(); return; }
+  if(r === "tog"){ const sel = rvSel35(), at = sel.indexOf(i); if(at >= 0) sel.splice(at, 1); else sel.push(i); renderReview35(); return; }
+  if(r === "map"){ const sel = rvSel35(), val = Number(b.dataset.v); sel[i] = sel[i] === val ? -1 : val; renderReview35(); return; }
+  if(r === "submit"){ const sel = rvSel35(); if(!mqReady(q, sel)) return; const k = mqKey(q, sel); answerReview35(q.mo.findIndex(m => mqKey(q, m) === k)); }
+}, true);
+
+window.__g35 = {get RV(){ return RV35; }, openReview35, closeReview35, revQs35, netFrozen35, ansText35};
 /* ---------- 題目面板 ---------- */
 const FMT = {multi:"☑️ 複選", read:"📖 閱讀題組", table:"📊 看表格", order:"🔢 排順序", match:"🔗 配對", tf:"⭕❌ 是非"};
 function nextQ(){
@@ -3420,24 +3796,25 @@ function mqHTML(q){
 }
 function quizModeHTML(){
   if(!G) return "";
-  if(G.askFor === "shield" && G.dz) return `<div class="qmode dzq">🛡️ 擋下${DZ[G.dz.k].e} ${DZ[G.dz.k].n}：第一次就答對＝知識護盾！${G.net ? "（連線時戰場不會暫停，快！）" : "（戰場暫停中）"}</div>`;
+  if(G.askFor === "shield" && G.dz) return `<div class="qmode dzq">🛡️ 擋下${DZ[G.dz.k].e} ${DZ[G.dz.k].n}：第一次就答對＝知識護盾！（戰場暫停中）</div>`;
   if(G.askFor === "rescue" && G.rescue) return `<div class="qmode dzq">🆘 緊急陽光：答對拿 +${G.rescue.amt} ☀ 重建花園${G.net ? "" : "（戰場暫停中）"}</div>`;
   const p = G.team ? G.team.players[G.qs ? G.qs.who : 0] : null, pl = p ? `<span class="who" style="background:${p.color}">👤 輪到 ${esc(p.name)}（${GLBL[p.g]}）</span>` : "";
-  if(G.net) return G.net.prep ? `<div class="qmode">🌐 連線準備：第 ${G.quizGoal - G.quizLeft + 1} / ${G.quizGoal} 題　答對的陽光、籌碼都存進隊伍</div>` : `<div class="qmode">🌐 連線戰鬥中答題：戰場不會暫停（隊友還在守）　答對陽光直接加進隊伍</div>`;
+  if(G.net) return G.net.prep ? `<div class="qmode">🌐 連線準備　答對的陽光、籌碼都存進隊伍　想停隨時可以停</div>` : `<div class="qmode">🌐 連線戰鬥中答題：同隊戰場已暫停　答對陽光直接加進隊伍</div>`;
   if(G.phase === "quiz") return `<div class="qmode">${pl}📝 準備時間　第 ${G.quizGoal - G.quizLeft + 1} / ${G.quizGoal} 題　不限時　戰場暫停中</div>`;
-  if(pl) return `<div class="qmode">${pl}⏸ 戰鬥中答題　戰場已完全暫停</div>`;
-  return `<div class="qmode">⏸ 戰鬥中答題　戰場已完全暫停　答完再繼續防守</div>`;
+  if(pl) return `<div class="qmode">${pl}⏸ 答題賺陽光　戰場已完全暫停</div>`;
+  return `<div class="qmode">⏸ 答題賺陽光　戰場已完全暫停　答完再繼續防守</div>`;
 }
 function afterBtns(first){
+  if(G.net && G.net.prep) return '<div class="nextrow"><button class="pbtn mint" data-askmore="1">再答一題</button><button class="pbtn sun" data-v35="netready">✅ 我準備好了</button></div>';
   if(G.phase === "quiz"){
     const left = Math.max(0, G.quizLeft - 1);
     return `<div class="nextrow"><button class="pbtn sun" data-next="1">${left ? `下一題 ▶（還剩 ${left} 題）` : "🌱 去種花，準備防守！"}</button></div>`;
   }
-  return `<div class="nextrow"><button class="pbtn mint" data-askmore="1">再答一題</button><button class="pbtn sun" data-playon="1">▶ 繼續防守</button></div>`;
+  return `<div class="nextrow"><button class="pbtn mint" data-askmore="1">再答一題</button><button class="pbtn sun" data-playon="1">${G.phase === "prep" ? "🌱 回去種花" : "▶ 繼續防守"}</button></div>`;
 }
 function renderQ(){
   const q = G.q, st = G.qs; if(!q) return;
-  const subj = G.team || G.card.id === "team" ? subjOfQ(q) : G.card.subject, fmt = FMT[q.fmt] || "", S0 = SUBJ[subj] || SUBJ["綜合"];
+  const subj = st.review35 || G.team || G.card.id === "team" ? subjOfQ(q) : G.card.subject, fmt = FMT[q.fmt] || "", S0 = SUBJ[subj] || SUBJ["綜合"];
   const unitC = q.u && UNITS[q.u];
   $("qp").classList.toggle("big", q.g === "g2");
   let h = quizModeHTML();
@@ -3470,24 +3847,24 @@ function answer(oi, ev){
       if(G.stats.streak === 8) trait("focus", "一關裡連續答對 8 題");
     } else { G.stats.retry++; G.stats.streak = 0; if(st.tries >= 3) trait("grit", "錯了好幾次還是把題目答對"); }
     const coin = first ? 5 : 2; if(K) K.coins += coin; G.coinsGot += coin;
+    { const RH = qHolder33(G.team ? st.who : -1); if(RH && clearRev35(RH.K, q)) extra += "<br>🔁 複習成功！這題已移出錯題清單"; }
     extra += askForResult(true, first);
     addSun(gain, P); sfx.ok(); flySun(gain, ev); save(); if(G.net) netAnswered(true, first, gain);
-    st.fb = {cls:"good", html:`<b>✅ 答對了！ +${gain} ☀${P && G.team.split ? `（給 ${esc(P.name)}）` : ""}${extra}</b><br>${esc(sec.e)}${afterBtns(first)}`};
+    st.fb = {cls:"good", html:`<b>✅ 答對了！ +${gain} ☀${P && G.team.split ? `（給 ${esc(P.name)}）` : ""}${extra}</b><br>📖 解析：${esc(sec.e || sec.h || "")}${diagram35(q)}${afterBtns(first)}`};
     renderQ(); hud(); renderSeedsLight();
   } else {
     st.done = true;
     if(oi >= 0 && oi !== sec.c && !st.picked.includes(oi)) st.picked.push(oi);
     G.stats.streak = 0; sfx.bad(); if(G.net) netAnswered(false, false, 0);
     const afr = askForResult(false, false);
-    if(st.tries === 1){ G.stats.wrong.push(q.id); qReview33(q, st.who); }   // v3.3：答錯的題目這一輪不再出現，下一次闖關再複習
-    const why = oi >= 0 && sec.w ? sec.w[String(oi)] : "";
-    const ansTxt = q.mm && Array.isArray(q.mo) ? "請看上面標出的正確答案。" : `✅ 正確答案：${esc(q.o[sec.c])}`;
+    if(oi !== sec.c){ if(!G.stats.wrong.includes(q.id)) G.stats.wrong.push(q.id); qReview33(q, st.who); }   // v3.5：答錯就收進錯題複習，複習答對才移除
     let loss = 0;   // 亂猜的小處罰：只扣「這場戰場上的陽光」，不碰已存的金幣、星星
     if(gs && gj.lvl >= 2){ loss = 25 * Math.min(3, gj.lvl - 1); const own = G.team && G.team.split ? planter() : G; const had = G.team && G.team.split ? own.sun : G.sun; loss = Math.min(loss, Math.max(0, had)); if(G.team && G.team.split) own.sun -= loss; else G.sun -= loss; }
-    st.fb = {cls:"hint", html:`<b>${gs ? "🐢 答得太快了，這題先不算分" + (loss ? "，陽光 -" + loss + " ☀" : "") + "！" : "🤔 這題先看答案，不扣陽光！"}</b>${afr}${why ? `<br>❌ ${esc(why)}` : ""}<br>${ansTxt}<br>📖 ${esc(sec.e || sec.h || "再讀一次題目的關鍵字。")}${q.u && sec.h ? `<br>💡 ${esc(sec.h)}` : ""}<br><small>這題下一次闖關會再複習一次。</small>${afterBtns(false)}`};
+    st.fb = {cls:"hint", html:`<b>${gs ? "🐢 答得太快了，這題先不算分" + (loss ? "，陽光 -" + loss + " ☀" : "") + "！" : "🤔 這題先看答案，不扣陽光！"}</b>${afr}${explain35(q, oi)}<small>${oi !== sec.c ? "📒 已收進「錯題複習」，之後複習答對就會移除。" : (st.review35 ? "📒 這題還留在「錯題複習」，慢慢讀題再複習一次。" : "")}</small>${afterBtns(false)}`};
     if(q.mm) st.msel = null;
     renderQ(); hud();
-    if(gs) SBGuard.show(gj, null, {gateSel:'[data-next],[data-askmore],[data-playon]'});
+    { const fb = $("fb"); if(fb) fb.scrollIntoView({block:"start"}); }
+    if(gs) SBGuard.show(gj, null, {gateSel:'[data-next],[data-askmore],[data-playon],[data-v35]', detail:guardDetail35(q)});
   }
 }
 function mqSubmit(ev){
@@ -3559,13 +3936,13 @@ function showResult(win, stars, acc){
 
 /* ---------- 輸入 ---------- */
 function cellAt(ev){ const r = cv.getBoundingClientRect(), x = (ev.clientX - r.left) / r.width * W, y = (ev.clientY - r.top) / r.height * H, c = Math.floor((x - OX) / CELL), rr = Math.floor((y - OY) / CELL); return c >= 0 && c < COLS && rr >= 0 && rr < ROWS ? {r:rr, c} : null; }
-cv.addEventListener("pointerdown", ev => { if(!G || G.paused || G.asking || G.done) return; const p = cellAt(ev); if(!p) return; if(!G.sel){ toast(G.phase === "prep" ? "先在下面點一個種子，再點草地 🌱" : "戰鬥中也可以種花。先點種子，或按「📝 答題」存陽光"); return; } placePlant(p.r, p.c); });
+cv.addEventListener("pointerdown", ev => { if(!G || G.paused || G.asking || G.done) return; const p = cellAt(ev); if(!p) return; if(!G.sel){ toast(G.phase === "prep" ? "先在下面點一個種子，再點草地 🌱" : "戰鬥中也可以種花。先點種子，或按「☀️ 答題賺陽光」"); return; } placePlant(p.r, p.c); });
 cv.addEventListener("pointermove", ev => { if(G) hoverCell = cellAt(ev); });
 function helpHTML(){ return `<h2>❓ 怎麼玩</h2><div class="help">
-  <p>1️⃣ <b>每一波開始前有「準備時間」</b>：先答 3～5 題收集 ☀ 知識陽光，<b>不限時</b>，答完再種花。戰場這時候是暫停的。</p>
-  <p>2️⃣ 答對陽光更多；連續第一次就答對 3 題，有 🔥 連對加成。答錯<b>不扣陽光</b>，會立刻看到正確答案和解說，這題稍後還會再出現。</p>
-  <p>3️⃣ 答完準備題，在草地上種植物。五路都會完整顯示，準備好按 <b>▶ 開始防守</b>。</p>
-  <p>4️⃣ 戰鬥中隨時可按大大的 <b>📝 答題</b>，戰場（怪獸、子彈、時間）會完全暫停，答完再繼續。</p>
+  <p>1️⃣ <b>每一波開始前有「準備時間」</b>：直接種植物，不限時。需要 ☀ 陽光時，按 <b>☀️ 答題賺陽光</b>，或點陽光不夠的植物卡片。</p>
+  <p>2️⃣ 答對陽光更多；連續第一次就答對 3 題，有 🔥 連對加成。認真作答但答錯<b>不扣陽光</b>，會立刻看到正確答案和解說。答錯的題目會收進 <b>🔁 錯題複習</b>，複習答對就移除。</p>
+  <p>3️⃣ 在草地上種植物。五路都會完整顯示，準備好按 <b>▶ 開始防守</b>。</p>
+  <p>4️⃣ 戰鬥中隨時可按大大的 <b>☀️ 答題賺陽光</b> 或 <b>🔁 錯題複習</b>，戰場（怪獸、子彈、時間）會完全暫停，答完再繼續。</p>
   <p>5️⃣ 點下面的<b>種子</b>，再點<b>草地</b>就能種下守護植物。和這關同一科的植物有「主場」加成，更強！</p>
   <p>💣 <b>殭屍跑到後面了？</b>點種子列最前面的 <b>💣 栗子炸彈</b>，再點殭屍那一格，馬上 3×3 大爆炸！有植物的格子也可以丟，只炸殭屍、不傷自己的植物。過關 2 次還有 🌶️ 火爆辣椒，整條路一起燒掉。</p>
   <p>🪨 石堡城牆：擋怪　⚡ 雷電算盤花：射擊　❄️ 冰晶花：讓怪變慢　🔥 墨水火山：炸一整片　🌪️ 旋風雙發花：一次兩發</p>
@@ -3575,7 +3952,7 @@ function helpHTML(){ return `<h2>❓ 怎麼玩</h2><div class="help">
   <p>⚠️ <b>災害</b>：💥 大爆炸、🌪️ 龍捲風、⚡ 雷暴、🌋 大地震會突然來，先警告幾秒。按「🛡️ 答題擋下」第一次就答對＝護盾擋掉；沒擋到就按「🆘 緊急陽光」答題重建。☂️ 雲朵傘、🪢 定根藤、🍀 三葉草風扇也能幫忙。</p>
   <p>👾 怪獸有種類和等級（頭上 Lv）：錯字小怪、粗心快跑怪（快）、盔甲怪（先打掉黃色盔甲）、投墨怪（站遠遠丟墨水彈打植物）、拖延鐵桶怪（耐打）、大魔王。怪獸要走上草地才會被打到。</p>
   <p>👥 <b>團體戰</b>：2～4 人輪流答題，答對存陽光和 🎖️ 戰備籌碼，再一起防守；籌碼可以用 ☄️ 流星雨、❄️ 全場冰凍、💖 補愛心。</p>
-  <p>🌐 <b>連線對戰</b>：各拿各的平板（也可以和另一個家庭）開房間一起玩。每個人在自己的平板答題存陽光和籌碼，再一起開打；連線時戰場不會暫停。⚔️ 對戰時打倒 3 隻怪會送 1 隻去對手那邊。</p>
+  <p>🌐 <b>連線對戰</b>：各拿各的平板（也可以和另一個家庭）開房間一起玩。每個人在自己的平板答題存陽光和籌碼，再一起開打；有人答題或看解說時，同隊戰場會暫停。⚔️ 對戰時打倒 3 隻怪會送 1 隻去對手那邊。</p>
   <p>6️⃣ 怪獸走到最左邊，📘 書本守衛會清掉一整排（每排一次）；守衛用完再被闖進就掉 ❤。靠近家的那一排會<b>紅燈閃爍</b>警告。</p>
   <p>7️⃣ 打完 4～5 波（最後是👑殭屍王）就過關！</p></div>`; }
 function renderSettings(){
@@ -3585,7 +3962,7 @@ function renderSettings(){
     ${NAIGE ? `<div class="set"><span>🟢 小二的名字<br><small style="font-weight:500;color:#5b6475">不填就跟著冒險隊的名字</small></span><input id="g2name" class="story" style="max-width:160px" maxlength="8" value="${esc((SV.names && SV.names.g2) || "")}" placeholder="例如：妹妹"></div>` : ""}
     <p style="font-size:13px;color:#5b6475">版本 ${GARDEN_VERSION}｜存檔位置 localStorage「${SAVE_KEY}」（和寵物遊戲的存檔分開，舊進度會原封不動留下來）</p><div class="trow"><button class="pbtn sun" data-act="close">完成</button></div>`);
 }
-function pauseGame(){ if(!G || G.done) return; if(G.net){ netMenu(); return; } G.paused = true; modal(`<h2>⏸ 暫停</h2><p style="font-size:18px">${esc(unitName(G.card, G.g))}｜Lv.${G.lv}</p><div class="trow"><button class="pbtn sun" data-act="resume">▶ 繼續</button><button class="pbtn gray" data-act="help">❓ 怎麼玩</button><button class="pbtn pink" data-act="quit">🚪 離開這關</button></div>`); }
+function pauseGame(){ if(!G || G.done) return; if(G.net){ netMenu(); return; } G.paused = true; modal(`<h2>⏸ 暫停</h2><p style="font-size:18px">${esc(unitName(G.card, G.g))}｜Lv.${G.lv}</p><div class="trow"><button class="pbtn sky" data-v35="review">🔁 錯題複習 (${revQs35(holder35().K).length})</button><button class="pbtn sun" data-act="resume">▶ 繼續</button><button class="pbtn gray" data-act="help">❓ 怎麼玩</button><button class="pbtn pink" data-act="quit">🚪 離開這關</button></div>`); }
 document.addEventListener("click", ev => {
   const b = ev.target.closest("button"); if(!b || b.disabled) return; const d = b.dataset;
   if(d.go){ if(d.go === "dex" && G && G.done){ quitLevel(); } closeModal(); go(d.go); return; }
@@ -3595,7 +3972,7 @@ document.addEventListener("click", ev => {
   if(d.buy){ return; }   // v3.3：商店改到 g8
   if(d.upg){ return; }   // v3.3：商店改到 g8（永久升級有等級）
   if(d.seed){ if(!G || G.done || G.asking) return; G.sel = G.sel === d.seed ? null : d.seed;
-    if(G.sel && G.sel !== "shovel"){ const D = DEF[G.sel]; if(sunOf() < D.cost){ toast(`還差 ${D.cost - sunOf()} ☀，答對題目就有！`); G.sel = null; } else if(G.seedCd[G.sel] > 0){ toast("種子還在充能中⋯"); G.sel = null; } else toast(D.inst ? `${D.el} 點殭屍那一格，馬上丟下「${D.n}」（有植物的格子也可以）` : `🌱 點草地種下「${D.n}」`, 1300); }
+    if(G.sel && G.sel !== "shovel"){ const D = DEF[G.sel]; if(sunOf() < D.cost){ needSun35(G.sel); } else if(G.seedCd[G.sel] > 0){ toast("種子還在充能中⋯"); G.sel = null; } else toast(D.inst ? `${D.el} 點殭屍那一格，馬上丟下「${D.n}」（有植物的格子也可以）` : `🌱 點草地種下「${D.n}」`, 1300); }
     else if(G.sel === "shovel") toast("🧹 點要移除的植物（退一半陽光）", 1300);
     renderSeedsLight(); return; }
   if(!G && (d.opt !== undefined || d.mtog !== undefined || d.mmap !== undefined)) return;
@@ -3622,7 +3999,7 @@ document.addEventListener("click", ev => {
   else if(a === "resume"){ closeModal(); if(G){ G.paused = false; lastT = performance.now(); } }
   else if(a === "quit" || a === "tolevels") quitLevel();
   else if(a === "retry"){ if(G.team){ const ps = G.team.players.map(p => ({name:p.name, g:p.g, prof:p.prof})), sp = G.team.split; startTeam(ps, sp); } else { const cid = G.cid; startLevel(cid); } }
-  else if(a === "ask"){ if(G && (G.phase === "wave" || (G.net && G.phase === "prep")) && !G.done) openAsk(); }
+  else if(a === "ask"){ if(G && (G.phase === "wave" || G.phase === "prep" || (G.net && G.net.prep)) && !G.done && !G.paused) openAsk(); }
   else if(a === "gowave"){ if(G && G.phase === "prep" && !G.done && (!G.net || G.net.host)) startWave(); }
   else if(a === "story"){ const v = ($("storyIn").value || "").trim(); if(v.length < 4){ toast("多寫幾個字喔 ✏️"); return; } kid().story.push({d:today(), cid:G.cid, t:v}); save(); gainTrait("story", "把學到的事寫下來"); b.disabled = true; b.textContent = "✅ 已送出"; }
   else if(a === "help") modal(helpHTML() + `<div class="trow"><button class="pbtn sun" data-act="${G && !G.done ? "resume" : "close"}">知道了！</button></div>`);
@@ -3646,7 +4023,7 @@ function renderTeam(){
     <div class="trow">${GRADES.map(g => `<button class="pbtn mini ${GCLS[g]}" data-tadd="${g}">＋ ${GEMO[g]} ${esc(kidName(g))}</button>`).join("")}<button class="pbtn mini" data-tadd="friend">＋ 👤 朋友</button></div>
     <p class="tnote">每個人答自己年級、已開放單元的題目。朋友不用存檔；家裡孩子會拿到金幣和過關次數。</p></div>
     <div class="card tcard"><h3>🌾 草地怎麼分？</h3><div class="trow"><button class="pbtn ${TEAM_SPLIT ? "gray" : "sun"}" data-tsplit="0">🤝 共用草地<br><small>陽光合在一起，誰都能種</small></button><button class="pbtn ${TEAM_SPLIT ? "sun" : "gray"}" data-tsplit="1">🛤️ 分路守護<br><small>每人顧自己的路、自己的陽光</small></button></div></div>
-    <div class="card tcard"><h3>📋 玩法</h3><p class="tnote">1️⃣ 每一波前大家<b>輪流答題</b>：答對存 ☀ 陽光，第一次就答對再拿 🎖️ 戰備籌碼。<br>2️⃣ 一起種植物、按「開始防守」。<br>3️⃣ 戰鬥中用籌碼放 ☄️ 流星雨（3）、❄️ 全場冰凍（2）、💖 補愛心（4）。按「📝 答題」會輪到下一位。<br>團體戰已過關 ${SV.team.wins || 0} 次（怪獸會越來越強）。</p>
+    <div class="card tcard"><h3>📋 玩法</h3><p class="tnote">1️⃣ 需要陽光時大家<b>輪流答題</b>：答對存 ☀ 陽光，第一次就答對再拿 🎖️ 戰備籌碼。<br>2️⃣ 一起種植物、按「開始防守」。<br>3️⃣ 戰鬥中用籌碼放 ☄️ 流星雨（3）、❄️ 全場冰凍（2）、💖 補愛心（4）。按「☀️ 答題賺陽光」會輪到下一位。<br>團體戰已過關 ${SV.team.wins || 0} 次（怪獸會越來越強）。</p>
     <p class="tnote">📱 想各拿各的平板（也可以和另一個家庭）一起玩：回首頁按「🌐 連線對戰」。</p></div>
     <div class="trow"><button class="pbtn sun big" data-tgo="1" ${TEAMS.length < 2 ? "disabled" : ""}>⚔️ 開打！</button></div>`;
   document.querySelectorAll(".tname").forEach(inp => inp.addEventListener("input", () => { TEAMS[Number(inp.dataset.ti)].name = inp.value.trim() || "朋友"; }));

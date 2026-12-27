@@ -209,9 +209,9 @@ svg.fig{width:100%;height:auto;display:block;max-height:42vh;font-family:var(--s
     shortLen:10, shortMs:1200, baseMs:1400, perChar:50, minMs:2000, maxMs:4000,   // 第一次作答：讀題至少要的時間（依題目長度；很短的題目放寬）
     rapidMs:3000,        // 同一題錯了之後，3 秒內又送出 → 連點亂試
     chainFastMs:4500, chainN:3,   // 連續 3 次「答錯＋很快就送出（4.5 秒內，長題為讀題門檻的 2 倍內）」→ 亂猜
-    locks:[0, 0, 5, 10, 15],      // 第 1 次警告；第 2、3、4 次起冷卻 5／10／15 秒
+    locks:[0, 0, 2, 3, 4],        // 第 1 次警告；第 2、3、4 次起冷卻 2／3／4 秒（上限 4 秒）
     decayEvery:3,        // 連續 3 題認真答對 → 等級降 1
-    gateMs:4000          // 亂猜後解說至少要讀 4 秒才能往下
+    gateMs:1500          // 只有亂猜後，解說至少要讀 1.5 秒才能往下
   };
   var CX = {}, ovEl = null, tick = null, gate = {until:0, sel:""}, gateT = null;
   function now(){ return Date.now(); }
@@ -220,8 +220,8 @@ svg.fig{width:100%;height:auto;display:block;max-height:42vh;font-family:var(--s
   function css(){
     if(document.getElementById("sbg-css")) return; var s = document.createElement("style"); s.id = "sbg-css";
     s.textContent = "#sbg-ov{position:fixed;inset:0;z-index:2147483000;display:none;align-items:center;justify-content:center;background:rgba(30,35,50,.55);padding:16px;touch-action:none}" +
-      "#sbg-ov.on{display:flex}#sbg-ov .sbg-card{background:#fffdf6;color:#2b2f3a;border-radius:20px;max-width:420px;width:100%;padding:22px 20px 18px;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.35);font-family:inherit}" +
-      "#sbg-ov .sbg-e{font-size:46px;line-height:1.1}#sbg-ov h2{margin:6px 0 4px;font-size:24px;color:#2b2f3a}#sbg-ov p{margin:6px 0;font-size:16px;line-height:1.5;color:#4a4f5c}" +
+      "#sbg-ov.on{display:flex}#sbg-ov .sbg-card{background:#fffdf6;color:#2b2f3a;border-radius:20px;max-width:420px;max-height:92vh;overflow:auto;width:100%;padding:22px 20px 18px;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.35);font-family:inherit}" +
+      "#sbg-ov .sbg-e{font-size:46px;line-height:1.1}#sbg-ov .sbg-detail{background:#e5f8eb;border:2px solid #2f9e6b;border-radius:12px;padding:10px;margin:10px 0;text-align:left;font-size:17px;line-height:1.45;overflow-wrap:anywhere}#sbg-ov .sbg-detail p{color:#234}#sbg-ov h2{margin:6px 0 4px;font-size:24px;color:#2b2f3a}#sbg-ov p{margin:6px 0;font-size:16px;line-height:1.5;color:#4a4f5c}" +
       "#sbg-ov .sbg-n{font-size:56px;font-weight:900;color:#e0662f;line-height:1.1;margin:4px 0;min-height:62px}#sbg-ov button{margin-top:10px;font-size:18px;font-weight:800;padding:12px 26px;border-radius:14px;border:0;background:#f4a43a;color:#fff;cursor:pointer;min-height:48px}" +
       "#sbg-ov button[disabled]{background:#c9c9c9;cursor:default}.sbg-meter{display:inline-block;font-size:13px;font-weight:700;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.75);color:#555;white-space:nowrap}" +
       ".sbg-meter b{letter-spacing:1px;color:#2f9e6b}.sbg-meter.low b{color:#e0662f}.sbg-gate{opacity:.45!important}" +
@@ -251,7 +251,7 @@ svg.fig{width:100%;height:auto;display:block;max-height:42vh;font-family:var(--s
       var s = ld(k);
       if(why && !cur.guessed){
         cur.guessed = true; c.chain = 0; c.rnd.g++; s.lvl++; s.honest = 0; sv(k, s);
-        r.guess = true; r.why = why; r.lvl = s.lvl; r.action = s.lvl <= 1 ? "warn" : "lock"; r.sec = CFG.locks[Math.min(s.lvl, CFG.locks.length - 1)] || 0;
+        r.guess = true; r.why = why; r.lvl = s.lvl; r.action = s.lvl <= 1 ? "warn" : "lock"; r.sec = Math.min(4, CFG.locks[Math.min(s.lvl, CFG.locks.length - 1)] || 0);
       } else if(why){ r.guess = true; r.why = why; r.lvl = s.lvl; }
       else if(ok && !cur.guessed){ s.honest++; if(s.honest >= CFG.decayEvery){ s.honest = 0; if(s.lvl > 0) s.lvl--; } sv(k, s); r.lvl = s.lvl; }
       G.refresh();
@@ -263,23 +263,32 @@ svg.fig{width:100%;height:auto;display:block;max-height:42vh;font-family:var(--s
       css(); o = o || {};
       if(!ovEl){ ovEl = document.createElement("div"); ovEl.id = "sbg-ov"; ovEl.setAttribute("role", "alertdialog"); document.body.appendChild(ovEl); }
       var reason = res.why === "fast" ? "題目還沒讀完就送出了。" : res.why === "rapid" ? "同一題連續很快地亂點。" : "連續好幾題都很快地答錯。";
-      var lock = res.action === "lock", left = res.sec;
+      var lock = res.action === "lock", left = Math.min(4, res.sec);
       ovEl.innerHTML = '<div class="sbg-card"><div class="sbg-e">' + (lock ? "🧘" : "🐢") + '</div><h2>' + (lock ? "冷靜一下，再想一次" : "先看清楚題目再作答喔") + '</h2><p>' + reason + '這一題先不給獎勵，把解說看懂更重要。</p>' +
-        (lock ? '<div class="sbg-n" id="sbg-n">' + left + '</div><p id="sbg-s">倒數結束就可以繼續（這段時間不能作答）</p>' : '') +
+        (o.detail || '') +
+        (lock ? '<div class="sbg-n" id="sbg-n">' + left + '</div><p id="sbg-s">倒數結束會自動回到解說</p>' : '') +
         '<button id="sbg-b" ' + (lock ? "disabled" : "") + '>' + (lock ? "請等一下…" : "好，我會看清楚") + '</button></div>';
       ovEl.classList.add("on");
       var b = ovEl.querySelector("#sbg-b"), nEl = ovEl.querySelector("#sbg-n"), closed = false;
-      function close(){ if(closed) return; closed = true; clearInterval(tick); ovEl.classList.remove("on"); ovEl.innerHTML = ""; G.gate(o.gateSel, CFG.gateMs); if(o.onClose) o.onClose(); if(done) done(); }
+      // 解說從出現時就開始計時，和冷卻時間重疊，不讓孩子多等一輪
+      var shownAt = now();
+      G.gate(o.gateSel, Math.max(CFG.gateMs, lock ? left * 1000 : 0));
+      function close(){ if(closed) return; closed = true; clearInterval(tick); ovEl.classList.remove("on"); ovEl.innerHTML = "";
+        var remain = CFG.gateMs - (now() - shownAt);
+        if(remain > 0) G.gate(o.gateSel, remain); else { clearInterval(gateT); document.querySelectorAll(".sbg-gate").forEach(function(e){ e.classList.remove("sbg-gate"); }); gate = {until:0, sel:""}; }
+        if(o.onClose) o.onClose(); if(done) done(); }
       b.onclick = close;
-      if(lock){ var end = now() + left * 1000; clearInterval(tick); tick = setInterval(function(){ var l = Math.max(0, Math.ceil((end - now()) / 1000)); if(nEl && nEl.textContent !== String(l)) nEl.textContent = l; if(l <= 0){ clearInterval(tick); b.disabled = false; b.textContent = "好，我再看一次解說"; var s = ovEl.querySelector("#sbg-s"); if(s) s.textContent = "準備好了就按下去"; } }, 250); }
+      if(lock){ var end = now() + left * 1000; clearInterval(tick); tick = setInterval(function(){ var l = Math.max(0, Math.ceil((end - now()) / 1000)); if(nEl && nEl.textContent !== String(l)) nEl.textContent = l; if(l <= 0){ clearInterval(tick); close(); } }, 100); }
       return true;
     },
     /* 亂猜後：解說至少讀 ms 毫秒，符合 sel 的按鈕（下一題等）暫時不能按 */
     gate:function(sel, ms){
       if(!sel || !(ms > 0)) return; css(); gate = {until:now() + ms, sel:sel}; clearInterval(gateT);
       function paint(on){ document.querySelectorAll(gate.sel).forEach(function(e){ e.classList.toggle("sbg-gate", on); }); }
-      paint(true); gateT = setInterval(function(){ if(now() >= gate.until){ clearInterval(gateT); paint(false); gate = {until:0, sel:""}; } else paint(true); }, 400);
+      paint(true); gateT = setInterval(function(){ if(now() >= gate.until){ clearInterval(gateT); paint(false); gate = {until:0, sel:""}; } else paint(true); }, 100);
     },
+    saveCtx:function(k){ return cx(k).cur; },
+    loadCtx:function(v, k){ cx(k).cur = v || null; },
     gateLeft:function(){ return Math.max(0, gate.until - now()); }
   };
   document.addEventListener("click", function(ev){
