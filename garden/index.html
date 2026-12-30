@@ -916,7 +916,7 @@ window.SB_STUDY = {init(h){ H = h; }, open, close, semWeek, unitOpen, clockSVG, 
 /* 雙寶知識花園保衛戰（塔防＋答題複習）
    題庫與「雙寶複習冒險隊」同一份；答案、提示、解說都加密，作答後才解開
    存檔：localStorage「shuangbao-garden-save」（和寵物遊戲的存檔完全分開） */
-const GARDEN_VERSION = "3.5.1";
+const GARDEN_VERSION = "4.0.0";
 // v3：兩個家庭（家庭密碼登入，和冒險隊共用登入）。咪萌家沿用原本的花園存檔；奶哥家用自己的存檔
 const FAM = (window.SB_FAMILY && SB_FAMILY.current()) || null, FAMID = FAM ? FAM.id : "mimeng", NAIGE = FAMID === "naige";
 const SAVE_KEY = NAIGE ? "shuangbao-garden-save-naige" : "shuangbao-garden-save";
@@ -3760,6 +3760,815 @@ document.addEventListener("click", ev => {
 }, true);
 
 window.__g35 = {get RV(){ return RV35; }, openReview35, closeReview35, revQs35, netFrozen35, ansText35};
+const CSS40 = 
+"\n/* ========== v4.0.0：戰前小考、單場限時、護眼休息、強化卡、特別關卡、小老師開講、圖文筆記館 ========== */\n.v40scr{position:fixed;inset:0;z-index:150;background:linear-gradient(180deg,#1d4d33,#0f2a1c);overflow:auto;-webkit-overflow-scrolling:touch;padding:12px;color:#1b1b2a}\n.v40scr.rest40{z-index:300;background:linear-gradient(180deg,#1b2a4a,#0d1530)}\n.v40box{max-width:980px;margin:0 auto;background:#fffaf0;border:5px solid #1b1b2a;border-radius:18px;box-shadow:6px 6px 0 #0006;padding:16px}\n.v40box h2{margin:4px 0 10px;font-size:26px;text-align:center}\n.v40top{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}\n.v40top h2{flex:1;margin:0}\n.v40grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}\n.v40pick{background:#fff;border:4px solid #1b1b2a;border-radius:14px;padding:12px 8px;font-weight:900;font-size:19px;cursor:pointer;box-shadow:3px 3px 0 #0004;text-align:center}\n.v40pick small{display:block;font-weight:700;font-size:13px;color:#5b6475;margin-top:4px}\n.v40pick.on{background:#ffe08a}\n.v40note{font-weight:700;color:#3d4a3f;font-size:15px;text-align:center}\n.exbar40{height:18px;background:#e6e0cf;border:3px solid #1b1b2a;border-radius:12px;overflow:hidden;margin:6px 0}\n.exbar40 i{display:block;height:100%;background:linear-gradient(90deg,#7ee27e,#ffd23f);transition:width .3s}\n.exq40{font-size:21px;font-weight:900;margin:10px 0}\n.exopts40{display:grid;gap:8px}\n.exopts40 button{text-align:left;font-size:19px;font-weight:800;padding:12px 14px;border:4px solid #1b1b2a;border-radius:12px;background:#fff;cursor:pointer}\n.exopts40 button.ok{background:#b9f6c0}\n.exopts40 button.bad{background:#ffc2c2}\n.exfb40{margin-top:10px}\n.grade40{font-size:84px;font-weight:900;text-align:center;line-height:1;margin:6px 0}\n.grade40.S{color:#e08a00}.grade40.A{color:#d6336c}.grade40.B{color:#1c7ed6}.grade40.C{color:#2f9e44}\n.rew40{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin:8px 0}\n.rew40 div{background:#fff;border:3px solid #1b1b2a;border-radius:12px;padding:8px;text-align:center;font-weight:800}\n.rew40 b{display:block;font-size:22px}\n#tmr40{display:none;align-items:center;gap:6px;background:#0e2418;border:2px solid #7ee27e;border-radius:10px;padding:2px 8px;font-weight:900;font-size:15px;white-space:nowrap}\n#tmr40.on{display:flex}\n#tmr40 .bar40{width:70px;height:10px;background:#244a33;border-radius:6px;overflow:hidden}\n#tmr40 .bar40 i{display:block;height:100%;background:#7ee27e}\n#tmr40.warn{border-color:#ffd23f;color:#ffd23f}#tmr40.warn .bar40 i{background:#ffd23f}\n#tmr40.hot{border-color:#ff8a65;color:#ffb199}#tmr40.hot .bar40 i{background:#ff8a65}\n#warn40{display:none;position:fixed;left:50%;top:64px;transform:translateX(-50%);z-index:120;background:#fff4c2;border:4px solid #1b1b2a;border-radius:12px;padding:8px 14px;font-weight:900;font-size:18px}\n#buffs40{display:none;gap:4px;flex-wrap:wrap;padding:2px 8px;background:#24401f}\n#buffs40.on{display:flex}\n#buffs40 span{background:#fff4c2;border:2px solid #1b1b2a;border-radius:8px;padding:0 6px;font-weight:800;font-size:13px}\n.cards40{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}\n.card40{border:4px solid #1b1b2a;border-radius:16px;background:#fff;padding:10px;text-align:center;cursor:pointer;box-shadow:4px 4px 0 #0005}\n.card40 .e{font-size:46px}\n.card40 h3{margin:4px 0;font-size:19px}\n.card40 p{margin:4px 0;font-weight:700;font-size:15px}\n.card40 .tier{display:inline-block;border-radius:8px;padding:1px 8px;font-weight:900;font-size:13px;background:#e6e0cf}\n.card40.adv{background:#e7f5ff}.card40.rare{background:linear-gradient(180deg,#fff3bf,#ffd43b)}.card40.legend{background:linear-gradient(180deg,#f3e8ff,#d0bfff)}\n.sp40{margin:10px 0;padding:10px;border:4px dashed #e08a00;border-radius:14px;background:#fff8e1}\n.sp40 h3{margin:0 0 6px}\n.sp40 .v40grid button.lk{filter:grayscale(.7);opacity:.8}\n.talk40 .step40{background:#fff;border:3px solid #1b1b2a;border-radius:14px;padding:10px;margin:10px 0}\n.talk40 .step40 h3{margin:0 0 6px}\n.mic40{font-size:20px !important;padding:12px 18px !important;background:#ff8a8a !important}\n.mic40.on{background:#ff4b4b !important;animation:pulse40 1s infinite}\n@keyframes pulse40{50%{transform:scale(1.06)}}\n.talk40 textarea{width:100%;min-height:70px;font-size:18px;border:3px solid #1b1b2a;border-radius:10px;padding:8px;box-sizing:border-box;font-family:inherit}\n.talk40 input[type=text]{font-size:18px;border:3px solid #1b1b2a;border-radius:10px;padding:8px;width:100%;box-sizing:border-box}\n.chips40{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}\n.chips40 button{border:3px solid #1b1b2a;border-radius:20px;background:#fff;padding:4px 10px;font-weight:800;font-size:15px;cursor:pointer}\n.chips40 button.on{background:#ffe08a}\n.st40{font-weight:800;color:#3d4a3f;font-size:14px}\n.notegrid40{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}\n.notecard40{background:#fff;border:4px solid #1b1b2a;border-radius:14px;padding:10px;cursor:pointer;text-align:left;font-weight:800}\n.notecard40 small{display:block;color:#5b6475}\n.notesvg40{width:100%;height:auto;display:block;background:#fffdf6;border:3px solid #1b1b2a;border-radius:12px}\n.nsec40{background:#fff;border:3px solid #1b1b2a;border-radius:12px;padding:8px 10px;margin:8px 0}\n.nsec40 b{display:block;margin-bottom:4px}\n.blog40{background:#fff;border:3px solid #1b1b2a;border-radius:12px;padding:14px;line-height:1.7;font-size:17px}\n.blog40 h1{font-size:26px}\n.restbig40{font-size:64px;text-align:center;font-weight:900;margin:8px 0}\n@media(max-width:600px){.cards40{grid-template-columns:1fr}.v40box h2{font-size:22px}.exq40{font-size:19px}#tmr40 .bar40{width:40px}#tmr40{font-size:13px;padding:2px 4px}.grade40{font-size:64px}}\n\n.notesvg40 svg{width:100%;height:auto;display:block}\n.v40scr{max-width:100vw;box-sizing:border-box}\n\n#notes40,#talk40{z-index:340}\n#ov{z-index:360}\n"
+;
+
+/* ===================== 花園保衛戰 v4.0.0 =====================
+   先學習檢核／創造輸出，再用成果換取限時遊戲：
+   1) 戰前能量考卷 6 題 → C/B/A/S 分級 → 本場 5/6/8/10 分鐘＋開局陽光＋強化卡池＋特別關卡
+   2) 單場倒數（暫停、答題、看筆記、選卡時停錶）；時間到自動存檔 → 護眼休息鎖（重整也有效）
+   3) 每波三選一強化卡；A/S 級特別關卡（彩虹狂熱、極地寒流、黃金 Boss 突襲）
+   4) 小老師開講（語音／錄音／打字）→ 延伸提問與求證 → 圖文筆記卡 → 部落格文章匯出
+   存檔只新增欄位（K.v40、SV.v40），不刪、不重置任何舊進度、金幣、星星。 */
+const V40_GRADES = {
+  C:{min:5, sun:150, pool:["normal"], label:"C 級"},
+  B:{min:6, sun:225, pool:["normal", "adv"], label:"B 級"},
+  A:{min:8, sun:300, pool:["normal", "adv", "rare"], label:"A 級"},
+  S:{min:10, sun:400, pool:["normal", "adv", "rare", "legend"], label:"S 級"}
+};
+const V40_ORDER = ["C", "B", "A", "S"];
+const gradeOf40 = n => n >= 6 ? "S" : n >= 5 ? "A" : n >= 3 ? "B" : "C";
+const upGrade40 = g => V40_ORDER[Math.min(3, V40_ORDER.indexOf(g) + 1)];
+const REST_CHOICES40 = [10, 15, 20, 30];
+const SPECIAL40 = {
+  "sp-rainbow":{n:"🌈 彩虹狂熱關", need:"A", d:"陽光產出加倍、殭屍節奏明快、金幣 1.5 倍。"},
+  "sp-polar":{n:"🧊 極地寒流關", need:"A", d:"場地冰霜讓殭屍變慢，冰凍殭屍和特色組合登場，考驗植物搭配。"},
+  "sp-gold":{n:"👑 黃金 Boss 突襲關", need:"S", d:"巨型黃金 Boss 殭屍登場，打贏獲得豐厚金幣與限定稱號徽章！"}
+};
+const BUFFS40 = [
+  {k:"sunplus", tier:"normal", e:"🌻", n:"陽光向日葵", d:"向日葵產量 +50%"},
+  {k:"speed", tier:"normal", e:"⚡", n:"疾風花園", d:"全植物攻速 +25%"},
+  {k:"nuts", tier:"normal", e:"🥜", n:"堅果補給", d:"城牆、盾葉等防守植物血量回滿，並 +20% 上限"},
+  {k:"doublesun", tier:"normal", e:"🌞", n:"陽光大放送", d:"立刻 +100 ☀"},
+  {k:"twin", tier:"adv", e:"🟢", n:"豌豆雙重連發", d:"一般射擊植物每次多射一發"},
+  {k:"icespread", tier:"adv", e:"❄️", n:"冰凍減速擴散", d:"被冰到的殭屍，旁邊的殭屍也會變慢"},
+  {k:"chain", tier:"adv", e:"🌩️", n:"防線雷電連鎖", d:"每 6 秒雷電連鎖電擊最多 3 隻殭屍"},
+  {k:"power", tier:"adv", e:"💪", n:"大力肥料", d:"全植物攻擊力 +20%"},
+  {k:"rainbow", tier:"rare", e:"🌈", n:"彩虹狂熱", d:"全場攻速 +45%，攻擊附帶濺射"},
+  {k:"goldheart", tier:"rare", e:"💖", n:"金心愛心", d:"多一顆愛心，並補回一顆"},
+  {k:"thunder", tier:"legend", e:"⚡", n:"天降雷霆", d:"每 4 秒電擊最前排的殭屍"},
+  {k:"sunbless", tier:"legend", e:"☀️", n:"太陽神祝福", d:"每秒自動 +3 ☀"}
+];
+const BUFF_OF40 = k => BUFFS40.find(b => b.k === k);
+const TIER_NAME40 = {normal:"普通卡", adv:"進階卡", rare:"✨ 稀有金卡", legend:"🌟 傳說卡"};
+
+function v40root(){ if(!SV.v40 || typeof SV.v40 !== "object") SV.v40 = {}; const R = SV.v40; if(!R.restMin) R.restMin = 20; return R; }
+function v40kid(K){ K = K || kid(); migrate33(K); if(!K.v40 || typeof K.v40 !== "object") K.v40 = {}; const V = K.v40;
+  if(!Array.isArray(V.notes)) V.notes = []; if(!Array.isArray(V.badges)) V.badges = []; if(!V.best || typeof V.best !== "object") V.best = {}; return V; }
+const talkToday40 = K => v40kid(K).talkDay === today();
+function bestToday40(K){ const V = v40kid(K); return V.best[today()] || ""; }
+function noteBest40(K, g){ const V = v40kid(K), b = V.best[today()]; if(!b || V40_ORDER.indexOf(g) > V40_ORDER.indexOf(b)) V.best[today()] = g; for(const d of Object.keys(V.best)) if(d < today() && Object.keys(V.best).length > 14) delete V.best[d]; }
+function unlockRank40(){ const b = bestToday40(); let r = b ? V40_ORDER.indexOf(b) : -1; if(talkToday40() && r < 1) r = 1; return r; }   // 今天最高評等（小老師開講至少算 B）
+const specialOpen40 = sp => unlockRank40() >= V40_ORDER.indexOf(SPECIAL40[sp].need);
+
+/* ---------- 畫面容器 ---------- */
+function scr40(id, cls){ let e = $(id); if(!e){ e = document.createElement("div"); e.id = id; document.body.appendChild(e); } e.className = "v40scr " + (cls || ""); e.style.display = "block"; return e; }
+function hideScr40(id){ const e = $(id); if(e) e.style.display = "none"; }
+const scrOpen40 = id => { const e = $(id); return !!e && e.style.display !== "none"; };
+function injectCss40(){ if($("css40")) return; const s = document.createElement("style"); s.id = "css40"; s.textContent = CSS40; document.head.appendChild(s); }
+function fmtMS40(ms){ ms = Math.max(0, Math.ceil(ms / 1000)); return Math.floor(ms / 60) + ":" + String(ms % 60).padStart(2, "0"); }
+
+/* ---------- 護眼休息鎖 ---------- */
+const restLeft40 = () => Math.max(0, (+v40root().restUntil || 0) - Date.now());
+const resting40 = () => restLeft40() > 0;
+function startRest40(){ const R = v40root(); R.restUntil = Date.now() + (REST_CHOICES40.includes(+R.restMin) ? +R.restMin : 20) * 60000; save(); }
+function showRest40(summary){
+  const e = scr40("rest40", "rest40");
+  const S = summary || v40root().lastEnd || null;
+  const sum = S ? '<div class="rew40">' +
+    '<div>📝 本場學習評等<b>' + esc(S.grade || "—") + (S.boost ? "（小老師 +1）" : "") + '</b></div>' +
+    '<div>👾 打敗的殭屍<b>' + (+S.kills || 0) + '</b></div>' +
+    '<div>🪙 本場收穫金幣<b>' + (+S.coins || 0) + '</b></div>' +
+    '<div>⏱️ 玩了<b>' + fmtMS40(+S.played || 0) + '</b></div></div>' +
+    (S.note ? '<div class="nsec40"><b>📖 剛寫好的筆記亮點</b>' + esc(S.note) + '</div>' : '<div class="nsec40"><b>🎤 休息時可以回想</b>今天學到的東西，哪裡讓你好奇？等一下可以到「小老師開講」講出來。</div>') +
+    (S.why ? '<p class="v40note">' + esc(S.why) + '</p>' : "") : "";
+  e.innerHTML = '<div class="v40box" style="color:#1b1b2a"><h2>👀 本場結束・眼睛休息一下！</h2>' + sum +
+    '<p class="v40note">看看遠方、喝口水、動一動身體。休息時間結束就能再挑戰。</p>' +
+    '<div class="restbig40" id="restClock40">⏳ ' + fmtMS40(restLeft40()) + '</div>' +
+    '<div class="trow"><button class="pbtn sky" data-v40="notes">📖 我的圖文筆記館</button><button class="pbtn gray" data-v40="parent">🔑 家長解鎖</button></div>' +
+    '<p class="v40note">休息時可以看自己的圖文筆記；要提前結束休息，請家長輸入家庭密碼。</p></div>';
+}
+function tickRest40(){
+  if(!resting40()){ if(scrOpen40("rest40")){ hideScr40("rest40"); toast("🌱 休息結束！可以先寫戰前小考再出戰", 3000); go("title"); } return; }
+  if(scrOpen40("notes40") || scrOpen40("talk40")) return;
+  if(!scrOpen40("rest40")) showRest40();
+  const c = $("restClock40"); if(c) c.textContent = "⏳ " + fmtMS40(restLeft40());
+}
+async function parentUnlock40(){
+  if(!window.SB_FAMILY || !SB_FAMILY.askPassword){ toast("這台裝置沒有家庭登入模組，無法驗證家長密碼"); return; }
+  const ok = await SB_FAMILY.askPassword("家長解鎖：請輸入家庭密碼");
+  if(ok){ v40root().restUntil = 0; save(); hideScr40("rest40"); toast("🔓 家長已解除休息鎖"); go("title"); }
+}
+
+/* ---------- 出戰通行證 ---------- */
+let PASS40 = null;       // {grade, base, boost, min, sun, src}
+let PENDING40 = null;    // 取得通行證後要開始的關卡
+let EX40 = null;
+function passInfo40(){ return PASS40; }
+
+/* ---------- 戰前能量考卷 ---------- */
+function examPool40(subj){
+  const g = SV.cur, K = kid();
+  if(subj === "錯題") return revQs35(K).filter(q => !q.mm);
+  let pool = [];
+  const units = Object.values(UNITS).filter(c => c.g === g && unitOpenWk(c) && (subj === "綜合" || c.subject === subj));
+  for(const c of units) pool = pool.concat(cardQs(c.id, g));
+  if(subj !== "綜合") for(const c of CARDS) if(c.subject === subj) pool = pool.concat(cardQs(c.id, g));
+  else for(const c of CARDS) if(c.subject !== "英語" || g !== "g4") pool = pool.concat(cardQs(c.id, g));
+  const seen = new Set(); pool = pool.filter(q => { if(!q || q.mm || seen.has(q.id)) return false; seen.add(q.id); if(q.g !== g) return false; if(subj !== "綜合" && subjOfQ(q) !== subj) return false; return Array.isArray(q.o) && q.o.length >= 2; });
+  return pool;
+}
+function openExam40(pending){
+  if(resting40()){ showRest40(); return; }
+  PENDING40 = pending || PENDING40 || {kind:"levels"};
+  EX40 = {subj:null, qs:[], i:0, right:0, streak:0, log:[], done:false};
+  renderExam40();
+}
+function renderExam40(){
+  const e = scr40("exam40"), E = EX40; if(!E) return;
+  const K = kid(), talk = talkToday40();
+  if(!E.subj){
+    const subs = ["綜合", "國語", "數學", "自然", "社會", "錯題"];
+    e.innerHTML = '<div class="v40box"><div class="v40top"><button class="pbtn gray" data-v40="examclose">← 返回</button><h2>📝 戰前能量考卷</h2></div>' +
+      '<p class="v40note">一次寫完 6 題，考完馬上分級，決定這一場可以玩多久、拿到多少開局陽光！</p>' +
+      '<div class="v40grid">' + subs.map(s => { const n = examPool40(s).length; return '<button class="v40pick" data-v40="exsubj" data-s="' + s + '" ' + (n < 1 ? "disabled" : "") + '>' + (s === "錯題" ? "🔁 錯題複習專卷" : (SUBJ[s] ? SUBJ[s].el + " " : "🎲 ") + s) + '<small>' + n + ' 題可出</small></button>'; }).join("") + '</div>' +
+      '<div class="nsec40"><b>🎤 小老師開講・創造者加乘</b>' + (talk ? "✅ 今天已經完成小老師開講：考卷評等 +1 級！" : "先用講的說出今天學到的內容、自己的問題和求證方法，評等可以 +1 級；不寫考卷也能直接拿到 B 級（6 分鐘）。") +
+      '<div class="trow"><button class="pbtn pink" data-v40="talk" data-from="exam">🎤 小老師開講</button>' + (!talk ? "" : '<button class="pbtn mint" data-v40="talkpass">🎤 不寫考卷，用小老師開講取得 B 級通行證</button>') + '</div></div>' +
+      '<div class="rew40"><div>C 級<b>5 分鐘</b>+150 ☀</div><div>B 級<b>6 分鐘</b>+225 ☀</div><div>A 級<b>8 分鐘</b>+300 ☀・特別關卡</div><div>S 級<b>10 分鐘</b>+400 ☀・傳說卡</div></div></div>';
+    return;
+  }
+  if(E.done){ renderExamResult40(e); return; }
+  const q = E.qs[E.i], st = E.st;
+  let h = '<div class="v40box"><div class="v40top"><button class="pbtn gray" data-v40="examclose">✕ 離開考卷</button><h2>📝 戰前能量考卷</h2><span class="chip">第 ' + (E.i + 1) + ' / 6 題</span></div>' +
+    '<div class="exbar40"><i style="width:' + Math.round(E.i / 6 * 100) + '%"></i></div>' +
+    '<div class="qh"><span class="tag" style="background:' + (SUBJ[subjOfQ(q)] || SUBJ["綜合"]).c + '">' + (SUBJ[subjOfQ(q)] || SUBJ["綜合"]).el + ' ' + esc(subjOfQ(q)) + '</span>' + (E.streak >= 2 ? '<span class="tag stk">🔥 連擊 ' + E.streak + '</span>' : "") + (window.SBGuard ? SBGuard.meterHTML() : "") + '</div>' +
+    ctxHTML(q) + '<div class="exq40">' + esc(q.q) + '</div><div class="exopts40">' +
+    st.order.map((oi, n) => { const cls = st.done ? (oi === secret(q).c ? "ok" : (oi === st.pick ? "bad" : "")) : ""; return '<button data-v40="exopt" data-i="' + oi + '" ' + (st.done ? "disabled" : "") + ' class="' + cls + '"><b>' + "ABCD"[n] + '.</b> ' + esc(q.o[oi]) + '</button>'; }).join("") + '</div>' +
+    '<div class="exfb40" id="exfb40">' + (st.fb || "") + '</div></div>';
+  e.innerHTML = h;
+}
+function startExam40(subj){
+  const E = EX40; if(!E) return;
+  let pool = examPool40(subj);
+  if(pool.length < 6 && subj === "錯題"){ const more = examPool40("綜合").filter(q => !pool.includes(q)); pool = pool.concat(shuffle(more)); toast("錯題不到 6 題，用綜合題補滿 6 題"); }
+  if(pool.length < 6) pool = pool.concat(examPool40("綜合").filter(q => !pool.includes(q)));
+  E.subj = subj; E.qs = shuffle(pool).slice(0, 6); E.i = 0; E.right = 0; E.streak = 0; E.log = [];
+  if(E.qs.length < 6){ toast("題目不夠，請換一個科目"); E.subj = null; renderExam40(); return; }
+  examNext40(0);
+}
+function examNext40(i){
+  const E = EX40; E.i = i; const q = E.qs[i];
+  E.st = {done:false, pick:-1, order:shuffle(q.o.map((_, n) => n)), fb:""};
+  if(window.SBGuard) SBGuard.begin(q.q, q.o.join("").length / 2);
+  renderExam40();
+}
+function examAnswer40(oi){
+  const E = EX40; if(!E || E.done || E.st.done) return;
+  if(window.SBGuard && SBGuard.state().locked) return;
+  const q = E.qs[E.i], sec = secret(q), right = oi === sec.c;
+  const gj = window.SBGuard ? SBGuard.judge(right) : null, guess = !right && !!(gj && gj.guess);
+  E.st.done = true; E.st.pick = oi;
+  const K = kid(); K.ans = (+K.ans || 0) + 1;
+  if(right){
+    E.right++; E.streak++; K.right = (+K.right || 0) + 1;
+    const coin = 2; K.coins += coin;
+    const rev = clearRev35(K, q);
+    sfx.ok(); if(E.streak >= 2) setTimeout(() => beep(880 + E.streak * 80, .12, "triangle", .06), 160);
+    E.st.fb = '<div class="fb good"><b>✅ 答對了！🪙 +' + coin + (E.streak >= 2 ? "　🔥 連擊 " + E.streak : "") + (rev ? "　🔁 複習成功，移出錯題清單" : "") + '</b><br>📖 ' + esc(sec.e || sec.h || "") + '</div>';
+  } else {
+    E.streak = 0; sfx.bad(); addRev35(K, q);
+    E.st.fb = '<div class="fb hint"><b>' + (guess ? "🐢 答得太快了，這題先不算分！" : "🤔 沒關係，看看正確答案！") + '</b>' + explain35(q, oi) + '<small>📒 已收進「錯題複習」。</small></div>';
+  }
+  E.log.push({id:q.id, right});
+  save();
+  E.st.fb += '<div class="nextrow"><button class="pbtn sun" data-v40="exnext">' + (E.i < 5 ? "下一題 ▶" : "🏁 看成績") + '</button></div>';
+  renderExam40();
+  if(guess) SBGuard.show(gj, null, {gateSel:'[data-v40="exnext"]', detail:guardDetail35(q)});
+}
+function finishExam40(){
+  const E = EX40; if(!E) return;
+  E.done = true;
+  const base = gradeOf40(E.right), boost = talkToday40();
+  const grade = boost ? upGrade40(base) : base;
+  issuePass40(grade, base, boost, "exam");
+  noteBest40(kid(), grade); save();
+  renderExam40();
+}
+function issuePass40(grade, base, boost, src){
+  const Gd = V40_GRADES[grade];
+  PASS40 = {grade, base, boost, min:Gd.min, sun:Gd.sun, src, carry:null};
+  const R = v40root();
+  // 離開中斷的場次後，若已經休息滿設定時間，就可以重新開始一場
+  if(R.carry && R.carry.at && Date.now() - R.carry.at >= (REST_CHOICES40.includes(+R.restMin) ? +R.restMin : 20) * 60000) R.carry = null;
+  save();   // 保留中途重整前剩下的時間，進場時再沿用
+}
+function renderExamResult40(e){
+  const E = EX40, P = PASS40, Gd = V40_GRADES[P.grade];
+  const sp = P.grade === "S" ? "🌈 彩虹狂熱、🧊 極地寒流、👑 黃金 Boss 突襲" : P.grade === "A" ? "🌈 彩虹狂熱、🧊 極地寒流" : "（A 級以上解鎖特別關卡）";
+  e.innerHTML = '<div class="v40box"><h2>🏁 戰前能量考卷・成績</h2>' +
+    '<div class="grade40 ' + P.grade + '">' + P.grade + '</div>' +
+    '<p class="v40note" style="font-size:19px">6 題答對 <b>' + E.right + '</b> 題' + (P.boost ? '　🎤 小老師開講加乘：' + P.base + ' → <b>' + P.grade + '</b>' : '　🎤 今天完成「小老師開講」可以 +1 級') + '</p>' +
+    '<div class="rew40"><div>⏱️ 本場限時<b>' + Gd.min + ' 分鐘</b></div><div>☀️ 開局陽光<b>+' + Gd.sun + '</b></div><div>🃏 強化卡池<b style="font-size:17px">' + Gd.pool.map(t => TIER_NAME40[t]).join("、") + '</b></div><div>🌟 特別關卡<b style="font-size:16px">' + sp + '</b></div></div>' +
+    '<div class="trow"><button class="pbtn sun big" data-v40="goplay">⚔️ 出發守花園！</button>' + (P.boost ? "" : '<button class="pbtn pink" data-v40="talk" data-from="result">🎤 小老師開講 +1 級</button>') + '<button class="pbtn gray" data-v40="examclose">先不玩</button></div></div>';
+  const R = v40root();
+  if(R.carry && R.carry.left > 0 && R.carry.left < P.min * 60000) e.querySelector(".v40box").insertAdjacentHTML("beforeend", '<p class="v40note">⏱️ 上一場中途離開，這次會沿用剩下的 ' + fmtMS40(R.carry.left) + '。</p>');
+  sfx.win();
+}
+function talkPass40(){
+  if(!talkToday40()){ toast("先完成一次「🎤 小老師開講」喔"); return; }
+  issuePass40("B", "B", false, "talk"); noteBest40(kid(), "B"); save();
+  EX40 = EX40 || {}; EX40.done = true; EX40.right = 0; EX40.talkOnly = true;
+  const e = scr40("exam40");
+  e.innerHTML = '<div class="v40box"><h2>🎤 自主學習檢核完成</h2><div class="grade40 B">B</div><p class="v40note" style="font-size:19px">你用說的把學到的內容、問題和求證方法講出來了，直接獲得 B 級通行證！</p>' +
+    '<div class="rew40"><div>⏱️ 本場限時<b>6 分鐘</b></div><div>☀️ 開局陽光<b>+225</b></div></div><div class="trow"><button class="pbtn sun big" data-v40="goplay">⚔️ 出發守花園！</button></div></div>';
+}
+function goPlay40(){
+  if(!PASS40) return;
+  if(resting40()){ showRest40(); return; }
+  hideScr40("exam40");
+  const p = PENDING40; PENDING40 = null;
+  GATE40 = true;
+  try{
+    if(!p || p.kind === "levels"){ go("map"); toast("🎫 已取得 " + PASS40.grade + " 級通行證！選一關出戰（" + PASS40.min + " 分鐘）", 3200); }
+    else if(p.kind === "lv") startLevel(p.cid);
+    else if(p.kind === "map"){ const b = document.querySelector('[data-mapgo="' + p.i + '"]'); startLevel(mapCid33(p.i)); }
+    else if(p.kind === "retry") startLevel(p.cid);
+    else if(p.kind === "team") startTeam(p.players, p.split);
+    else if(p.kind === "special") startLevel(p.cid);
+  } finally { GATE40 = false; }
+  if(p && p.kind === "levels") renderSpecials40();
+}
+let GATE40 = false;
+
+/* ---------- 特別關卡（選關介面） ---------- */
+function renderSpecials40(){
+  for(const sid of ["scr-levels", "scr-map"]){
+    const host = $(sid); if(!host) continue;
+    let box = host.querySelector(".sp40");
+    if(!box){ box = document.createElement("div"); box.className = "sp40"; const top = host.querySelector(".top"); if(top) top.insertAdjacentElement("afterend", box); else host.prepend(box); }
+    const rank = unlockRank40();
+    box.innerHTML = '<h3>🌟 特別關卡 <small style="font-weight:700">今天最高評等：' + (rank >= 0 ? V40_ORDER[rank] + " 級" : "還沒有") + '</small></h3><div class="v40grid">' +
+      Object.entries(SPECIAL40).map(([id, S]) => { const op = specialOpen40(id); return '<button class="v40pick ' + (op ? "" : "lk") + '" data-v40="special" data-sp="' + id + '">' + S.n + '<small>' + (op ? "✅ 已解鎖" : "🔒 " + S.need + " 級解鎖") + '｜' + esc(S.d) + '</small></button>'; }).join("") + '</div>';
+  }
+}
+function setupSpecial40(cid){
+  if(!G || !SPECIAL40[cid]) return;
+  const c = SPECIAL40[cid];
+  G.sp40 = cid; G.card = {id:cid, subject:"綜合", unit:true, name:c.n, boss:cid === "sp-gold" ? "黃金 Boss" : "特別關卡魔王"}; G.bossName = G.card.boss;
+  if(cid === "sp-rainbow"){ G.waves = G.waves.map(w => w.concat(w.slice(0, 2))); }
+  if(cid === "sp-polar"){ G.waves = G.waves.map((w, i) => w.concat(i % 2 ? ["ice", "armor"] : ["ice", "tank"])); }
+  if(cid === "sp-gold"){ G.waves = G.waves.concat([["boss", "giant", "armor", "tank", "runner"]]); G.kingType = null; }
+}
+const __startLevel40 = startLevel;
+startLevel = function(cid){
+  if(SPECIAL40[cid]){
+    if(!specialOpen40(cid)){ toast("🔒 考到 " + SPECIAL40[cid].need + " 級或完成小老師開講就能解鎖喔！", 2800); return; }
+    const base = Object.values(UNITS).filter(c => c.g === SV.cur && unitOpenWk(c))[0];
+    __startLevel40(base ? base.id : "math-a");
+    if(G && G.cid !== cid){ G.cid = cid; setupSpecial40(cid); }
+    return;
+  }
+  return __startLevel40(cid);
+};
+
+/* ---------- 進入戰場：套用通行證、開局強化卡 ---------- */
+const __enterGame40 = enterGame;
+enterGame = function(){
+  __enterGame40();
+  if(!G || G.net) return;
+  const R = v40root();
+  let P = PASS40;
+  if(!P && GATE40 === false && window.__g40test){ P = null; }
+  if(!P){ // 直接呼叫 startLevel（例如測試或舊流程）：給 C 級基本場次
+    P = PASS40 = {grade:"C", base:"C", boost:false, min:5, sun:150, src:"default"};
+  }
+  let limit = P.min * 60000;
+  if(R.carry && R.carry.at && Date.now() - R.carry.at >= (REST_CHOICES40.includes(+R.restMin) ? +R.restMin : 20) * 60000) R.carry = null;
+  if(R.carry && R.carry.left > 0 && R.carry.left < limit) limit = R.carry.left;   // 中途重整：沿用剩下的時間，不能靠重整重來
+  G.v40 = {grade:P.grade, limit, left:limit, played:0, buffs:[], offered:{}, sunT:0, thT:0, chT:0, warn:false, ended:false, startCoins:kid().coins};
+  G.sun += P.sun;
+  R.carry = {left:limit, grade:P.grade, at:Date.now()}; save();
+  PASS40 = null;
+  hud();
+  setTimeout(() => { if(G && G.v40 && !G.done) offerBuff40("open"); }, 300);
+};
+
+/* ---------- 強化卡 ---------- */
+let BUFFOPEN40 = false;
+function buffChoices40(grade){
+  const pool = V40_GRADES[grade].pool, have = G.v40.buffs;
+  let cand = BUFFS40.filter(b => pool.includes(b.tier) && !have.includes(b.k));
+  if(cand.length < 3) cand = BUFFS40.filter(b => !have.includes(b.k));
+  return shuffle(cand).slice(0, 3);
+}
+function offerBuff40(key){
+  if(!G || !G.v40 || G.done || G.net || BUFFOPEN40) return;
+  if(G.v40.offered[key]) return;
+  G.v40.offered[key] = 1;
+  const cs = buffChoices40(G.v40.grade); if(!cs.length) return;
+  BUFFOPEN40 = true;
+  const e = scr40("buff40");
+  e.innerHTML = '<div class="v40box"><h2>🃏 三選一強化卡</h2><p class="v40note">' + (key === "open" ? "開局先抽一張！" : "打退一波了！選一張本場生效的強化卡") + '　（' + G.v40.grade + ' 級卡池：' + V40_GRADES[G.v40.grade].pool.map(t => TIER_NAME40[t]).join("、") + '）</p><div class="cards40">' +
+    cs.map(b => '<button class="card40 ' + b.tier + '" data-v40="buff" data-k="' + b.k + '"><div class="e">' + b.e + '</div><h3>' + b.n + '</h3><p>' + b.d + '</p><span class="tier">' + TIER_NAME40[b.tier] + '</span></button>').join("") + '</div></div>';
+}
+function pickBuff40(k){
+  if(!G || !G.v40) return;
+  const b = BUFF_OF40(k); if(!b) return;
+  G.v40.buffs.push(k); BUFFOPEN40 = false; hideScr40("buff40");
+  if(k === "doublesun") G.sun += 100;
+  if(k === "nuts") for(let r = 0; r < ROWS; r++) for(let c = 0; c < COLS; c++){ const p = G.plants[r][c]; if(p && ["wall", "shield"].includes(DEF[p.type].kind)){ p.max = Math.round(p.max * 1.2); p.hp = p.max; } }
+  if(k === "goldheart"){ G.maxHearts++; G.hearts = Math.min(G.maxHearts, G.hearts + 1); }
+  sfx.ok(); banner(b.e + " 獲得強化：" + b.n + "！<br><span style='font-size:17px'>" + b.d + "</span>", 1800);
+  hud(); renderSeedsLight();
+}
+const hasB40 = k => !!(G && G.v40 && G.v40.buffs.includes(k));
+
+const __startQuiz40 = startQuiz;
+startQuiz = function(){
+  const w = G ? G.wave : -1;
+  __startQuiz40();
+  if(G && G.v40 && !G.net && w >= 0 && !G.done) setTimeout(() => { if(G && G.v40 && !G.done) offerBuff40("w" + w); }, 200);
+};
+const __startWave40 = startWave;
+startWave = function(){
+  __startWave40();
+  if(G && G.sp40 === "sp-rainbow" && G.spawnQ) G.spawnQ.forEach(s => { s.at = s.at * 0.7; });
+  if(G && G.sp40 === "sp-gold" && G.wave === G.waves.length - 1){
+    const m = G.mons.find(m => m.boss) ;
+    G.goldPending40 = true;
+  }
+};
+const __spawnMon40 = spawnMon;
+spawnMon = function(type, row){
+  const before = G ? G.mons.length : 0;
+  __spawnMon40(type, row);
+  if(G && G.sp40 === "sp-gold" && G.goldPending40 && G.mons.length > before){
+    const m = G.mons[G.mons.length - 1];
+    if(m.boss || (MON[m.type] && MON[m.type].king)){ m.hp = Math.round(m.hp * 1.8); m.max = m.hp; m.gold40 = true; m.big = true; G.goldPending40 = false; banner("👑 黃金 Boss 登場！<br><span style='font-size:17px'>超巨大、超耐打，打倒牠就有豐厚金幣！</span>", 2600, true); }
+  }
+};
+
+/* ---------- 強化效果 ---------- */
+const __update40 = update;
+update = function(dt){
+  if(BUFFOPEN40 || scrOpen40("notes40") || scrOpen40("talk40")) return;
+  if(!G || !G.v40 || G.net){ __update40(dt); return; }
+  const snap = [];
+  for(let r = 0; r < ROWS; r++) for(let c = 0; c < COLS; c++){ const p = G.plants[r][c]; if(p) snap.push([p, p.t]); }
+  const shots0 = G.shots.length, sun0 = G.sun;
+  __update40(dt);
+  if(!G || G.done || G.paused || G.asking) return;
+  const spd = 1 + (hasB40("speed") ? .25 : 0) + (hasB40("rainbow") ? .45 : 0);
+  const sunMul = (hasB40("sunplus") ? 1.5 : 1) * (G.sp40 === "sp-rainbow" ? 2 : 1);
+  for(const [p, t0] of snap){
+    const D = DEF[p.type]; if(!D) continue;
+    if(D.kind === "gen"){ if(p.t > t0 && sunMul !== 1){ const extra = Math.round(D.gain * (sunMul - 1)); G.sun += extra; } continue; }
+    if(spd > 1 && p.t < t0) p.t -= dt * (spd - 1);
+    else if(spd > 1 && p.t > t0) p.t = p.t / spd;   // 剛射擊：下次更快
+  }
+  if(hasB40("twin")){ for(let i = shots0; i < G.shots.length; i++){ const s = G.shots[i]; if(s && !s.twin40 && !s.pierce && s.k !== "lob"){ G.shots.push(Object.assign({}, s, {x:s.x - 14, twin40:1, hitSet:s.hitSet ? new Set() : undefined})); } } }
+  if(hasB40("power") || hasB40("rainbow")){ for(let i = shots0; i < G.shots.length; i++){ const s = G.shots[i]; if(s && !s.pw40){ s.pw40 = 1; if(hasB40("power")) s.dmg = Math.round(s.dmg * 1.2); if(hasB40("rainbow")) s.splash40 = 1; } } }
+  const V = G.v40;
+  if(hasB40("sunbless")){ V.sunT += dt; if(V.sunT >= 1){ V.sunT -= 1; G.sun += 3; } }
+  if(G.sp40 === "sp-rainbow"){ V.rainT = (V.rainT || 0) + dt; if(V.rainT >= 6){ V.rainT = 0; G.sun += 25; } }
+  const live = G.mons.filter(m => !m.dead);
+  if(hasB40("thunder")){ V.thT += dt; if(V.thT >= 4 && live.length){ V.thT = 0; const m = live.reduce((a, b) => a.x < b.x ? a : b); hurt(m, 60, true); puff(m.x + 10, rowY(m.row) + 10, "#fff36b", 14); } }
+  if(hasB40("chain")){ V.chT += dt; if(V.chT >= 6 && live.length){ V.chT = 0; live.slice().sort((a, b) => a.x - b.x).slice(0, 3).forEach(m => { hurt(m, 35, true); puff(m.x + 10, rowY(m.row) + 10, "#9fd3ff", 8); }); } }
+  if(hasB40("icespread")){ for(const m of live) if(m.slow > 0) for(const o of live) if(o !== m && Math.abs(o.row - m.row) <= 1 && Math.abs(o.x - m.x) < CELL * 1.5 && !(o.slow > 0)) o.slow = 1.5; }
+  if(G.sp40 === "sp-polar") for(const m of live) if(!(m.slow > 0.3)) m.slow = 0.3;
+};
+const __hurt40 = hurt;
+hurt = function(m, d, trueDmg, anti){
+  const splash = G && G.v40 && hasB40("rainbow") && m && !m.dead;
+  const row = m && m.row, x = m && m.x;
+  __hurt40(m, d, trueDmg, anti);
+  if(splash && !m.spl40){ for(const o of G.mons) if(o !== m && !o.dead && Math.abs(o.row - row) <= 1 && Math.abs(o.x - x) < CELL * 1.2){ o.spl40 = 1; __hurt40(o, Math.round(d * 0.3), true); o.spl40 = 0; } }
+};
+const __credit40 = credit;
+credit = function(n, who){ if(G && G.sp40 === "sp-rainbow") n = Math.round(n * 1.5); return __credit40(n, who); };
+
+/* ---------- 單場倒數 ---------- */
+function timerPaused40(){
+  if(!G || !G.v40 || G.done) return true;
+  if(G.paused || G.asking || BUFFOPEN40) return true;
+  if(typeof RV35 !== "undefined" && RV35) return true;
+  if(scrOpen40("notes40") || scrOpen40("talk40") || scrOpen40("exam40")) return true;
+  if($("ov") && $("ov").classList.contains("on")) return true;
+  if(document.hidden) return true;
+  return false;
+}
+let LASTT40 = performance.now(), SAVEACC40 = 0;
+function tickTimer40(){
+  const now = performance.now(), dt = Math.min(2000, now - LASTT40); LASTT40 = now;
+  tickRest40();
+  if(!G || !G.v40 || G.net || G.done || G.v40.ended) { renderTimer40(); return; }
+  if(curScreen !== "game"){ renderTimer40(); return; }
+  if(!timerPaused40()){
+    G.v40.left -= dt; G.v40.played += dt;
+    SAVEACC40 += dt; if(SAVEACC40 > 1000){ SAVEACC40 = 0; v40root().carry = {left:Math.max(0, G.v40.left), grade:G.v40.grade, at:Date.now()}; save(); }
+    if(!G.v40.warn && G.v40.left <= 60000){ G.v40.warn = true; const w = $("warn40"); if(w){ w.style.display = "block"; setTimeout(() => { w.style.display = "none"; }, 6000); } }
+    if(G.v40.left <= 0){ timeUp40(); return; }
+  }
+  renderTimer40();
+}
+function renderTimer40(){
+  const t = $("tmr40"); if(!t) return;
+  const on = !!(G && G.v40 && curScreen === "game" && !G.net);
+  t.classList.toggle("on", on); if(!on) return;
+  const left = Math.max(0, G.v40.left), frac = G.v40.limit ? left / G.v40.limit : 0;
+  t.querySelector("span").textContent = "⏱️ " + fmtMS40(left) + (timerPaused40() && !G.done ? " ⏸" : "");
+  t.querySelector("i").style.width = Math.round(frac * 100) + "%";
+  t.classList.toggle("warn", left <= 120000 && left > 60000); t.classList.toggle("hot", left <= 60000);
+  const bb = $("buffs40");
+  if(bb){ bb.classList.toggle("on", on && G.v40.buffs.length > 0); const h = G.v40.buffs.map(k => { const b = BUFF_OF40(k); return "<span>" + b.e + " " + b.n + "</span>"; }).join(""); if(bb.innerHTML !== h) bb.innerHTML = h; }
+}
+function latestNote40(){ const N = v40kid().notes; if(!N.length) return ""; const n = N[N.length - 1]; return (n.topic ? "【" + n.topic + "】" : "") + String(n.say || "").slice(0, 60); }
+function timeUp40(){
+  if(!G || !G.v40 || G.v40.ended) return;
+  G.v40.ended = true; G.v40.left = 0;
+  const k = kid();
+  // 自動安全存檔：戰場上已賺到的金幣早已逐一存入；這裡再確認寫入，並保留錯題紀錄
+  const summary = {grade:G.v40.grade, kills:G.stats.kills, coins:G.coinsGot, played:G.v40.played, note:latestNote40(), why:"⏰ 本場時間到，進度已自動存檔。"};
+  G.done = true; G.phase = "won"; G.asking = false; clearTimeout(G.autoT); closeAsk(true); BUFFOPEN40 = false; hideScr40("buff40"); closeModal();
+  cancelAnimationFrame(raf);
+  const R = v40root(); R.carry = null; R.lastEnd = summary;
+  if(G.sp40){} 
+  save();
+  startRest40();
+  G = null;
+  showRest40(summary);
+}
+setInterval(tickTimer40, 250);
+function saveCarry40(){
+  if(!G || !G.v40 || G.net || G.done || G.v40.ended) return;
+  v40root().carry = {left:Math.max(0, G.v40.left), grade:G.v40.grade, at:Date.now()};
+  save();
+}
+window.addEventListener('pagehide', saveCarry40);
+window.addEventListener('beforeunload', saveCarry40);
+
+/* ---------- 結束一場：清掉通行證與暫存時間 ---------- */
+function endSession40(){ const R = v40root(); if(R.carry){ R.carry = null; save(); } PASS40 = null; }
+const __win40 = winLevel;
+winLevel = function(){
+  const sp = G && G.sp40, wasDone = G && G.done;
+  __win40();
+  if(!wasDone && G && G.done && sp === "sp-gold"){ const V = v40kid(); if(!V.badges.includes("goldboss")) V.badges.push("goldboss"); const k = kid(); k.coins += 60; G.coinsGot += 60; save(); toast("👑 打倒黃金 Boss！🪙 +60　🏅 獲得限定稱號「黃金 Boss 剋星」", 3600); }
+  if(!wasDone && G && G.done) endSession40();
+};
+const __lose40 = loseLevel;
+loseLevel = function(){ const wasDone = G && G.done; __lose40(); if(!wasDone && G && G.done) endSession40(); };
+const __quit40 = quitLevel;
+quitLevel = function(){ const had = G && G.v40; __quit40(); if(had) endSession40(); };
+
+/* ---------- 小老師開講 ---------- */
+const TALK_SUBJ40 = ["國語", "數學", "自然", "社會", "自主探索"];
+const TALK_TOPICS40 = {
+  "國語":["歡樂好時光", "人物寫真", "種樹的人", "放眼看世界", "魔法變變變", "國王的噴泉", "成語", "修辭"],
+  "數學":["一億以內的數", "乘法", "角度", "除法", "三角形", "分數", "數量關係", "整數四則", "小數", "長度"],
+  "自然":["閃亮的天空", "水域環境", "物質變變變", "聲光世界真有趣"],
+  "社會":["家鄉的地圖與運用", "家鄉的地形與氣候", "家鄉的人口與生活", "家鄉的多元文化", "家鄉的節慶與禮俗", "家鄉故事導覽員"],
+  "自主探索":["恐龍", "宇宙", "寶可夢", "動物", "發明", "天氣"]
+};
+const STEPS40 = [
+  {k:"say", ic:"🗣️", t:"第 1 步・我講給你聽", q:"用自己的話講講看，今天學到或發現了什麼？"},
+  {k:"ask", ic:"❓", t:"第 2 步・我的疑問", q:"哪裡讓你覺得奇怪、好奇，或想問「為什麼」？"},
+  {k:"proof", ic:"🔎", t:"第 3 步・我想怎麼求證", q:"你想怎麼確認自己的想法對不對？（查書、查資料、做小實驗、問誰？）"},
+  {k:"life", ic:"🏡", t:"第 4 步・生活例子／新發現", q:"生活裡哪裡看得到這個？"}
+];
+const FOLLOW40 = [
+  {m:["月亮", "月相", "星星", "天空", "星座"], q:["如果每天同一時間看月亮，它的位置和形狀會怎麼變？你可以連續記錄一週來求證嗎？", "為什麼月亮自己不會發光，看起來卻很亮？可以怎麼用手電筒和球來模擬？"]},
+  {m:["水域", "水生", "池塘", "魚", "水草"], q:["如果池塘的水變髒了，裡面的植物和動物會受到什麼影響？要怎麼觀察或查資料確認？", "水生植物怎麼在水裡呼吸？如果把它拿出水面會怎樣？"]},
+  {m:["物質", "溶解", "融化", "溫度", "酸", "鹼", "蒸發", "糖", "鹽"], q:["如果把溫度改變，或換一種物質，結果還會一樣嗎？可以設計什麼小實驗比較？", "你怎麼知道觀察到的變化是真的，而不是看錯？可以重複做幾次或請別人一起看嗎？"]},
+  {m:["聲音", "光", "影子", "樂器", "回音"], q:["如果改變距離或材料，聲音或影子會怎麼變？你可以怎麼測量？", "光和聲音哪裡不一樣？有什麼現象可以證明？"]},
+  {m:["分數"], q:["如果分母變大，每一份會變大還是變小？可以畫圖或摺紙來證明嗎？", "生活中哪裡會用到分數？如果要平分給更多人會怎樣？"]},
+  {m:["三角"], q:["如果把三角形的一個角拉大，其他角會怎麼變？可以量量看嗎？", "為什麼三角形比四邊形更穩固？可以動手做做看嗎？"]},
+  {m:["角度", "角"], q:["如果角的兩邊畫得更長，角度會變嗎？怎麼驗證？", "生活中哪些地方有直角、銳角和鈍角？"]},
+  {m:["乘法", "除法", "乘", "除"], q:["如果把數字換成更大的數，你的方法還適用嗎？", "可以用另一種方法算出同一個答案來檢查嗎？"]},
+  {m:["地圖", "方位", "地形"], q:["如果面向的方向改變，地圖上的方位要怎麼調整？", "你怎麼確認地圖上的資訊是正確的？可以和實際走訪比較嗎？"]},
+  {m:["人口", "文化", "節慶", "家鄉"], q:["為什麼不同地方的人口或習俗會不一樣？可以找哪些資料來比較？", "如果是十年後，這件事可能會有什麼改變？"]},
+  {m:["恐龍"], q:["科學家沒看過活的恐龍，怎麼知道牠們長什麼樣子？", "如果恐龍沒有滅絕，地球可能會變成什麼樣子？"]},
+  {m:["宇宙", "星球", "地球", "太陽"], q:["如果地球離太陽更遠，會發生什麼事？", "太空人怎麼知道那些星球的資料？資料從哪裡來？"]},
+  {m:["寶可夢"], q:["如果要設計一隻新的寶可夢，你會根據什麼動物或現象來設計？", "你喜歡的寶可夢有什麼特點？可以怎麼分類牠們？"]}
+];
+const FOLLOW_SUBJ40 = {
+  "國語":["這篇文章如果換一個主角或結局，意思會有什麼不同？", "作者為什麼這樣寫？你可以從哪一句找出證據？"],
+  "數學":["如果把題目的數字換掉，你的方法還能用嗎？", "你可以用畫圖或另一種算法檢查答案嗎？"],
+  "自然":["如果改變其中一個條件，結果會不一樣嗎？可以設計什麼實驗？", "你怎麼確定觀察到的結果是真的？可以重複做或查資料嗎？"],
+  "社會":["為什麼這個地方會這樣？可以找哪些資料來求證？", "如果是別的地方或別的時代，會有什麼不同？"],
+  "自主探索":["關於這個主題，你最想知道的下一個問題是什麼？要去哪裡找答案？", "如果有人和你的想法不一樣，你會怎麼查證誰比較有道理？"]
+};
+function followups40(subj, topic, text){
+  const all = (topic || "") + " " + (text || "");
+  for(const f of FOLLOW40) if(f.m.some(w => all.includes(w))) return f.q.slice();
+  return (FOLLOW_SUBJ40[subj] || FOLLOW_SUBJ40["自主探索"]).slice();
+}
+let TK40 = null, REC40 = null;
+function openTalk40(from){
+  TK40 = {from:from || curScreen, subj:"自然", topic:"", say:"", ask:"", proof:"", life:"", ext:"", extAns:["", ""], fu:[], step:0, audio:{}, editId:null};
+  renderTalk40();
+}
+function renderTalk40(){
+  const e = scr40("talk40", "talk40"), T = TK40; if(!T) return;
+  const topics = TALK_TOPICS40[T.subj] || [];
+  let h = '<div class="v40box"><div class="v40top"><button class="pbtn gray" data-v40="talkclose">← 返回</button><h2>🎤 小老師開講</h2><button class="pbtn sky" data-v40="notes">📖 筆記館</button></div>' +
+    '<p class="v40note">把你學到的講出來！完成後今天的戰前小考評等 +1 級。可以按麥克風講，也可以直接打字。</p>' +
+    '<div class="step40"><h3>📚 主題選擇</h3><div class="chips40">' + TALK_SUBJ40.map(s => '<button class="' + (T.subj === s ? "on" : "") + '" data-v40="tsubj" data-s="' + s + '">' + s + '</button>').join("") + '</div>' +
+    '<div class="chips40">' + topics.map(t => '<button class="' + (T.topic === t ? "on" : "") + '" data-v40="ttopic" data-t="' + esc(t) + '">' + esc(t) + '</button>').join("") + '</div>' +
+    '<input type="text" id="ttopic40" maxlength="30" placeholder="或自己輸入主題，例如：恐龍" value="' + esc(T.topic) + '"></div>';
+  STEPS40.forEach((S, i) => {
+    h += '<div class="step40"><h3>' + S.ic + ' ' + S.t + '</h3><p>' + S.q + '</p>' +
+      '<div class="trow" style="justify-content:flex-start"><button class="pbtn mic40" data-v40="mic" data-k="' + S.k + '">🎤 點一下開始講</button>' +
+      (T.audio[S.k] ? '<button class="pbtn gray" data-v40="playrec" data-k="' + S.k + '">▶️ 聽我的錄音</button>' : "") + '</div><div class="st40" id="st40-' + S.k + '"></div>' +
+      '<textarea data-tk="' + S.k + '" placeholder="講的內容會出現在這裡，也可以直接打字或修改">' + esc(T[S.k]) + '</textarea></div>';
+  });
+  if(T.fu.length){
+    h += '<div class="step40"><h3>🧠 延伸思考與求證小挑戰</h3>' + T.fu.map((q, i) => '<p><b>挑戰 ' + (i + 1) + '：</b>' + esc(q) + '</p><div class="trow" style="justify-content:flex-start"><button class="pbtn mic40" data-v40="mic" data-k="extAns' + i + '">🎤 點一下開始講</button></div><textarea data-tk="extAns' + i + '" placeholder="我的延伸想法">' + esc(T.extAns[i]) + '</textarea>').join("") + '</div>';
+  }
+  h += '<div class="trow">' + (T.fu.length ? "" : '<button class="pbtn sky" data-v40="follow">🧠 給我延伸思考挑戰</button>') + '<button class="pbtn sun big" data-v40="talksave">📖 完成，做成圖文筆記卡</button></div></div>';
+  e.innerHTML = h;
+}
+function syncTalk40(){
+  if(!TK40) return;
+  document.querySelectorAll('#talk40 [data-tk]').forEach(t => { const k = t.dataset.tk; if(k.startsWith("extAns")) TK40.extAns[+k.slice(6)] = t.value; else TK40[k] = t.value; });
+  const ti = $("ttopic40"); if(ti) TK40.topic = ti.value.trim();
+}
+function setStatus40(k, msg){ const s = $("st40-" + k) || $("st40-" + (k.startsWith("extAns") ? "" : k)); if(s) s.textContent = msg; }
+function appendTalk40(k, text){
+  if(!TK40 || !text) return;
+  if(k.startsWith("extAns")){ const i = +k.slice(6); TK40.extAns[i] = (TK40.extAns[i] ? TK40.extAns[i] + " " : "") + text; }
+  else TK40[k] = (TK40[k] ? TK40[k] + " " : "") + text;
+  const ta = document.querySelector('#talk40 [data-tk="' + k + '"]'); if(ta) ta.value = k.startsWith("extAns") ? TK40.extAns[+k.slice(6)] : TK40[k];
+}
+async function mic40(btn, k){
+  syncTalk40();
+  if(REC40){ stopRec40(); return; }
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  btn.classList.add("on"); btn.textContent = "⏹ 講完了，點一下停止";
+  if(SR){
+    try{
+      const r = new SR(); r.lang = "zh-TW"; r.interimResults = true; r.continuous = true; let fin = "";
+      REC40 = {kind:"sr", r, btn, k};
+      r.onresult = ev => { let it = ""; for(let i = ev.resultIndex; i < ev.results.length; i++){ const t = ev.results[i][0].transcript; if(ev.results[i].isFinal) fin += t; else it += t; } setStatus40(k, "🎧 聽到：" + fin + it); };
+      r.onerror = ev => { setStatus40(k, "語音辨識不能用（" + (ev.error || "") + "），改用錄音或直接打字也可以。"); };
+      r.onend = () => { if(fin) appendTalk40(k, fin.trim()); fin = ""; if(REC40 && REC40.r === r){ REC40 = null; btn.classList.remove("on"); btn.textContent = "🎤 點一下開始講"; } };
+      r.start(); setStatus40(k, "🎤 正在聽，請開始說……");
+      startMedia40(k, true);
+      return;
+    }catch(e){}
+  }
+  await startMedia40(k, false, btn);
+}
+async function startMedia40(k, silent, btn){
+  if(!navigator.mediaDevices || !window.MediaRecorder){ if(!silent){ setStatus40(k, "這台裝置不能錄音，請直接在下面打字。"); if(btn){ btn.classList.remove("on"); btn.textContent = "🎤 點一下開始講"; } } return; }
+  try{
+    const st = await navigator.mediaDevices.getUserMedia({audio:true});
+    const type = ["audio/mp4", "audio/webm;codecs=opus", "audio/webm"].find(t => MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(t)) || "";
+    const mr = new MediaRecorder(st, type ? {mimeType:type} : undefined), ch = [];
+    mr.ondataavailable = ev => { if(ev.data && ev.data.size) ch.push(ev.data); };
+    mr.onstop = () => { st.getTracks().forEach(t => t.stop()); const blob = new Blob(ch, {type:mr.mimeType || "audio/webm"}); if(TK40 && blob.size){ TK40.audio[k] = blob; } };
+    mr.start();
+    if(REC40) REC40.mr = mr; else REC40 = {kind:"mr", mr, btn, k};
+    if(!silent) setStatus40(k, "🔴 錄音中……講完後把內容打在下面，也可以之後回放聽。");
+  }catch(e){ if(!silent){ setStatus40(k, "沒有麥克風權限，可以直接打字。"); if(btn){ btn.classList.remove("on"); btn.textContent = "🎤 點一下開始講"; } } }
+}
+function stopRec40(){
+  const R = REC40; if(!R) return;
+  try{ if(R.r) R.r.stop(); }catch(e){}
+  try{ if(R.mr && R.mr.state !== "inactive") R.mr.stop(); }catch(e){}
+  if(R.btn){ R.btn.classList.remove("on"); R.btn.textContent = "🎤 點一下開始講"; }
+  if(!R.r) REC40 = null;
+  setTimeout(() => { if(TK40){ const had = TK40.audio[R.k]; renderTalk40Keep(); } }, 400);
+}
+function renderTalk40Keep(){ syncTalk40(); const y = $("talk40").scrollTop; renderTalk40(); $("talk40").scrollTop = y; }
+function playRec40(k){ const b = TK40 && TK40.audio[k]; if(!b) return; const a = new Audio(URL.createObjectURL(b)); a.play().catch(() => {}); }
+
+/* 錄音存 IndexedDB（本機），筆記只存錄音代號 */
+function idb40(){ return new Promise((res, rej) => { const r = indexedDB.open("shuangbao-garden-notes", 1); r.onupgradeneeded = () => r.result.createObjectStore("audio"); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }); }
+async function idbPut40(id, blob){ try{ const db = await idb40(); await new Promise((res, rej) => { const tx = db.transaction("audio", "readwrite"); tx.objectStore("audio").put(blob, id); tx.oncomplete = res; tx.onerror = () => rej(tx.error); }); }catch(e){} }
+async function idbGet40(id){ try{ const db = await idb40(); return await new Promise(res => { const tx = db.transaction("audio", "readonly"); const q = tx.objectStore("audio").get(id); q.onsuccess = () => res(q.result || null); q.onerror = () => res(null); }); }catch(e){ return null; } }
+
+async function saveTalk40(){
+  syncTalk40(); stopRec40();
+  const T = TK40; if(!T) return;
+  if(!String(T.say || "").trim()){ toast("先在第 1 步講講或寫寫今天學到什麼吧！"); return; }
+  const id = "n" + Date.now();
+  const audio = {};
+  for(const [k, b] of Object.entries(T.audio)){ if(b){ const aid = id + "-" + k; await idbPut40(aid, b); audio[k] = aid; } }
+  const ext = T.extAns.filter(x => String(x || "").trim()).map((x, i) => "挑戰 " + (i + 1) + "：" + x.trim()).join("\n");
+  const note = {id, date:today(), ts:Date.now(), g:SV.cur, subject:T.subj, topic:T.topic || "自由主題", say:T.say.trim(), ask:T.ask.trim(), proof:T.proof.trim(), life:T.life.trim(), fu:T.fu.length ? T.fu : followups40(T.subj, T.topic, T.say + T.ask), ext, audio};
+  const V = v40kid(); V.notes.push(note);
+  const first = V.talkDay !== today();
+  V.talkDay = today();
+  if(ext && !V.badges.includes("scientist")) V.badges.push("scientist");
+  save();
+  if(first) toast("🎤 小老師開講完成！今天的戰前小考評等 +1 級", 3200);
+  if(ext) setTimeout(() => toast("🧠 獲得「小小科學家」徽章！", 2600), 1200);
+  // 如果考卷已經結算、通行證還沒使用，立刻套用 +1 級
+  if(PASS40 && PASS40.src === "exam" && !PASS40.boost){ PASS40.boost = true; PASS40.grade = upGrade40(PASS40.base); PASS40.min = V40_GRADES[PASS40.grade].min; PASS40.sun = V40_GRADES[PASS40.grade].sun; noteBest40(kid(), PASS40.grade); save(); }
+  hideScr40("talk40"); releaseNotePause40();
+  openNote40(note.id, "talk");
+}
+function followTalk40(){ syncTalk40(); TK40.fu = followups40(TK40.subj, TK40.topic, TK40.say + " " + TK40.ask); renderTalk40(); const e = $("talk40"); e.scrollTop = e.scrollHeight; }
+
+/* ---------- 圖文筆記館 ---------- */
+let NOTE_BACK40 = "title", NOTE_CUR40 = null;
+const findNote40 = id => v40kid().notes.find(n => n.id === id);
+function wrapText40(s, n){ s = String(s || "").replace(/\s+/g, " ").trim(); if(!s) return ["（還沒寫）"]; const out = []; for(let i = 0; i < s.length && out.length < 3; i += n) out.push(s.slice(i, i + n)); if(s.length > n * 3) out[2] = out[2].slice(0, n - 1) + "…"; return out; }
+function noteSVG40(n){
+  const W = 900, H = 600;
+  const boxes = [
+    {no:"1", ic:"🗣️", t:"我講給你聽", d:n.say, c:"#ffe8a3", x:40, y:150},
+    {no:"2", ic:"❓", t:"我的疑問", d:n.ask, c:"#ffd6e0", x:480, y:150},
+    {no:"3", ic:"🔎", t:"我想怎麼求證", d:n.proof, c:"#d3f9d8", x:480, y:390},
+    {no:"4", ic:"🏡", t:"生活例子／新發現", d:n.life, c:"#d0ebff", x:40, y:390}
+  ];
+  const sub = (SUBJ[n.subject] || {}).el || "🔭";
+  let s = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '" font-family="PingFang TC, Noto Sans TC, Microsoft JhengHei, sans-serif">';
+  s += '<rect width="' + W + '" height="' + H + '" rx="24" fill="#fffdf6"/><rect x="8" y="8" width="' + (W - 16) + '" height="' + (H - 16) + '" rx="20" fill="none" stroke="#1b1b2a" stroke-width="5"/>';
+  s += '<defs><marker id="ah40" viewBox="0 0 8 8" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#e08a00"/></marker></defs>';
+  s += '<text x="450" y="52" text-anchor="middle" font-size="30" font-weight="900" fill="#1b1b2a">📖 ' + esc(n.subject) + '・我的探索筆記</text>';
+  s += '<rect x="250" y="68" width="400" height="58" rx="29" fill="#ffd8a8" stroke="#1b1b2a" stroke-width="4"/>';
+  s += '<text x="450" y="106" text-anchor="middle" font-size="26" font-weight="900" fill="#1b1b2a">' + sub + ' ' + esc(wrapText40(n.topic, 12)[0]) + '</text>';
+  s += '<text x="800" y="50" text-anchor="middle" font-size="18" fill="#5b6475">' + esc(n.date) + '</text>';
+  const arrow = (x1, y1, x2, y2) => '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="#e08a00" stroke-width="7" marker-end="url(#ah40)"/>';
+  s += arrow(422, 235, 476, 235) + arrow(670, 322, 670, 386) + arrow(478, 475, 424, 475) + arrow(230, 388, 230, 324);
+  s += arrow(450, 126, 300, 148);
+  for(const b of boxes){
+    s += '<rect x="' + b.x + '" y="' + b.y + '" width="380" height="170" rx="18" fill="' + b.c + '" stroke="#1b1b2a" stroke-width="4"/>';
+    s += '<circle cx="' + (b.x + 30) + '" cy="' + (b.y + 32) + '" r="18" fill="#fff" stroke="#1b1b2a" stroke-width="3"/><text x="' + (b.x + 30) + '" y="' + (b.y + 40) + '" text-anchor="middle" font-size="22" font-weight="900">' + b.no + '</text>';
+    s += '<text x="' + (b.x + 58) + '" y="' + (b.y + 41) + '" font-size="24" font-weight="900" fill="#1b1b2a">' + b.ic + ' ' + b.t + '</text>';
+    wrapText40(b.d, 16).forEach((l, i) => { s += '<text x="' + (b.x + 18) + '" y="' + (b.y + 82 + i * 30) + '" font-size="21" fill="#1b1b2a">' + esc(l) + '</text>'; });
+  }
+  s += '</svg>';
+  return s;
+}
+function openNotes40(back){
+  NOTE_BACK40 = back || (scrOpen40("rest40") ? "rest" : curScreen);
+  const e = scr40("notes40"), V = v40kid();
+  const notes = V.notes.slice().sort((a, b) => b.ts - a.ts);
+  const groups = {}; notes.forEach(n => { (groups[n.date] = groups[n.date] || []).push(n); });
+  e.innerHTML = '<div class="v40box"><div class="v40top"><button class="pbtn gray" data-v40="notesclose">← 返回</button><h2>📖 我的圖文筆記館</h2><button class="pbtn pink" data-v40="talk" data-from="notes">🎤 小老師開講</button></div>' +
+    (V.badges.includes("scientist") ? '<p class="v40note">🧠 小小科學家徽章：已獲得！</p>' : "") + (V.badges.includes("goldboss") ? '<p class="v40note">👑 限定稱號：黃金 Boss 剋星</p>' : "") +
+    (notes.length ? Object.entries(groups).map(([d, ns]) => '<h3>📅 ' + esc(d) + '</h3><div class="notegrid40">' + ns.map(n => '<button class="notecard40" data-v40="note" data-id="' + n.id + '">' + ((SUBJ[n.subject] || {}).el || "🔭") + ' ' + esc(n.topic) + '<small>' + esc(n.subject) + '｜' + esc(String(n.say).slice(0, 30)) + '</small></button>').join("") + '</div>').join("")
+      : '<p class="v40note">還沒有筆記。按「🎤 小老師開講」，把學到的講出來，就會變成圖文筆記卡！</p>') + '</div>';
+}
+function openNote40(id, back){
+  const n = findNote40(id); if(!n) return;
+  NOTE_CUR40 = id; if(back) NOTE_BACK40 = back;
+  const e = scr40("notes40");
+  e.innerHTML = '<div class="v40box"><div class="v40top"><button class="pbtn gray" data-v40="noteslist">← 筆記館</button><h2>📖 圖文筆記卡</h2></div>' +
+    '<div class="notesvg40" id="notesvg40">' + noteSVG40(n) + '</div>' +
+    '<div class="nsec40"><b>🗣️ 我講給你聽</b>' + esc(n.say) + '</div>' +
+    '<div class="nsec40"><b>❓ 我的疑問</b>' + esc(n.ask || "（還沒寫）") + '</div>' +
+    '<div class="nsec40"><b>🔎 我想怎麼求證</b>' + esc(n.proof || "（還沒寫）") + '</div>' +
+    '<div class="nsec40"><b>🏡 生活例子／新發現</b>' + esc(n.life || "（還沒寫）") + '</div>' +
+    '<div class="nsec40"><b>🧠 延伸思考與求證小挑戰</b><ol>' + (n.fu || []).map(q => '<li>' + esc(q) + '</li>').join("") + '</ol>' + (n.ext ? '<b>💡 我的延伸想法</b>' + esc(n.ext).replace(/\n/g, "<br>") : "") + '</div>' +
+    '<div class="trow"><button class="pbtn mint" data-v40="readnote">🔊 朗讀筆記</button>' + (n.audio && n.audio.say ? '<button class="pbtn gray" data-v40="playnote">▶️ 聽原音</button>' : "") + '<button class="pbtn gray" data-v40="editnote">✏️ 編輯</button>' +
+    '<button class="pbtn pink" data-v40="blog">✍️ 部落格文章預覽</button></div>' +
+    '<div class="trow"><button class="pbtn sky" data-v40="dlpng">🖼️ 下載圖文筆記卡（PNG）</button><button class="pbtn sky" data-v40="dlsvg">🖼️ 下載 SVG</button><button class="pbtn sun" data-v40="copymd">📋 複製 Markdown</button><button class="pbtn sun" data-v40="dlhtml">📄 下載網頁文章（HTML）</button></div></div>';
+}
+function blogOf40(n){
+  const title = "我的" + n.subject + "探索：" + n.topic + (n.ask ? "——" + String(n.ask).replace(/[？?。]$/, "") + "？" : "");
+  const fu = (n.fu || []).map((q, i) => (i + 1) + ". " + q).join("\n");
+  const secs = [
+    ["前言", "今天我當了一天的小老師，把「" + n.topic + "」講給系統聽。這篇是我自己整理的探索紀錄。"],
+    ["我的理解", n.say || "（還沒寫）"],
+    ["我的提問", n.ask || "我還在想可以問什麼問題。"],
+    ["求證小實驗", n.proof || "我想先查書或查資料，再試試看。"],
+    ["生活觀察", n.life || "我會繼續在生活中找找看。"],
+    ["延伸思考", fu + (n.ext ? "\n\n我的延伸想法：" + n.ext : "")],
+    ["結語", "學習不只是把答案寫對，更重要的是敢問問題、想辦法求證。下次我還要把新發現講出來！"]
+  ];
+  return {title, secs};
+}
+function blogMD40(n){ const b = blogOf40(n); return "# " + b.title + "\n\n*" + n.date + "｜" + n.subject + "*\n\n" + b.secs.map(([h, t]) => "## " + h + "\n\n" + t).join("\n\n") + "\n"; }
+function blogHTML40(n){ const b = blogOf40(n); return '<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + esc(b.title) + '</title><style>body{font-family:"PingFang TC","Noto Sans TC",sans-serif;max-width:820px;margin:auto;padding:20px;background:#fffaf0;color:#1b1b2a;line-height:1.8}svg{max-width:100%;height:auto}h1{color:#d9480f}</style></head><body><h1>' + esc(b.title) + '</h1><p>' + esc(n.date) + '｜' + esc(n.subject) + '</p>' + noteSVG40(n) + b.secs.map(([h, t]) => '<h2>' + esc(h) + '</h2><p>' + esc(t).replace(/\n/g, "<br>") + '</p>').join("") + '</body></html>'; }
+function openBlog40(id){
+  const n = findNote40(id); if(!n) return; const b = blogOf40(n);
+  const e = scr40("notes40");
+  e.innerHTML = '<div class="v40box"><div class="v40top"><button class="pbtn gray" data-v40="note" data-id="' + id + '">← 筆記卡</button><h2>✍️ 弟弟的探索部落格</h2></div>' +
+    '<article class="blog40"><h1>' + esc(b.title) + '</h1><p><small>' + esc(n.date) + '｜' + esc(n.subject) + '</small></p>' + noteSVG40(n) + b.secs.map(([h, t]) => '<h2>' + esc(h) + '</h2><p>' + esc(t).replace(/\n/g, "<br>") + '</p>').join("") + '</article>' +
+    '<div class="trow"><button class="pbtn sun" data-v40="copymd">📋 複製 Markdown（貼部落格／Notion 用）</button><button class="pbtn sky" data-v40="dlpng">🖼️ 下載圖文筆記卡（PNG）</button><button class="pbtn sky" data-v40="dlsvg">🖼️ 下載 SVG</button><button class="pbtn sun" data-v40="dlhtml">📄 下載網頁文章（HTML）</button></div></div>';
+}
+function dl40(name, blob){ const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500); }
+function dlSVG40(n){ dl40("筆記卡-" + n.topic + ".svg", new Blob([noteSVG40(n)], {type:"image/svg+xml"})); }
+function dlPNG40(n){
+  const img = new Image(), svg = noteSVG40(n);
+  img.onload = () => { const c = document.createElement("canvas"); c.width = 900; c.height = 560; c.getContext("2d").drawImage(img, 0, 0); c.toBlob(b => { if(b) dl40("筆記卡-" + n.topic + ".png", b); }, "image/png"); };
+  img.onerror = () => dlSVG40(n);
+  img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+}
+async function copyMD40(n){ const md = blogMD40(n); try{ await navigator.clipboard.writeText(md); toast("📋 已複製 Markdown！"); }catch(e){ modal('<h2>📋 Markdown</h2><textarea style="width:100%;height:260px">' + esc(md) + '</textarea><div class="trow"><button class="pbtn sun" data-act="close">關閉</button></div>'); } }
+function editNote40(id){
+  const n = findNote40(id); if(!n) return;
+  modal('<h2>✏️ 編輯筆記</h2>' + [["topic", "主題"], ["say", "我講給你聽"], ["ask", "我的疑問"], ["proof", "我想怎麼求證"], ["life", "生活例子"], ["ext", "我的延伸想法"]].map(([k, l]) => '<p style="text-align:left;margin:6px 0"><b>' + l + '</b><textarea class="story" data-ed40="' + k + '" style="width:100%;min-height:50px">' + esc(n[k] || "") + '</textarea></p>').join("") + '<div class="trow"><button class="pbtn sun" data-v40="edsave" data-id="' + id + '">💾 儲存</button><button class="pbtn gray" data-act="close">取消</button></div>');
+}
+
+/* ---------- 入口按鈕 ---------- */
+function addEntries40(){
+  const title = document.querySelector("#scr-title .trow:last-of-type");
+  if(title && !$("t40exam")){
+    const b = document.createElement("button"); b.id = "t40exam"; b.className = "pbtn sun"; b.dataset.v40 = "exam"; b.style.cssText = "font-size:22px;padding:12px 24px"; b.textContent = "📝 戰前小考出戰";
+    const m = document.createElement("button"); m.className = "pbtn pink"; m.dataset.v40 = "talk"; m.dataset.from = "title"; m.style.fontSize = "20px"; m.textContent = "🎤 小老師開講";
+    const n = document.createElement("button"); n.className = "pbtn sky"; n.dataset.v40 = "notes"; n.style.fontSize = "20px"; n.textContent = "📖 我的圖文筆記館";
+    title.insertBefore(n, title.firstChild); title.insertBefore(m, title.firstChild); title.insertBefore(b, title.firstChild);
+  }
+  const hud = $("hud");
+  if(hud && !$("tmr40")){
+    const t = document.createElement("span"); t.id = "tmr40"; t.innerHTML = '<span>⏱️</span><span class="bar40"><i></i></span>';
+    hud.insertBefore(t, $("heartv"));
+    const nb = document.createElement("button"); nb.className = "hb"; nb.dataset.v40 = "notes"; nb.textContent = "📖 筆記"; nb.style.cssText = "display:inline-block;font-size:14px";
+    hud.insertBefore(nb, $("heartv"));
+    const w = document.createElement("div"); w.id = "warn40"; w.textContent = "⏰ 還有 1 分鐘這場就收尾囉！"; document.body.appendChild(w);
+    const bb = document.createElement("div"); bb.id = "buffs40"; hud.insertAdjacentElement("afterend", bb);
+    const ab = $("askbtn"); if(ab) ab.textContent = "☀️ 複習救急";
+  }
+}
+const __title40 = renderTitle;
+renderTitle = function(){ __title40(); addEntries40(); };
+const __go40 = go;
+go = function(s){ __go40(s); addEntries40(); if(s === "levels" || s === "map") renderSpecials40(); if(resting40() && s !== "title"){ } };
+
+/* 暫停、結算加上入口 */
+const __pause40 = pauseGame;
+pauseGame = function(){ __pause40(); if(G && !G.net && $("ov").classList.contains("on")){ const row = document.querySelector("#ovb .trow"); if(row && !row.querySelector('[data-v40]')) row.insertAdjacentHTML("beforeend", '<button class="pbtn pink" data-v40="talk" data-from="pause">🎤 小老師開講</button><button class="pbtn sky" data-v40="notes">📖 圖文筆記館</button>'); } };
+const __result40 = showResult;
+showResult = function(win, stars, acc){
+  __result40(win, stars, acc);
+  if(G && $("ov").classList.contains("on")){ const row = document.querySelector("#ovb .trow:last-of-type"); if(row && !row.querySelector('[data-v40]')) row.insertAdjacentHTML("beforeend", '<button class="pbtn pink" data-v40="talk" data-from="result">🎤 小老師開講</button><button class="pbtn sky" data-v40="notes">📖 圖文筆記館</button>'); }
+};
+
+/* 設定：家長調整休息分鐘數 */
+const __settings40 = renderSettings;
+renderSettings = function(){
+  __settings40();
+  const R = v40root();
+  const box = document.createElement("div"); box.className = "set";
+  box.innerHTML = '<span>👀 護眼休息時間<br><small style="font-weight:500;color:#5b6475">每場時間到之後要休息幾分鐘（需家長密碼）</small></span><span>' + REST_CHOICES40.map(m => '<button class="pbtn ' + (+R.restMin === m ? "mint" : "gray") + '" data-v40="restmin" data-m="' + m + '" style="font-size:15px;padding:6px 10px;margin:2px">' + m + ' 分</button>').join("") + '</span>';
+  const rows = $("ovb").querySelectorAll(".set"); (rows.length ? rows[rows.length - 1] : $("ovb").querySelector("h2")).insertAdjacentElement("afterend", box);
+};
+
+/* ---------- 出戰攔截 ---------- */
+function gateStart40(pending){
+  if(resting40()){ showRest40(); return true; }
+  if(PASS40) return false;
+  openExam40(pending); return true;
+}
+document.addEventListener("click", ev => {
+  const b = ev.target.closest && ev.target.closest("button"); if(!b) return;
+  const d = b.dataset;
+  // 休息鎖：擋住所有開新戰鬥的按鈕
+  if(resting40() && (d.lv || d.mapgo != null || d.tgo || d.act === "retry" || d.v40 === "exam" || d.v40 === "special" || d.netstart || d.netgo)){ ev.stopImmediatePropagation(); ev.preventDefault(); showRest40(); return; }
+  if(d.v40 !== undefined) return;   // 自己的按鈕在下面處理
+  if(b.disabled) return;
+  let pending = null;
+  if(d.lv) pending = {kind:"lv", cid:d.lv};
+  else if(d.mapgo != null) pending = {kind:"map", i:+d.mapgo};
+  else if(d.act === "retry" && G && !G.team && !G.net) pending = {kind:"retry", cid:G.cid};
+  else if(d.tgo) pending = {kind:"team", players:TEAMS.map(p => ({name:(p.name || "朋友").slice(0, 10), g:p.g, prof:p.prof || null})), split:TEAM_SPLIT};
+  if(pending && gateStart40(pending)){ ev.stopImmediatePropagation(); ev.preventDefault(); }
+}, true);
+
+document.addEventListener("click", ev => {
+  const b = ev.target.closest && ev.target.closest("button"); if(!b || b.dataset.v40 === undefined) return;
+  const d = b.dataset, a = d.v40;
+  if(a === "exam"){ PENDING40 = {kind:"levels"}; openExam40({kind:"levels"}); return; }
+  if(a === "examclose"){ hideScr40("exam40"); EX40 = null; return; }
+  if(a === "exsubj"){ startExam40(d.s); return; }
+  if(a === "exopt"){ examAnswer40(+d.i); return; }
+  if(a === "exnext"){ if(window.SBGuard && SBGuard.state().locked) return; const E = EX40; if(!E) return; if(E.i < 5) examNext40(E.i + 1); else finishExam40(); return; }
+  if(a === "talkpass"){ talkPass40(); return; }
+  if(a === "goplay"){ goPlay40(); return; }
+  if(a === "special"){ const sp = d.sp; if(!specialOpen40(sp)){ toast("🔒 考到 " + SPECIAL40[sp].need + " 級或完成小老師開講就能解鎖喔！", 3000); return; } if(gateStart40({kind:"special", cid:sp})) return; PENDING40 = null; startLevel(sp); return; }
+  if(a === "buff"){ pickBuff40(d.k); return; }
+  if(a === "parent"){ parentUnlock40(); return; }
+  if(a === "restmin"){ const m = +d.m; (async () => { const ok = window.SB_FAMILY && SB_FAMILY.askPassword ? await SB_FAMILY.askPassword("調整休息時間：請輸入家庭密碼") : false; if(ok){ v40root().restMin = m; save(); renderSettings(); toast("👀 休息時間改成 " + m + " 分鐘"); } })(); return; }
+  if(a === "talk"){ syncTalk40Safe(); closeModal(); if(G && !G.done && !G.paused){ G.paused = true; NOTEPAUSE40 = G; } openTalk40(d.from); return; }
+  if(a === "talkclose"){ stopRec40(); hideScr40("talk40"); releaseNotePause40(); if(TK40 && TK40.from === "exam" && scrOpen40("exam40")) renderExam40(); if(TK40 && TK40.from === "result" && scrOpen40("exam40")) renderExam40(); return; }
+  if(a === "tsubj"){ syncTalk40(); TK40.subj = d.s; renderTalk40(); return; }
+  if(a === "ttopic"){ syncTalk40(); TK40.topic = d.t; renderTalk40(); return; }
+  if(a === "mic"){ mic40(b, d.k); return; }
+  if(a === "playrec"){ playRec40(d.k); return; }
+  if(a === "follow"){ followTalk40(); return; }
+  if(a === "talksave"){ saveTalk40(); return; }
+  if(a === "notes"){ closeModal(); if(G && !G.done && !G.paused){ G.paused = true; NOTEPAUSE40 = G; } openNotes40(scrOpen40("talk40") ? "talk" : scrOpen40("rest40") ? "rest" : null); return; }
+  if(a === "notesclose"){ hideScr40("notes40"); releaseNotePause40(); if(NOTE_BACK40 === "talk") scr40("talk40", "talk40"); return; }
+  if(a === "noteslist"){ openNotes40(); return; }
+  if(a === "note"){ openNote40(d.id); return; }
+  if(a === "blog"){ openBlog40(NOTE_CUR40); return; }
+  if(a === "readnote"){ const n = findNote40(NOTE_CUR40); if(n && window.speechSynthesis){ const u = new SpeechSynthesisUtterance([n.topic, n.say, n.ask, n.proof, n.life].filter(Boolean).join("。")); u.lang = "zh-TW"; speechSynthesis.cancel(); speechSynthesis.speak(u); } return; }
+  if(a === "playnote"){ const n = findNote40(NOTE_CUR40); if(n && n.audio && n.audio.say) idbGet40(n.audio.say).then(bl => { if(bl) new Audio(URL.createObjectURL(bl)).play().catch(() => {}); else toast("這台裝置找不到原音"); }); return; }
+  if(a === "editnote"){ editNote40(NOTE_CUR40); return; }
+  if(a === "edsave"){ const n = findNote40(d.id); if(n){ document.querySelectorAll("[data-ed40]").forEach(t => { n[t.dataset.ed40] = t.value.trim(); }); save(); closeModal(); openNote40(n.id); toast("💾 已儲存"); } return; }
+  if(a === "dlpng"){ const n = findNote40(NOTE_CUR40); if(n) dlPNG40(n); return; }
+  if(a === "dlsvg"){ const n = findNote40(NOTE_CUR40); if(n) dlSVG40(n); return; }
+  if(a === "dlhtml"){ const n = findNote40(NOTE_CUR40); if(n) dl40("探索部落格-" + n.topic + ".html", new Blob([blogHTML40(n)], {type:"text/html"})); return; }
+  if(a === "copymd"){ const n = findNote40(NOTE_CUR40); if(n) copyMD40(n); return; }
+});
+function syncTalk40Safe(){ if(scrOpen40("talk40")) syncTalk40(); }
+document.addEventListener("input", ev => { const t = ev.target; if(t && t.dataset && t.dataset.tk && TK40){ const k = t.dataset.tk; if(k.startsWith("extAns")) TK40.extAns[+k.slice(6)] = t.value; else TK40[k] = t.value; } if(t && t.id === "ttopic40" && TK40) TK40.topic = t.value.trim(); });
+
+let NOTEPAUSE40 = null;
+function releaseNotePause40(){ if(NOTEPAUSE40 && G === NOTEPAUSE40 && !scrOpen40("notes40") && !scrOpen40("talk40")){ G.paused = false; lastT = performance.now(); } NOTEPAUSE40 = null; }
+/* ---------- 啟動 ---------- */
+injectCss40(); addEntries40(); v40root(); v40kid();
+// 重整時：若上一場還沒結束就被關掉，保留剩餘時間；休息鎖照樣有效
+if(resting40()) showRest40();
+try{ renderTitle(); }catch(e){}   // 啟動時圖案還沒建立，g4 啟動時會再畫一次
+window.__g40 = {get PASS(){ return PASS40; }, get EX(){ return EX40; }, get TK(){ return TK40; }, V40_GRADES, SPECIAL40, BUFFS40, gradeOf40, resting40, restLeft40, timeUp40, unlockRank40, specialOpen40, noteSVG40, blogMD40, blogHTML40, followups40, openExam40, v40kid, v40root,
+  setLeft(ms){ if(G && G.v40) G.v40.left = ms; }, expireRest(){ v40root().restUntil = Date.now() - 1; save(); }};
 /* ---------- 題目面板 ---------- */
 const FMT = {multi:"☑️ 複選", read:"📖 閱讀題組", table:"📊 看表格", order:"🔢 排順序", match:"🔗 配對", tf:"⭕❌ 是非"};
 function nextQ(){
