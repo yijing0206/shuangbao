@@ -3,109 +3,173 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#FFFBF4">
+<meta name="theme-color" content="#FAF6F0">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="捷運衣櫥">
-<title>小六→國一知識捷運衣櫥</title>
+<meta name="apple-mobile-web-app-title" content="奶油小站">
+<title>奶油小站</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="icon-192.png">
 <style>
-:root{--bg:#FFFBF4;--ink:#3d342c;--ink2:#7a6a5c;--coral:#E8836B;--card:#fff;--line:#f0e2d2;--shadow:0 8px 24px rgba(120,80,50,.08)}
+:root{--bg:#FAF6F0;--card:#FFFDF9;--line:#E9DFD3;--cocoa:#4E3B31;--ink:#4E3B31;--ink2:#8A7566;--yellow:#FCE8B2;--sage:#D8EBC7;--blush:#F8D5DB;--sky:#D5E9F8;--lav:#E6DCF7;--biscuit:#E8C5A0;--coral:#C9705A;--shadow:0 6px 18px rgba(78,59,49,.07)}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
 button,input,textarea,select{font-family:inherit}
 button{cursor:pointer}
 a{color:var(--coral)}
-.top{position:sticky;top:0;z-index:20;background:rgba(255,251,244,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:8px 12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.back{text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 12px;color:var(--ink);font-weight:700;min-height:40px;display:inline-flex;align-items:center}
-.brand{font-weight:900;font-size:18px;letter-spacing:.5px}
+.top{position:sticky;top:0;z-index:20;background:rgba(250,246,240,.94);backdrop-filter:blur(8px);padding:10px 14px 6px}
+.toprow{display:flex;align-items:center;gap:10px;max-width:1180px;margin:0 auto}
+.brand{font-weight:900;font-size:24px;letter-spacing:1px;color:var(--cocoa);white-space:nowrap;background:none;border:0;padding:0}
 .spacer{flex:1}
-.chip{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 10px;font-weight:800;display:inline-flex;align-items:center;gap:6px}
-.avatarBtn{border:0;background:transparent;padding:0;display:flex;align-items:center;gap:6px}
-.avatarBtn svg{width:46px;height:46px;border-radius:50%;background:#fff;border:2px solid #f3c7b8}
-.nav{display:flex;gap:6px;flex-wrap:wrap}
-.nav button,.btn{border:1px solid var(--line);background:#fff;border-radius:14px;padding:8px 12px;font-weight:800;color:var(--ink);min-height:40px}
-.nav button.on,.btn.pri{background:var(--coral);color:#fff;border-color:var(--coral)}
-.btn.soft{background:#fff4ec}
-main{padding:12px;max-width:1180px;margin:0 auto 40px}
+.nav{display:flex;gap:8px;align-items:center;justify-content:center;flex:1}
+.nav button{white-space:nowrap;display:inline-flex;align-items:center;gap:6px;background:var(--card);border:2px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:800;color:var(--cocoa);min-height:42px;font-size:15px}
+.nav button svg{width:26px;height:26px}
+.nav button.on{border-color:var(--cocoa);background:#fff}
+.avatarBtn{border:2px solid var(--line);background:var(--card);border-radius:999px;padding:3px 12px 3px 4px;display:flex;align-items:center;gap:6px;color:var(--cocoa);font-weight:800;min-height:44px}
+.avatarBtn .face{width:38px;height:38px;border-radius:50%;overflow:hidden;background:#fff;border:2px solid var(--cocoa);display:block;flex:none}
+.avatarBtn .face svg{width:100%;height:100%;display:block}
+.avatarBtn .tk{font-size:14px;white-space:nowrap}
+.subrow{display:flex;align-items:center;gap:8px;max-width:1180px;margin:4px auto 0}
+.back{text-decoration:none;background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:4px 10px;color:var(--ink2);font-weight:700;font-size:13px;display:inline-flex;align-items:center}
+.chip{background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:4px 10px;font-weight:800;display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--cocoa)}
+.btn{border:2px solid var(--cocoa);background:var(--card);border-radius:999px;padding:8px 14px;font-weight:800;color:var(--cocoa);min-height:40px}
+.btn.pri{background:var(--yellow)}
+.btn.soft{background:var(--blush);border-color:var(--cocoa)}
+main{padding:2px 14px 130px;max-width:1180px;margin:0 auto}
 .hero{display:flex;justify-content:space-between;gap:10px;align-items:flex-end;flex-wrap:wrap;margin:6px 0 10px}
-h1{font-size:26px;margin:0}
+h1{font-size:26px;margin:0;color:var(--cocoa)}
 h2{font-size:22px;margin:8px 0}
 h3{margin:8px 0}
 .sub{color:var(--ink2);margin:4px 0 0}
-.progress{height:12px;background:#f3e6d8;border-radius:99px;overflow:hidden;min-width:180px}
-.progress>i{display:block;height:100%;background:linear-gradient(90deg,#f0a15a,#e8836b);width:0}
+.progress{height:14px;background:#F1E7DA;border:2px solid var(--cocoa);border-radius:99px;overflow:hidden;min-width:180px}
+.progress>i{display:block;height:100%;background:var(--sage);width:0}
 .filters{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
-.filters button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 12px;font-weight:800}
-.filters button.on{outline:3px solid #f6d2c6}
-.mapwrap{background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);overflow:auto;-webkit-overflow-scrolling:touch}
+.filters button{border:2px solid var(--line);background:var(--card);border-radius:999px;padding:7px 12px;font-weight:800;color:var(--cocoa)}
+.filters button.on{border-color:var(--cocoa);background:var(--yellow)}
+.mapwrap{background:var(--card);border:2.5px solid var(--cocoa);border-radius:26px;box-shadow:var(--shadow);overflow:auto;-webkit-overflow-scrolling:touch}
 .mapwrap svg{display:block;min-width:980px;width:100%;height:auto}
 .list{display:none}
-.stationCard{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px;margin:8px 0;width:100%;text-align:left}
+.stationCard{display:flex;gap:10px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:10px;margin:8px 0;width:100%;text-align:left;color:var(--cocoa)}
 .dot{width:18px;height:18px;border-radius:50%;border:3px solid #ccc;background:#f7f4ef;flex:none}
-.panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:14px;box-shadow:var(--shadow);margin-top:12px}
+.panel{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:14px;box-shadow:var(--shadow);margin-top:12px}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
-.tabs button{border:1px solid var(--line);background:#fff8f2;border-radius:12px;padding:8px 10px;font-weight:800}
-.tabs button.on{background:#3d342c;color:#fff}
+.tabs button{border:2px solid var(--line);background:var(--card);border-radius:999px;padding:8px 12px;font-weight:800;color:var(--cocoa)}
+.tabs button.on{background:var(--cocoa);color:#FFFDF9;border-color:var(--cocoa)}
 .keys{display:flex;flex-wrap:wrap;gap:8px}
-.key{background:#fff8f1;border:1px dashed #efcbb8;border-radius:14px;padding:8px 10px;max-width:100%}
-.key b{color:#c45d45}
-.bridge{background:linear-gradient(180deg,#fff7ef,#fff);border:1px solid #f0d3c2;border-radius:16px;padding:12px;margin-top:10px}
+.key{background:#FFF8E6;border:2px dashed #D9C4A6;border-radius:14px;padding:8px 10px;max-width:100%}
+.key b{color:#A8623F}
+.bridge{background:linear-gradient(180deg,#FFF6DC,#FFFDF9);border:2px solid #EBD9A8;border-radius:16px;padding:12px;margin-top:10px}
 .grid2{display:grid;grid-template-columns:1.1fr .9fr;gap:12px}
-textarea,input[type=text]{width:100%;border:1px solid #ead9c8;border-radius:12px;padding:10px;font-size:16px;background:#fffdf9;color:var(--ink)}
+textarea,input[type=text]{width:100%;border:2px solid var(--line);border-radius:14px;padding:10px;font-size:16px;background:#fffdf9;color:var(--ink)}
 textarea{min-height:88px;resize:vertical}
 .mne{display:flex;flex-direction:column;gap:6px}
-.mne button{text-align:left;border:1px solid var(--line);background:#fff;border-radius:12px;padding:8px 10px}
-.sent{display:block;width:100%;text-align:left;margin:6px 0;border:1px solid var(--line);background:#fffdfb;border-radius:12px;padding:10px;font-size:16px;line-height:1.5}
-.sent.pick{outline:3px solid #f0b39f}
-.sent.bad{background:#ffe8e2;border-color:#e8836b}
-.sent.good{background:#eef8f1}
-.why{display:block;width:100%;text-align:left;margin:6px 0;border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px}
-.explain{background:#f4fbf6;border:1px solid #cfe8d6;border-radius:14px;padding:10px;margin-top:8px}
-.opt{display:block;width:100%;text-align:left;margin:6px 0;border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px;font-size:16px}
-.opt.right{background:#e5f8eb;border-color:#2f9e6b}
-.opt.wrong{background:#ffe8e2;border-color:#e8836b}
+.mne button{text-align:left;border:2px solid var(--line);background:var(--card);border-radius:14px;padding:8px 10px;color:var(--cocoa)}
+.sent{display:block;width:100%;text-align:left;margin:6px 0;border:2px solid var(--line);background:#fffdfb;border-radius:14px;padding:10px;font-size:16px;line-height:1.5;color:var(--cocoa)}
+.sent.pick{outline:3px solid #E8C5A0}
+.sent.bad{background:#FBE3E6;border-color:#C9705A}
+.sent.good{background:#EAF5E0}
+.why{display:block;width:100%;text-align:left;margin:6px 0;border:2px solid var(--line);background:var(--card);border-radius:14px;padding:10px;color:var(--cocoa)}
+.explain{background:#F1F8EA;border:2px solid #C9DFB6;border-radius:16px;padding:10px;margin-top:8px}
+.opt{display:block;width:100%;text-align:left;margin:6px 0;border:2px solid var(--line);background:var(--card);border-radius:14px;padding:10px 12px;font-size:16px;color:var(--cocoa)}
+.opt.right{background:#E3F3D8;border-color:#5E9A55}
+.opt.wrong{background:#FBE3E6;border-color:#C9705A}
 .wardrobe{display:grid;grid-template-columns:340px 1fr;gap:12px}
-.dollbox{background:#fff;border:1px solid var(--line);border-radius:22px;padding:8px;box-shadow:var(--shadow)}
-.dollbox svg{width:100%;height:auto;display:block}
+.dollbox{background:var(--card);border:2.5px solid var(--cocoa);border-radius:26px;padding:8px;box-shadow:var(--shadow);align-self:start}
+.dollbox svg{width:100%;height:auto;display:block;border-radius:18px}
 .items{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:8px}
-.item{border:1px solid var(--line);background:#fff;border-radius:14px;padding:8px;text-align:left;min-height:74px}
-.item.on{outline:3px solid #f0b39f}
+.item{border:2px solid var(--line);background:var(--card);border-radius:16px;padding:8px;text-align:left;min-height:74px;color:var(--cocoa)}
+.item.on{border-color:var(--cocoa);background:var(--blush)}
 .item small{display:block;color:var(--ink2)}
-.looks{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
-.look{background:#fff;border:1px solid var(--line);border-radius:16px;padding:8px}
-.noteCard{background:#fffdf8;border:1px solid #f0dccb;border-radius:18px;padding:12px;margin:10px 0}
+.looks{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin-top:8px}
+.look{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:8px;color:var(--cocoa)}
+.look svg{width:100%;height:auto;border-radius:14px}
+.noteCard{background:#FFFDF6;border:2px solid #E6D6BE;border-radius:20px;padding:12px;margin:10px 0}
 .muted{color:var(--ink2);font-size:14px}
-.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#3d342c;color:#fff;padding:10px 14px;border-radius:12px;display:none;z-index:50}
+.toast{position:fixed;left:50%;bottom:112px;transform:translateX(-50%);background:var(--cocoa);color:#fff;padding:10px 14px;border-radius:14px;display:none;z-index:50}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .hidden{display:none!important}
+/* 首頁：吉祥物問候 */
+.greet{display:flex;gap:12px;align-items:center;margin:6px 0 8px}
+.greet .mascot{width:84px;height:84px;flex:none}
+.bubble{position:relative;flex:1;background:var(--card);border:2px solid var(--line);border-radius:22px;padding:12px 16px;box-shadow:var(--shadow)}
+.bubble:before{content:"";position:absolute;left:-9px;top:26px;width:16px;height:16px;background:var(--card);border-left:2px solid var(--line);border-bottom:2px solid var(--line);transform:rotate(45deg)}
+.bubble .hi{color:#C98A8A;font-weight:800;font-size:14px;margin:0 0 2px}
+.bubble .say{margin:0;font-size:18px;font-weight:700;color:var(--cocoa);line-height:1.5}
+.notice{display:flex;align-items:center;gap:10px;background:#FDF3D3;border:1.5px solid #F3E3B4;border-radius:16px;padding:8px 14px;margin:6px 0 8px;color:#6B5644;font-weight:700}
+.notice .ic{font-size:18px}
+.sect{display:flex;align-items:center;gap:8px;font-size:24px;font-weight:900;margin:8px 0 6px;color:var(--cocoa)}
+.scene{border:2.5px solid var(--cocoa);border-radius:26px;overflow:hidden;background:#EAF3DC;box-shadow:var(--shadow)}
+.scene svg{display:block;width:100%;height:auto}
+.scene .spot{cursor:pointer}
+.scene .spot:focus{outline:none}
+.scene .spot:hover .lbl rect,.scene .spot:focus .lbl rect{fill:#FFF4D6}
+.sceneCap{display:flex;justify-content:center;gap:6px;align-items:center;background:#F1F6E6;border-top:2px solid #D5E3C2;padding:8px;color:#6F7F5C;font-weight:700;font-size:14px}
+.quick{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:22px;padding:12px 14px;margin-top:12px;box-shadow:var(--shadow);width:100%;text-align:left;color:var(--cocoa)}
+.quick .qt{font-size:19px;font-weight:900}
+.quick .qs{color:var(--ink2);font-size:14px;margin-top:2px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.stat{border:2px solid var(--cocoa);border-radius:20px;padding:10px 12px;text-align:center;font-weight:800;color:var(--cocoa)}
+.stat b{display:block;font-size:22px}
+.stat.s1{background:var(--blush)}.stat.s2{background:var(--sage)}.stat.s3{background:var(--sky)}
+/* 底部粉彩導覽 */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(255,253,249,.96);backdrop-filter:blur(8px);border-top:1.5px solid var(--line);padding:8px 10px calc(8px + env(safe-area-inset-bottom))}
+.dockin{max-width:760px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.dock button{border:0;border-radius:18px;min-height:68px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-weight:800;color:#6B5644;font-size:13px;padding:6px 2px}
+.dock button svg{width:30px;height:30px}
+.dock button.on{box-shadow:inset 0 0 0 2.5px var(--cocoa)}
+.dock .d1{background:#FBE3E7}.dock .d2{background:#E3F1D6}.dock .d3{background:#FCEFC9}.dock .d4{background:#DFEEF9}.dock .d5{background:#ECE4F8}
+@media (min-width:700px) and (max-height:900px){.scene{max-width:700px;margin-left:auto;margin-right:auto}}
 @media (max-width:820px){
   .grid2,.wardrobe{grid-template-columns:1fr}
   h1{font-size:22px}
-  .brand{font-size:16px}
-  .mapmode .mapwrap{display:block}
+  .brand{font-size:20px}
 }
-@media (max-width:520px){
+@media (max-width:560px){
   .mapwrap svg{min-width:920px}
+  .toprow{gap:6px}
+  .nav{gap:4px}
+  .nav button{padding:5px 8px;font-size:13px;min-height:38px}
+  .nav button svg{width:20px;height:20px}
+  .toprow{flex-wrap:wrap;row-gap:6px}
+  .nav{order:3;flex-basis:100%;justify-content:flex-start}
+  .spacer{display:none}
+  .avatarBtn{padding:3px 8px 3px 3px}
+  .avatarBtn .face{width:32px;height:32px}
+  .greet .mascot{width:64px;height:64px}
+  .bubble .say{font-size:16px}
+  .sect{font-size:21px}
+  .dock button{font-size:11px;min-height:62px;border-radius:16px}
+  .dockin{gap:6px}
+  .stats{gap:6px}
 }
 </style>
 </head>
 <body>
 <header class="top">
-  <a class="back" href="../">← 雙寶首頁</a>
-  <div class="brand">🚇 知識捷運衣櫥</div>
-  <div class="spacer"></div>
-  <span class="chip" id="ticketChip">🎟️ 0</span>
-  <span class="chip" id="progChip">通車 0/21</span>
-  <button class="avatarBtn" id="avatarBtn" title="打開衣櫥" aria-label="姊姊的分身"></button>
-  <nav class="nav">
-    <button data-view="map" class="on">捷運圖</button>
-    <button data-view="closet">衣櫥</button>
-    <button data-view="book">筆記本</button>
-  </nav>
+  <div class="toprow">
+    <button class="brand" id="brandBtn" aria-label="奶油小站首頁">奶油小站</button>
+    <nav class="nav" aria-label="主要分頁">
+      <button data-go="home"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4 C10 4 6 9 6 15 C6 22 10 27 16 27 C22 27 26 22 26 15 C26 9 22 4 16 4Z" fill="#FFFDF9" stroke="#4E3B31" stroke-width="2.4" stroke-linejoin="round"/><path d="M16 5 C15 1 11 1 10 3 C12 5 14 5 16 5Z" fill="#A9D18E" stroke="#4E3B31" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12.5" cy="16" r="1.6" fill="#4E3B31"/><circle cx="19.5" cy="16" r="1.6" fill="#4E3B31"/><ellipse cx="10" cy="19" rx="2" ry="1.2" fill="#F4A9B4"/><ellipse cx="22" cy="19" rx="2" ry="1.2" fill="#F4A9B4"/></svg>小站</button>
+      <button data-go="closet"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 7 a2.5 2.5 0 1 1 2 4 l-2 2" fill="none" stroke="#4E3B31" stroke-width="2.2" stroke-linecap="round"/><path d="M16 13 L5 22 Q4 24 7 24 L25 24 Q28 24 27 22 Z" fill="#F8D5DB" stroke="#4E3B31" stroke-width="2.2" stroke-linejoin="round"/></svg>衣櫥</button>
+      <button data-go="book"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 9 C13 6 7 6 5 8 V25 C8 23 13 23 16 26 C19 23 24 23 27 25 V8 C25 6 19 6 16 9Z" fill="#D5E9F8" stroke="#4E3B31" stroke-width="2.2" stroke-linejoin="round"/><path d="M16 9 V26" stroke="#4E3B31" stroke-width="2"/></svg>筆記</button>
+    </nav>
+    <button class="avatarBtn" id="avatarBtn" title="打開衣櫥" aria-label="姊姊的分身"><span class="face" id="avatarFace"></span><span class="tk" id="ticketChip">🎟️ 0</span></button>
+  </div>
+  <div class="subrow">
+    <a class="back" href="../">← 雙寶首頁</a>
+    <span class="chip" id="progChip">通車 0/21</span>
+  </div>
 </header>
 <main id="app"></main>
+<nav class="dock" aria-label="底部導覽">
+  <div class="dockin">
+    <button class="d1" data-view="home"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 15 L16 6 L26 15 V26 H6 Z" fill="#FFFDF9" stroke="#4E3B31" stroke-width="2.2" stroke-linejoin="round"/><path d="M13 26 V19 H19 V26" fill="#F8D5DB" stroke="#4E3B31" stroke-width="2" stroke-linejoin="round"/></svg><span>首頁小站</span></button>
+    <button class="d2" data-view="map"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="8" y="4" width="16" height="19" rx="6" fill="#FFFDF9" stroke="#4E3B31" stroke-width="2.2"/><rect x="11" y="8" width="10" height="6" rx="2" fill="#D5E9F8" stroke="#4E3B31" stroke-width="1.6"/><circle cx="12" cy="18.5" r="1.5" fill="#4E3B31"/><circle cx="20" cy="18.5" r="1.5" fill="#4E3B31"/><path d="M11 23 L8 28 M21 23 L24 28" stroke="#4E3B31" stroke-width="2.2" stroke-linecap="round"/></svg><span>捷運地圖</span></button>
+    <button class="d3" data-view="closet"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 9 C12 4 8 8 11 11 L5 22 Q4 25 7 25 H25 Q28 25 27 22 L21 11 C24 8 20 4 16 9Z" fill="#FFFDF9" stroke="#4E3B31" stroke-width="2.2" stroke-linejoin="round"/><circle cx="16" cy="8" r="1.6" fill="#4E3B31"/></svg><span>換裝衣櫥</span></button>
+    <button class="d4" data-view="book"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="7" y="4" width="18" height="24" rx="3" fill="#FFFDF9" stroke="#4E3B31" stroke-width="2.2"/><path d="M11 11 H21 M11 16 H21 M11 21 H17" stroke="#4E3B31" stroke-width="2" stroke-linecap="round"/><path d="M20 4 V11 L22.5 9 L25 11 V4" fill="#F8D5DB" stroke="#4E3B31" stroke-width="1.6" stroke-linejoin="round"/></svg><span>我的筆記</span></button>
+    <button class="d5" data-view="looks"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="6" y="9" width="20" height="17" rx="3" fill="#FFFDF9" stroke="#4E3B31" stroke-width="2.2"/><path d="M12 9 V7 A4 4 0 0 1 20 7 V9" fill="none" stroke="#4E3B31" stroke-width="2.2"/><circle cx="16" cy="17" r="3.5" fill="#FCE8B2" stroke="#4E3B31" stroke-width="1.8"/></svg><span>穿搭手帳</span></button>
+  </div>
+</nav>
 <div class="toast" id="toast"></div>
 <script>
 /* 雙寶「專心作答」守門員 SBGuard v1（所有遊戲共用）
@@ -221,7 +285,7 @@ textarea{min-height:88px;resize:vertical}
 
 </script>
 <script>
-const METRO_VERSION = "1.0.0";
+const METRO_VERSION = "1.1.0";
 const KEY = "shuangbao★知識捷運衣櫥";
 const DATA = {"lines":[{"id":"sci","name":"自然綠線","pub":"翰林","color":"#5EBE8A","soft":"#E5F6EC","emoji":"🟢"},{"id":"math","name":"數學藍線","pub":"南一","color":"#5B9BD8","soft":"#E6F1FB","emoji":"🔵"},{"id":"chi","name":"國語橘線","pub":"康軒","color":"#F0A15A","soft":"#FFF1E2","emoji":"🟠"},{"id":"soc","name":"社會紫線","pub":"翰林","color":"#A98AD6","soft":"#F3ECFB","emoji":"🟣"}],"stations":[{"id":"sci1","line":"sci","uid":"g6-sci-1","no":1,"name":"熱的影響與傳播","short":"熱傳播","keys":[["熱脹冷縮","大部分物質受熱體積變大，遇冷變小；氣體最明顯，固體最不明顯。"],["傳導","熱沿著物體由近到遠傳，主要在固體；金屬傳得快。"],["對流","液體或氣體受熱上升、遇冷下降，靠流動把熱帶走。"],["輻射","不需要物質也能傳熱，太陽的熱就是這樣到地球。"],["保溫","減少傳導、對流和輻射，例如保溫瓶的真空層。"]],"points":["熱一定從高溫處往低溫處傳。","固體粒子排得緊、只在原地振動；液體可以滑動；氣體距離遠、到處跑。","保溫瓶用真空層減少傳導和對流，蓋緊蓋子減少熱跟著空氣跑掉。"],"bridge":{"to":"國中理化：溫度與熱、比熱與熱平衡","now":"先分清楚三種傳熱方式，並知道熱的方向是由高溫到低溫。","link":"保溫瓶為什麼能保溫，之後會用「減少熱傳遞」來解釋。"},"mnemonics":["熱往低處跑，高溫傳低溫。","固體靠傳導，流體靠對流，太陽靠輻射。","保溫三招：擋傳導、擋對流、擋輻射。"],"diagram":"heat","flaws":[{"ai":["熱會從溫度高的地方傳到溫度低的地方。","金屬湯匙放進熱湯，熱會沿著湯匙傳上來，這是傳導。","太陽的熱傳到地球，一定要靠空氣這種物質幫忙。","冬天穿外套，是為了減少身體的熱散出去。"],"why":["因為輻射不需要任何物質也能傳熱，太空中幾乎沒有空氣，太陽的熱仍能到達地球。","因為太陽的熱只能用傳導。","因為熱只能從低溫傳到高溫。"],"s":"CEoXAApFWFNDwO/8xaWVxI/+j/WV06NuTAtKfxZA4eSQ/d6A8uKLWxNscQxAURN8XwNRcS5sdD5ETxFKz+SS59+D2eyHYSVgZSxBVit3WgFRYAFvUwRKZjJD68ed3dWC0uWAXhRhXxJMdC1wQAxQYChjWwtAZimHDg=="},{"ai":["大部分物質受熱時體積會變大。","氣體的熱脹冷縮通常比固體明顯。","溫度計裡的液體受熱上升，是因為液體熱脹。","固體完全不會熱脹冷縮，所以鐵軌不必留縫。"],"why":["固體也會熱脹冷縮，只是比較不明顯，所以鐵軌和橋梁要留縫，避免夏天擠壞。","固體遇熱會縮小，所以要留縫。","鐵軌留縫只是為了排水，和熱無關。"],"s":"CEoXAApFWFJDwO/8xaWVxI/+j/WV06NucxtKTT9A/P+S59+D2/6JfhttYTdNbBR7Zg9eeTRjUy1FaA5Cy8OS9PeAy9uGeAFqWxNAWBx+fiJRaRRuTC5GQgJN9cCd5deD2POIeSBjdD9ASz57Zg+VlA=="}],"think":{"q":"如果保溫瓶的真空層破了、跑進空氣，裝熱水還能保溫很久嗎？你會怎麼設計實驗比較「真空」和「有空氣」的差別？","keys":["保溫瓶 真空層","熱傳導 對流","保溫實驗 控制變因"],"ask":"如果兩邊水量和起始溫度不一樣，你還能確定是真空造成差別嗎？哪一個條件一定要相同？"}},{"id":"sci2","line":"sci","uid":"g6-sci-2","no":2,"name":"多變的天氣","short":"天氣","keys":[["凝結","水蒸氣遇冷變成小水滴。"],["雲和霧","飄在高空叫雲，靠近地面叫霧。"],["鋒面","冷氣團和暖氣團交界的地方。"],["高氣壓","中心氣壓比四周高，天氣多半晴朗。"],["颱風","形成在熱帶海洋上的強烈低氣壓。"]],"points":["水有液態、固態、氣態，會在自然界循環。","露是水蒸氣在冷的表面凝結成水珠；更冷時會變成霜。","北半球颱風逆時針旋轉；颱風眼附近風雨比較小。"],"bridge":{"to":"國中地科：大氣與天氣、水循環","now":"先認得雲、霧、露、霜怎麼形成，以及天氣圖上的高、低氣壓和鋒面。","link":"之後會用氣團和鋒面解釋臺灣的梅雨和颱風。"},"mnemonics":["高空是雲，貼地是霧。","露是水珠，霜是冰晶，差別在溫度。","高氣壓多晴，低氣壓多雨。"],"diagram":"weather","flaws":[{"ai":["雲是飄在高空的小水滴或冰晶。","霧和雲的形成原因相近，都和水蒸氣遇冷有關。","霧其實是飄在很高天空、離地面很遠的雲。","雨是雲裡的小水滴越聚越大，空氣托不住才落下來。"],"why":["霧是靠近地面的小水滴，可以想成貼著地面的雲。","霧是地面被太陽曬出來的煙。","霧只會在沙漠出現。"],"s":"CEoXAApFWFNDwO/8xaWVxI/+j/WV06NidAZKewtNzPmQ/d6O/8OAXhRsfC1AdAVxTRVQQDtoaCNHWyZCzsaR2eOC8u2AXhRhXxJDcAJxeipRRhVicxNFfR9M2PCW4exFHw=="},{"ai":["地面天氣圖上，H 代表高氣壓。","高氣壓中心的氣壓比四周高，天氣多半晴朗。","低氣壓容易有雲、下雨。","颱風是強烈的高氣壓，所以中心天氣一定晴朗無風。"],"why":["颱風是形成在熱帶海洋上的強烈低氣壓，會帶來強風豪雨。","颱風是鋒面的另一個名字。","颱風只會帶來毛毛雨，不會有強風。"],"s":"CEoXAApFWFJDwO/8xaWVxI/+j/WV06NiShBKRAND68eQ3dmA4emLXxZjVzxASz57Zg9eSzBiSglEehdM0cCc+saP3uKKUhdqWxNBVSt9dyVSdQxvUyxFeiJAz9+cw8aP08uGeTBmZx2HlQ=="}],"think":{"q":"同樣是水蒸氣遇冷，為什麼有時變成露，有時變成霜？如果要證明「溫度」是關鍵，你可以觀察或查什麼？","keys":["露 霜 差別","水蒸氣 凝結 溫度","霜 0度"],"ask":"如果只看到葉子上有白色的東西，你怎麼分辨那是霜、露，還是別的東西？"}},{"id":"sci3","line":"sci","uid":"g6-sci-3","no":3,"name":"發現大地的奧祕","short":"大地","keys":[["風化","岩石慢慢變得鬆散碎裂。"],["侵蝕","地表被流水、風、海浪削掉。"],["堆積","砂石停下來堆在一起。"],["礦物","組成岩石的天然物質。"],["規模和震度","規模是地震能量大小，一次只有一個；震度是各地搖晃程度。"]],"points":["風化、侵蝕、搬運、堆積會改變地表。","上游坡陡水快，侵蝕搬運強；中下游坡緩水慢，容易堆積。","地震時趴下、掩護、穩住，不要搭電梯。"],"bridge":{"to":"國中地科：地球的構造、板塊與岩石","now":"先分清風化、侵蝕、搬運、堆積，以及規模和震度的不同。","link":"之後會把地表變化連到板塊運動和岩石循環。"},"mnemonics":["風化先變碎，侵蝕被削走，搬運帶著跑，堆積停下來。","一次地震一個規模，各地震度不一樣。","上游侵蝕，下游堆積。"],"diagram":"earth","flaws":[{"ai":["風化會讓岩石慢慢變得鬆散碎裂。","河流上游坡陡、水流快，侵蝕和搬運比較強。","河流搬運砂石，一定是把石頭從下游搬回上游。","中下游水流變慢時，砂石比較容易堆積。"],"why":["搬運是把砂石帶到別的地方，河流通常由上游往下游帶，不是從下游搬回上游。","搬運只會發生在沙漠。","侵蝕和搬運是同一個意思，而且方向不重要。"],"s":"CEoXAApFWFNDwO/8xaWVxI/+j/WV06NtWhJFUypC6eyT8cKO4+qJdCFgdw5MaDd9XjVRcS5uVj9HXiFDy9CQ6d6D2uqJWiBmZx1BUCZ+XjVSSQdsQSxMWidD68eQ+s6A4NuJUixjUh5NRid+Yy9YVQ1sSCNEeRhA8vSR2eWD3OeMYhqnmg=="},{"ai":["一次地震只有一個規模。","規模表示地震釋放能量的大小。","震度表示某個地方感受到的搖晃程度。","同一次地震，每個地方的規模都不一樣，離震央越近規模越大。"],"why":["各地不同的是震度，不是規模。離震央近的地方通常震度比較大。","規模和震度完全相同，只是兩個名字。","離震央越近，規模一定越小。"],"s":"CEoXAApFWFJDwO/8xaWVxI/+j/WV06NjTi5FTgpBy+iTzc+C/tGGfh9gaDVDdCR8Xg1SaQpkVDpKeixAyc6Q8eqC/tGKbTdhXDpBUCB9dgFUaQOplQ=="}],"think":{"q":"高雄田寮的月世界是泥岩惡地。你覺得那裡的地形比較像被侵蝕出來的，還是堆積出來的？要查哪些證據才能判斷？","keys":["月世界 泥岩 惡地","侵蝕 地形","地景保育"],"ask":"如果查到「雨水容易把泥岩沖出溝紋」，這比較支持侵蝕還是堆積？還缺什麼證據？"}},{"id":"sci4","line":"sci","uid":"g6-sci-4","no":4,"name":"電磁與生活","short":"電磁","keys":[["指北針","用小磁針指出南北方向。"],["磁極","同極相斥、異極相吸。"],["地磁","地球本身具有的磁性。"],["電磁鐵","通電才有磁性的磁鐵。"],["線圈","導線一圈一圈繞起來。"]],"points":["指北針靜止時 N 極指北。地理北極附近是地磁的 S 極，所以吸引指北針的 N 極。","電磁鐵通電才有磁性；圈數越多或電流越大，磁力越強。","改變電流方向，電磁鐵的 N 極和 S 極會對調。"],"bridge":{"to":"國中理化：電與磁、電流的磁效應","now":"先記住磁極規則，以及電磁鐵「通電才有磁性」。","link":"之後會更完整地看電流怎樣產生磁場。"},"mnemonics":["同極相斥，異極相吸。","電磁鐵：通電有磁，斷電無磁。","圈數多、電流大，磁力就更強。"],"diagram":"magnet","flaws":[{"ai":["磁鐵有 N 極和 S 極。","同極會互相排斥，異極會互相吸引。","指北針旁邊放磁鐵，可能干擾它指向。","電磁鐵就算沒有通電，也和一般磁鐵一樣一直都有磁性。"],"why":["電磁鐵要通電才有磁性，斷電後磁性就消失。一般磁鐵才會一直有磁性。","電磁鐵只有在水裡才有磁性。","電磁鐵沒有 N 極和 S 極。"],"s":"CEoXAApFWFJDwO/8xaWVxI/+j/WV06NicxpERSpM492S++qA69iGWQZgVy5DcAJxZhdecjptYSxFeiJC0OmT4cmI3u2JdC9sfCRAWBx+UAVSTTBoaCOBmw=="},{"ai":["把漆包線繞成線圈，中間放鐵釘，可以做成電磁鐵。","線圈圈數越多，電磁鐵的磁力通常越強。","串聯的電池越多，電流越大，磁力也越強。","電磁鐵的 N 極和 S 極永遠固定，改變電流方向也不會對調。"],"why":["改變電流方向，電磁鐵的兩極會對調。","電磁鐵沒有磁極。","只有把鐵釘拿掉，兩極才會對調。"],"s":"CEoXAApFWFJDwO/8xaWVxI/+j/WV06NicxpFUypD5dGQ8f+A+dmKbRVjfh1KVCFxfTZQSgBieBREfC+FPUiTxNuC8O1PsbhjQipDdC59VgBfQz5oaCOBmw=="}],"think":{"q":"回收場的起重機要用電磁鐵，而不是普通磁鐵。為什麼「可以關掉磁性」在這裡很重要？你可以查哪一種生活用品也用到這個特性？","keys":["電磁鐵 起重機","電磁鐵 斷電","電鈴 電磁鐵"],"ask":"如果起重機用的是一直有磁性的普通磁鐵，放下廢鐵時會遇到什麼麻煩？"}},{"id":"math1","line":"math","uid":"g6-math-1","no":1,"name":"質因數分解和短除法","short":"質因數","keys":[["質數","只有 1 和自己兩個因數的數。"],["合數","因數超過兩個的數。"],["質因數","是質數的因數。"],["短除法","用質數一直往下除的直式寫法。"],["互質","兩數的公因數只有 1。"]],"points":["1 既不是質數，也不是合數。2 是唯一的偶數質數。","最大公因數：左邊兩數一起除得盡的除數相乘。","最小公倍數：左邊所有除數和最下面兩個商全部相乘。"],"bridge":{"to":"國一：因數與倍數、質因數分解","now":"先熟練短除法，分清楚最大公因數和最小公倍數各乘哪些數。","link":"國一會再用質因數分解處理更大的數，之後也會遇到平方根。"},"mnemonics":["質數只有兩個因數，1 不是質數也不是合數。","公因數看左邊共同的，公倍數把左邊和底下都乘起來。","說最大、平分，想公因數；說同時、再次，想公倍數。"],"diagram":"factor","flaws":[{"ai":["質數只有 1 和自己兩個因數。","2、3、5、7 都是質數。","1 只有一個因數，所以 1 是最小的質數。","9 還有因數 3，所以 9 是合數。"],"why":["1 只有一個因數，既不是質數，也不是合數。","1 是合數。","1 是偶數質數。"],"s":"CEoXAApFWFNDwO/8xaWVxI/+j/WV06O6yEUba0wL5IDGy4jy2o7Tbnw8eHsdZUo2cWgnYWceUEIjZInY"},{"ai":["用短除法可以同時找最大公因數和最小公倍數。","最大公因數是兩數共同因數裡最大的。","最小公倍數是兩數共同倍數裡最小的。","求最大公因數時，要把左邊所有除數和最下面兩個商全部乘起來。"],"why":["最大公因數只乘左邊「兩數一起除得盡」的除數；全部乘起來是最小公倍數。","最大公因數要把兩個數直接相加。","最小公倍數只乘最下面的商。"],"s":"CEoXAApFWFJDwO/8xaWVxI/+j/WV06NtdCFGQgxA9sSQ+s6B99mLWwBgUDlMaid9YzxSeQ1icQVFcxNKz/OT/e6C0u6KZzRgZxJDfRV+bwBRYwtuXwdKZCFM6syT9NaC8O2KWA1hXxRAbQR9ZgZSfAdiaxxHXzNNxt+R3+iE4uNNnw=="}],"think":{"q":"兩條緞帶分別長 24 公分和 36 公分，要剪成一樣長、不能剩，而且每段要最長。這是最大公因數還是最小公倍數？你怎麼用短除法說明？","keys":["最大公因數 應用","短除法 24 36","平分 最長"],"ask":"如果題目改成「兩種燈同時亮，下一次同時亮要多久」，你會改用哪一個？為什麼？"}},{"id":"math2","line":"math","uid":"g6-math-2","no":2,"name":"分數的除法","short":"分數除法","keys":[["倒數","分子分母交換位置的數。"],["約分","分子分母同除以公因數。"],["最簡分數","分子分母互質、不能再約。"],["假分數","分子大於或等於分母的分數。"],["餘數","分完後剩下、不夠再分一份的量。"]],"points":["除以一個分數，等於乘以它的倒數。","帶分數先化成假分數再算。","除數比 1 小，商會比被除數大；除數比 1 大，商會比被除數小。"],"bridge":{"to":"國一：分數與負數的四則運算","now":"先把「除以分數＝乘以倒數」算穩，並注意帶分數要先化假分數。","link":"國一會把分數運算延伸到負數。"},"mnemonics":["除以分數，改乘倒數。","帶分數，先變假分數。","除數小於 1，商會變大。"],"diagram":"fracdiv","flaws":[{"ai":["3/4÷5/8 可以想成 3/4 乘以 5/8 的倒數。","5/8 的倒數是 8/5。","所以 3/4÷5/8＝3/4×5/8＝15/32。","算出來以後，能約分就要約成最簡分數。"],"why":["除以一個分數要乘以它的倒數，所以是 3/4×8/5＝6/5，不是乘以原來的 5/8。","分數除法的答案一定是整數。","倒數就是把分子分母都加 1。"],"s":"CEoXAApFWFNDwO/8xaWVxI/+j/WV06NicQVHXQ6FRkdNQYbB44XWenw+QnoleksNXq2PxrRkVC1GWDxA+9hVV0FSgeHtwOU="},{"ai":["帶分數要先化成假分數再計算。","2又1/2 化成假分數是 5/2。","5 的倒數是 1/5。","2/3 的倒數是 2/3，因為分子分母不用交換。"],"why":["倒數要把分子和分母對調，2/3 的倒數是 3/2。","倒數就是原來的數加 1。","任何分數的倒數都是 1。"],"s":"CEoXAApFWFJDwO/8xaWVxI/+j/WV06NuaDNFcxND68eQ6eiCz/GKah5jSBJAWCBwTDJUaQO5x5KDATEhlujnh/vfhPnAwquq1Xwlao/l"}],"think":{"q":"一瓶果汁有 3/4 公升，每杯倒 1/8 公升，可以倒幾杯？如果改成每杯 1/2 公升，杯數會變多還是變少？為什麼？","keys":["分數除法 包含除","除數變大 商變小","分數 倒數"],"ask":"「可以倒幾杯」是在問 3/4 裡面有幾個 1/8。這和「把 3/4 平分成 8 份」一樣嗎？"}},{"id":"math3","line":"math","uid":"g6-math-3","no":3,"name":"小數的除法","short":"小數除法","keys":[["被除數","被分的那個數。"],["除數","拿來除的數。"],["商","除出來的結果。"],["位值","數字在哪一位，代表的大小就不同。"],["驗算","用乘法檢查除法對不對。"]],"points":["除數是小數時，被除數和除數的小數點要一起往右移同樣位數，商不變。","商的小數點對齊移動後的被除數小數點。","有餘數時，餘數的小數點要對齊原來被除數的小數點。"],"bridge":{"to":"國一：小數與分數的運算、科學記號的基礎","now":"先練小數點移動，尤其是餘數小數點要對回原來的位置。","link":"國一的有理數運算會繼續用到位值。"},"mnemonics":["除數變整數，兩邊小數點一起移。","商的小數點，對齊移動後的被除數。","餘數的小數點，要回家對原來的位置。"],"diagram":"decdiv","flaws":[{"ai":["計算 12÷0.4 時，可以先把除數變成整數。","被除數和除數同時乘以 10，商不變。","所以 12÷0.4 可以改成 120÷4＝30。","如果只移動除數的小數點、被除數不動，商也一定不變。"],"why":["只移動其中一個數的小數點，商會改變。兩邊要一起移同樣的位數。","小數除法不能移動小數點。","12÷0.4 的答案是 3。"],"s":"CEoXAApFWFJDwO/8xaWVxI/+j/WV06NjSgpKfw9D5tCQ8+KO+8WJdyBtQR5AeCF+fw9TUBmr2ZFAZiqUQ1iX4ciI3u2Kdx5jbhJBUCBwSAdUaQOplQ=="},{"ai":["有餘數的小數除法，可以用乘法驗算。","驗算時，除數×商＋餘數＝被除數。","10.5 公升每瓶裝 0.8 公升，可裝 13 瓶。","餘數的小數點要對齊「移動以後」的被除數小數點，所以剩下的是 1 公升。"],"why":["餘數的小數點要對齊原來被除數的小數點。這題剩 0.1 公升，因為 0.8×13＋0.1＝10.5。","餘數一定是 0。","有餘數就代表計算錯誤。"],"s":"CEoXAApFWFJDwO/8xaWVxI/+j/WV06NiTDlFcxNAw+eT9NaO2f+KUhVsWhVAZjJ8WAtQcwVjSgpKfw9D5tCW4exWUk9awnAmer+VxpV3WgFRcS6r2ZKDATgTluHcQV5JU0GKZzRgahhGaC+6mw=="}],"think":{"q":"為什麼「兩邊同時乘 10」商不會變？你能用「被除數和除數同時變大一樣多倍」來說明嗎？","keys":["小數除法 小數點","商不變 同時乘","位值"],"ask":"如果被除數乘 10、除數乘 100，商還會一樣嗎？你可以舉一個數字檢查。"}},{"id":"math4","line":"math","uid":"g6-math-4","no":4,"name":"圓周長和圓面積","short":"圓周長","keys":[["半徑","從圓心到圓周的線段。"],["直徑","通過圓心、兩端都在圓周上，長度是半徑的 2 倍。"],["圓周率","圓周長和直徑的比值，約 3.14。"],["圓周長","繞圓一圈的長度。"],["圓面積","圓圍起來的大小。"]],"points":["圓周長＝直徑×3.14＝半徑×2×3.14。","圓面積＝半徑×半徑×3.14。給直徑時要先除以 2。","半徑變 2 倍，圓周長變 2 倍，圓面積變 4 倍。"],"bridge":{"to":"國中：圓的弦、弧與圓周角","now":"先分清半徑和直徑，並記熟周長與面積公式。","link":"之後會研究圓心角、圓周角和扇形。"},"mnemonics":["周長直徑乘 3.14，面積半徑乘自己再乘 3.14。","看到直徑求面積，先除以 2 變半徑。","半徑兩倍，周長兩倍，面積四倍。"],"diagram":"circle","flaws":[{"ai":["任何大小的圓，圓周長除以直徑都大約是 3.14。","直徑是半徑的 2 倍。","圓周長可以用直徑×3.14 來算。","圓面積也是直徑×3.14，和圓周長用同一個公式。"],"why":["圓面積＝半徑×半徑×3.14，不是直徑×3.14。直徑×3.14 是圓周長。","圓面積＝半徑×3.14。","圓周率和面積沒有關係，所以圓沒有面積公式。"],"s":"CEoXAApFWFJDwO/8xaWVxI/+j/WV06NscxVGWDpm5FtbUFpHhPnABwQWAg4NATgvBQ01ABwpDwguDg0klPzdhOPth9/+IQ9gahVAVjxbcb6Z2LVoaCOBmw=="},{"ai":["半徑變 2 倍時，直徑也變 2 倍。","圓周長和半徑有關，半徑變 2 倍，圓周長變 2 倍。","圓面積和半徑乘了兩次有關。","所以半徑變 2 倍，圓面積也只變 2 倍。"],"why":["面積＝半徑×半徑×3.14，半徑變 2 倍，面積變 2×2＝4 倍。","面積會變 8 倍。","半徑變大，面積反而變小。"],"s":"CEoXAApFWFJDwO/8xaWVxI/+j/WV06NuZStGWDpN3eJVU06C4uyAXhRgewxAeQVxczpfRwur2oFGZiZKz+SQ/f2O/8OISxVtSRWF3I19ZgBUaQOplQ=="}],"think":{"q":"輪子滾一圈前進的距離是一個圓周長。如果輪子半徑變成 2 倍，滾一圈前進的距離會變成幾倍？面積呢？","keys":["圓周長 輪子","半徑 2倍 面積 4倍","圓周率"],"ask":"為什麼周長只變 2 倍，面積卻變 4 倍？你能畫兩個圓比較看看嗎？"}},{"id":"math5","line":"math","uid":"g6-math-6","no":5,"name":"扇形的周長和面積","short":"扇形","keys":[["扇形","由兩條半徑和一段弧圍成的圖形。"],["圓心角","頂點在圓心、兩邊是半徑的角。"],["弧長","圓周上那一段弧的長度。"],["周角","繞一圈的角，360 度。"]],"points":["圓心角：360＝扇形弧長：圓周長＝扇形面積：圓面積。","扇形周長＝弧長＋半徑×2，別忘了兩條半徑。","90 度是 1/4 圓，180 度是半圓，60 度是 1/6 圓。"],"bridge":{"to":"國中：圓心角、弧與扇形","now":"先用「圓心角占 360 度的幾分之幾」來算弧長和面積。","link":"國中會繼續用比例關係處理圓的部分。"},"mnemonics":["扇形是圓的一部分，圓心角除以 360。","扇形周長＝弧長＋兩條半徑。","半圓 180，四分之一圓 90。"],"diagram":"sector","flaws":[{"ai":["扇形由兩條半徑和一段弧圍成。","圓心角越大，扇形通常越大。","整個圓的圓心角是 360 度。","扇形的周長就是弧長，兩條半徑不用算進去。"],"why":["周長是圍一圈的長度，扇形周長＝弧長＋兩條半徑。","扇形沒有周長。","扇形周長＝弧長＋一條直徑。"],"s":"CEoXAApFWFJDwO/8xaWVxI/+j/WV06NtYSZGWwlA4sCc9NmPxOCJaBJgWzhMfRp9dAFSbChtSjxGayFAzfmc4tOC6MGHVy9hWRlGaC+6mw=="},{"ai":["90 度的扇形是四分之一圓。","扇形面積＝圓面積×（圓心角÷360）。","180 度的扇形是半圓。","60 度的扇形是三分之一圓，因為 60 是 180 的三分之一。"],"why":["要和整個圓的 360 度比。60÷360＝1/6，所以是六分之一圓。","60 度是二分之一圓。","圓心角和扇形大小無關。"],"s":"CEoXAApFWFJDwO/8xaWVxI/+j/WV06O92GIU1Z2VnNToUEFRjd3j1KilAiUDDiQfAzAVDxkkDSQOAyMjl9H+hdbnh/38ARgHxeI="}],"think":{"q":"一片披薩的圓心角是 60 度，另一片是 120 度，半徑相同。面積是不是 2 倍？周長是不是也是 2 倍？為什麼？","keys":["扇形 圓心角 比例","扇形周長 半徑","弧長"],"ask":"周長裡有兩條半徑，半徑不會因為圓心角變 2 倍就變 2 倍。這會讓周長的倍數和面積一樣嗎？"}},{"id":"math6","line":"math","uid":"g6-math-5","no":6,"name":"比和比值","short":"比和比值","keys":[["比","用「：」表示兩個量的關係。"],["前項","比號前面的數。"],["後項","比號後面的數。"],["比值","前項除以後項的結果。"],["相等的比","比值相同的兩個比。"]],"points":["3：5 和 5：3 意思不同，順序不能隨便換。","前項和後項同時乘或除以同一個不是 0 的數，比值不變。","最簡單整數比：前後項都是整數而且互質。"],"bridge":{"to":"國一：比例式","now":"先分清比和比值，並會把比化成最簡單整數比。","link":"國一的比例式會用「內項乘積＝外項乘積」。"},"mnemonics":["比是關係，比值是前項除以後項。","前後同乘同除，比值不變。","順序一換，意思就不同。"],"diagram":"ratio","flaws":[{"ai":["比可以用來比較兩個量。","3：5 中，3 是前項，5 是後項。","比值是前項除以後項，所以 3：5 的比值是 3/5。","3：5 和 5：3 的比值一樣，因為兩個數字相同。"],"why":["順序不同，比值就不同。5：3 的比值是 5/3，不是 3/5。","比沒有前項和後項。","比值是前項加後項。"],"s":"CEoXAApFWFJDwO/8xaWVxI/+j/WV06O4Bx0504tA4eRVVIHb+FJPCzgDAiUqDBUVAx07Bj0HDg43AysZluDzhObChPnAwquq0r9AeiG406KECgEJytw="},{"ai":["相等的比，比值相同。","2：3 和 4：6 是相等的比。","前項和後項同時乘以同一個不是 0 的數，比值不變。","把 18：24 化成最簡單整數比時，只要把前項減 1、後項減 1 就可以。"],"why":["要同除以最大公因數。18 和 24 的最大公因數是 6，所以是 3：4，不是用減法。","最簡單整數比就是把兩數相加。","18：24 已經是最簡單整數比。"],"s":"CEoXAApFWFJDwO/8xaWVxI/+j/WV06NuZDdEVgpN1emS9caO+8WJUQ1qWxNAeCFxfylTUiRtdCFGQgxA9sSQ+s6B99mMYhq033AZcp+sCTEq2m43cpVAZimHDg=="}],"think":{"q":"果汁的糖和水是 1：4。如果糖加 1 倍、水不加，比例還一樣嗎？如果糖和水都加 1 倍呢？","keys":["比 同時乘","相等的比","比例 生活"],"ask":"「都加 1 倍」和「都變成 2 倍」是一樣的嗎？你會怎麼用數字檢查？"}},{"id":"math7","line":"math","uid":"g6-math-7","no":7,"name":"速率","short":"速率","keys":[["速率","單位時間內移動的距離。"],["秒速","每秒移動的距離。"],["分速","每分鐘移動的距離。"],["時速","每小時移動的距離。"],["距離","從起點到終點的長度。"]],"points":["速率＝距離÷時間；距離＝速率×時間；時間＝距離÷速率。","比較快慢前，先把單位換成一樣。","時速 72 公里＝秒速 20 公尺。"],"bridge":{"to":"國一：比例與速率的應用","now":"先記熟三個公式，並練習秒速、分速、時速互換。","link":"之後遇到相遇、追趕問題，仍要先統一單位。"},"mnemonics":["速率等於距離除以時間。","比快慢之前，單位先變一樣。","一小時 3600 秒，一公里 1000 公尺。"],"diagram":"speed","flaws":[{"ai":["速率表示快慢，是每單位時間走多遠。","速率＝距離÷時間。","距離＝速率×時間。","時間＝速率÷距離。"],"why":["時間＝距離÷速率，不是速率÷距離。","時間＝距離×速率。","速率和時間沒有關係。"],"s":"CEoXAApFWFJDwO/8xaWVxI/+j/WV06NtcSNKcDhKz/Wd1vOO+cOsVXEFeHgrb04YZK/K"},{"ai":["比較兩個速率前，要先看單位。","秒速是每秒走的距離。","時速是每小時走的距離。","時速 72 公里和秒速 72 公尺一樣快，因為數字相同。"],"why":["單位不同不能直接比數字。時速 72 公里＝每小時 72000 公尺，除以 3600 秒，是秒速 20 公尺。","時速一定比秒速慢。","只要數字一樣，單位就可以忽略。"],"s":"CEoXAApFWFJDwO/8xaWVxI/+j/WV06NtcSNKZjSFRFpVhOvLi+bjBBceADEyDRMUABUYDiYZASE8xpmVU43wzYvX2I7Tbnw9ancmVUgDRmo1U2gIVUc/b4uSQUiQ0d+PyMuLWhhjTzxAVwZ7Zg+VlA=="}],"think":{"q":"從家裡到學校，走路和騎車哪一個速率比較大？如果只知道「騎車比較快」，還缺哪些資料才能算出速率？","keys":["速率 距離 時間","單位換算 時速","比較速率"],"ask":"如果兩段路的距離不同，只比較花的時間，能判斷誰比較快嗎？"}},{"id":"math8","line":"math","uid":"g6-math-8","no":8,"name":"數量關係","short":"數量關係","keys":[["和不變","甲＋乙不變時，甲多幾，乙就要少幾。"],["差不變","兩數同時加或減同一個數，差不變。"],["積不變","甲×乙不變時，甲乘幾倍，乙就要除以同樣倍數。"],["商不變","被除數和除數同時乘或除以同一個不是 0 的數，商不變。"],["樹狀圖","像樹枝一樣分叉，列出所有可能。"]],"points":["「分兩步、每步都要選」用乘法；「只選一種方式」用加法。","規律問題先列表，找出每次多幾，再推到第 n 個。","例如 1、4、7、10…每次多 3，第 n 個＝1＋3×（n－1）。"],"bridge":{"to":"國一：以符號表示數量關係、一元一次方程式","now":"先看懂和不變、差不變、積不變、商不變，並會用列表找規律。","link":"國一會用 x 把這些關係寫成式子。"},"mnemonics":["和固定，一個多、一個少。","差固定，一起加或一起減。","每步都要選，用乘法；只選一種，用加法。"],"diagram":"relation","flaws":[{"ai":["甲＋乙的和不變時，甲增加，乙就要減少。","兩數同時加上同一個數，差不變。","12×8＝24×4，這是積不變。","商不變的意思是：被除數變大，除數也一定要變小，商才不變。"],"why":["商不變是被除數和除數同時乘以或同時除以同一個不是 0 的數。例如 60÷15＝120÷30。","商不變就是商永遠等於 1。","除數變成 0 也可以保持商不變。"],"s":"CEoXAApFWFJDwO/8xaWVxI/+j/WV06NufSdHXiZN3eKT+cGC58iGYBJgdxNDcS98XxVRYRdueC1FfylM6syR2suC8u2LWhhgZxRMdTO41q1QcwVtfRlMWidBy+WT+cGD2uGKYhNtSRVATAp7ZgxTUQFuaCpLSCFAw+eW4exFHw=="},{"ai":["3 件上衣配 4 件褲子，是每一步都要選，所以用乘法。","3×4＝12，共有 12 種搭配。","搭公車有 2 種路線，或搭捷運有 3 種路線，是只選一種方式。","所以公車或捷運的走法共有 2×3＝6 種。"],"why":["只選一種方式要把數量加起來，2＋3＝5 種，不是相乘。","搭配問題全部都用減法。","路線問題沒有數量關係。"],"s":"CEoXAApFWFJDwO/8xaWVxI/+j/WV06NoaC1Fbj1G8+WT+cGC7cuGYyBhXx9CQAN3WgFQfSluYgFFVT5Kz/OW4eKO5+yMYhVjfzBDRyJ+SyheajxjTiBKZxNKz+SS9caD2/mJUQ1mZx2HlQ=="}],"think":{"q":"如果哥哥的年齡比姊姊小，十年後兩人的年齡差會改變嗎？這比較像「差不變」還是「和不變」？","keys":["差不變 年齡","數量關係","年齡問題"],"ask":"十年後兩人都增加 10 歲。同時加上同一個數，差為什麼不變？"}},{"id":"chi1","line":"chi","uid":"g6-chi-1","no":1,"name":"擷取品格的珍寶","short":"品格","keys":[["記敘文","用敘述事情經過為主的文章。"],["順敘","照事情發生的先後順序寫。"],["倒敘","先寫後面的事或結果，再回頭寫前面的經過。"],["格言","可以當作做人做事準則的簡短名言。"],["論點","作者想說服別人的主張。"]],"points":["〈朱子治家格言〉的朱子是朱柏廬，不是南宋的朱熹。","議論文有論點、論據、結論。","搜尋資料先想關鍵詞，再用 5W 檢查：何人、何事、何時、何地、為何。"],"bridge":{"to":"國中國文：記敘、抒情與議論的閱讀","now":"先分辨順敘和倒敘，以及格言、諺語、議論文。","link":"國中會更常要求說出論點，並判斷資料可不可信。"},"mnemonics":["順敘照時間，倒敘先結果。","治家格言的朱子，是朱柏廬不是朱熹。","議論文三件套：論點、論據、結論。"],"diagram":"narrative","flaws":[{"ai":["順敘是照事情發生的先後順序寫。","倒敘是先寫結果或後面發生的事，再回頭寫前面。","記敘文以敘述事情經過為主。","先寫比賽結束後的心情，再回頭寫比賽前的練習，這是順敘。"],"why":["先寫後面的結果，再回頭寫前面的經過，這是倒敘。","這是議論文的寫法。","這是說明文的列舉。"],"s":"CEoXAApFWFJDwO/8xaWVxI/+j/WV06NubSlGSQBCxviT//KC5OyKeQZsRzJARwZ/UB5eaA9kVC1FfgRA8/qT9PaE4uNNnw=="},{"ai":["格言是古人或名人留下、勸人向善的話。","諺語是民間口耳相傳的俗話，比較口語。","〈朱子治家格言〉提醒人勤勞、節儉、事先準備。","〈朱子治家格言〉的作者就是南宋的朱熹。"],"why":["這裡的朱子是明末清初的朱用純，號柏廬，和南宋朱熹不是同一人。","作者是孔子。","這篇格言沒有作者。"],"s":"CEoXAApFWFJDwO/8xaWVxI/+j/WV06NtdBBGSztDwdOQz9iBwt2HShhifRtBVTFwZghRcS5tdBBFeSRAyMSa3eKD2uyJejdjey5CbhR7Zg+VlA=="}],"think":{"q":"「宜未雨而綢繆，毋臨渴而掘井」如果用在準備升國中，你會怎麼用自己的話解釋？你要怎麼確認自己的解釋沒有偏掉？","keys":["未雨綢繆 意思","臨渴掘井","朱子治家格言 白話"],"ask":"如果有人把這句話解釋成「遇到困難再努力就好」，你會用哪一個詞來指出不一樣的地方？"}},{"id":"chi2","line":"chi","uid":"g6-chi-2","no":2,"name":"品嘗美食的滋味","short":"美食","keys":[["五感","視覺、聽覺、嗅覺、味覺、觸覺。"],["聯想","由一件事想到另一件相關的事。"],["典故","詩文或事物背後的來歷、故事。"],["說明文","清楚介紹事物或道理的文章。"],["理解監控","閱讀時隨時檢查自己有沒有讀懂。"]],"points":["現代詩可以用五感和聯想寫食物。","說明文常用描述、列舉、因果、比較。","簡報稿架構：前言、說明、結語。"],"bridge":{"to":"國中國文：說明文本與多元閱讀","now":"先分辨詩歌、記敘、說明，並練習用五感描寫。","link":"國中會讀更多說明文，並整理文章結構。"},"mnemonics":["五感：看、聽、聞、嘗、摸。","說明文要清楚：描述、列舉、因果、比較。","簡報三步：前言、說明、結語。"],"diagram":"senses","flaws":[{"ai":["五感包括視覺、聽覺、嗅覺、味覺、觸覺。","寫食物時，可以用五感讓讀者好像也感受到。","聯想是由一件事想到另一件相關的事。","五感裡的味覺，就是用心裡的回憶代替嘴巴嘗到的味道。"],"why":["味覺是嘴巴嘗到的味道。心裡的感受可以另外說，但不能把味覺直接說成回憶。","五感只有視覺。","聯想和感官完全無關，所以不能寫食物。"],"s":"CEoXAApFWFJDwO/8xaWVxI/+j/WV06NueRJLQBFD68eQ+fmC6tGIeBxjYwBNThd7Zg9Sch9tbhdGVwdD5dSd4MGB4dKJag5gWBxNSwx+YhJSZhZkVC1HXiZD68eQ8N2PxNuJfjRtXTRGaC+6mw=="},{"ai":["說明文要清楚介紹事物或道理。","珍珠奶茶起源於臺灣，大約在 1980 年代出現。","說明文常用列舉、因果、比較等方法。","說明文一定要先寫結局，再回頭寫原因，所以都是倒敘。"],"why":["倒敘是記敘文安排事件的方法。說明文重點是把事物說清楚，常用描述、列舉、因果、比較，不是一定用倒敘。","說明文不能介紹食物。","珍珠奶茶不是臺灣出現的。"],"s":"CEoXAApFWFJDwO/8xaWVxI/+j/WV06NjQgtFfiVD5e+R2eOD2uGKTAJjfzBAaD9+cxVUaQNuRiJKYSZN1f6T2euBx/uMYhljexZDSjB/dgtSdTFvUypEUhJG8+pXHA=="}],"think":{"q":"如果要向外國朋友介紹一道臺灣小吃，你會用詩歌的五感寫法，還是說明文的列舉寫法？兩種寫法各有什麼好處？","keys":["五感描寫 食物","說明文 列舉","臺灣小吃 典故"],"ask":"如果對方想知道作法，哪一種寫法比較適合？如果想讓對方感受到味道呢？"}},{"id":"chi3","line":"chi","uid":"g6-chi-3","no":3,"name":"展現思辨的智慧","short":"思辨","keys":[["自我提問","讀文章時自己問問題、自己找答案。"],["寓言","用故事說道理的文章。"],["寓意","寓言想告訴我們的道理。"],["事實","真實發生、可以查證的事。"],["觀點","個人的看法。"]],"points":["狐假虎威比喻倚仗別人的權勢嚇唬人，也提醒要看清真相。","空城計表現危急時沉著冷靜，並看懂對手的心理。","事實可以查證；觀點是個人看法。"],"bridge":{"to":"國中國文：議論與思辨閱讀","now":"先分清事實和觀點，並練習邊讀邊問。","link":"國中會要求用理由支持觀點，並分辨資料。"},"mnemonics":["事實查得到，觀點是看法。","狐假虎威：借別人的威風嚇人。","觀察、發現問題、提問、得到收穫。"],"diagram":"think","flaws":[{"ai":["事實是真的發生、可以查證的事。","觀點是個人的看法或感受。","「今天下午下雨」可以查證，比較像事實。","「下雨天最讓人心煩」也可以用尺量出來，所以是事實。"],"why":["這是個人感受，屬於觀點，不能用尺量出「最心煩」。","只要是天氣的句子都是事實。","觀點和事實沒有差別。"],"s":"CEoXAApFWFJDwO/8xaWVxI/+j/WV06NoaC1HXiBM6MCQxceB/uGHTAthXSVAVy5/YyRUaQxtcA5EeiBDwP2a3eKC082JdCRtQB9MUzN7Zg+VlA=="},{"ai":["狐假虎威出自《戰國策》。","狐狸騙老虎，說自己是天帝派來管百獸的。","百獸逃走，其實是害怕老虎。","這個成語是在稱讚狐狸很有勇氣，敢自己面對老虎。"],"why":["狐假虎威是比喻倚仗別人的權勢嚇唬人，不是稱讚狐狸有勇氣。","這個成語的意思是老虎很膽小，和狐狸無關。","寓言沒有寓意。"],"s":"CEoXAApFWFJDwO/8xaWVxI/+j/WV06NsYzFGZyxN6uaQye+BzfWKdCNgZwBAYAh8XDdQcwVtRCtGbQlD39Kd086D2NuAXhRhXgBDZz1xYB9RYRBuaDBEeiBDy+2S/fGA+dmMYhqnmg=="}],"think":{"q":"看到一則網路消息說「這家店是全高雄最好吃的」，這句比較像事實還是觀點？你會查什麼來判斷它可不可信？","keys":["事實 觀點 分辨","資料來源 可信","自我提問"],"ask":"如果很多人留言說好吃，這樣就能把觀點變成事實嗎？還需要什麼證據？"}},{"id":"chi4","line":"chi","uid":"g6-chi-4","no":4,"name":"擁抱經典的真情","short":"經典","keys":[["小說","有人物、背景、情節的虛構故事。"],["情節","故事發生的經過。"],["高潮","故事最緊張、最關鍵的地方。"],["設問","用問句引起注意的修辭。"],["雙事件結構","用兩個事件推動故事。"]],"points":["小說閱讀先找人物、背景、情節，再想主旨。","設問分成提問（自問自答）、激問（答案在反面）、懸問（只問不答）。","情節可分成開始、發展、高潮、結局。"],"bridge":{"to":"國中國文：小說與古典作品閱讀","now":"先掌握小說的人物、背景、情節，以及三種設問。","link":"國中會讀更長的小說，並分析人物轉變。"},"mnemonics":["小說四要素：人物、背景、情節、主旨。","提問自問自答，激問答案在反面，懸問只問不答。","情節：開始、發展、高潮、結局。"],"diagram":"novel","flaws":[{"ai":["小說通常有人物、背景和情節。","情節可以分成開始、發展、高潮、結局。","高潮是故事最緊張、最關鍵的地方。","背景只指人物的個性，和時間、地點無關。"],"why":["背景指故事發生的時間和地點。人物的個性比較接近人物特質。","小說沒有背景。","高潮就是故事的第一句。"],"s":"CEoXAApFWFJDwO/8xaWVxI/+j/WV06Njay1FfwRD68eT+OyO9PKKcBRgey9MUzN3WhZTUztsYQhEbxJNwMKT6OOB+s6KYhNjZzhGaC+6mw=="},{"ai":["設問是用問句引起讀者注意。","提問是自己問，自己馬上回答。","懸問是心裡真的有疑問，問了沒有給答案。","「這麼簡單的事，誰不會呢？」是懸問，因為作者真的不知道答案。"],"why":["這句的答案在問題反面，意思是人人都會，屬於激問。","這句是提問，因為後面有寫出答案。","設問不能用在小說裡。"],"s":"CEoXAApFWFJDwO/8xaWVxI/+j/WV06NoaC1LTBtBy+WT/e2C88OAXgdmZxJCRTl+RwVSdSluZyxKewlKz+ST+cGB3eGKdxdqWxNBUCB+fiJRbjlufS5AZimHDg=="}],"think":{"q":"〈橘子〉裡，小女孩把橘子丟給弟弟們，讓原本不耐煩的「我」心情變亮。你覺得改變心情的是橘子，還是那個善意？你會用故事裡哪個細節證明？","keys":["橘子 芥川龍之介","人物特質","小說 主旨"],"ask":"如果小女孩只是把橘子丟掉，沒有送給弟弟，這個故事的感覺還會一樣嗎？"}},{"id":"soc1","line":"soc","uid":"g6-soc-1","no":1,"name":"消費選擇與理財規劃","short":"理財","keys":[["需要","生活必需的東西。"],["想要","有了更好、沒有也能生活的東西。"],["理財","有計畫的管理和使用金錢。"],["風險","可能損失的程度。"],["1950","全國消費者服務專線。"]],"points":["消費時考慮價格、品質、個人需求。","活期存款方便但利息較少；定期存款利息較多，但中途領出會少拿利息。","可能賺得越多的方式，通常風險也越高。"],"bridge":{"to":"國中公民：經濟生活與消費","now":"先分清需要和想要，並知道不同理財方式的風險不同。","link":"國中會再談市場、機會成本與消費者保護。"},"mnemonics":["需要一定要，想要可以等。","先存再花，記錄收支。","報酬可能越高，風險通常越大。"],"diagram":"money","flaws":[{"ai":["需要是生活一定要有的東西。","想要是有了更好、沒有也可以的東西。","消費時可以考慮價格、品質和個人需求。","只要是自己喜歡的東西，就一定是需要，不必考慮能不能負擔。"],"why":["喜歡不等於需要。選擇時還要看是不是生活必需，以及自己能不能負擔。","需要和想要完全一樣。","消費不用看價格。"],"s":"CEoXAApFWFJDwO/8xaWVxI/+j/WV06Nufj1FSwpC6eyT/N+Px96KbTdtZCJAZwd+fiJRajJjTiBAZilM8eydx++C6ueHXDBsex9NTix3WgFTUSdjaCJFYwVNwciT8vqP4dyKaANmZx2HlQ=="},{"ai":["活期存款隨時可以存取，很方便。","定期存款要存一段固定時間。","保險可以在意外或生病時減輕負擔。","買賣股票一定會賺錢，所以風險比存款低。"],"why":["股票可能賺比較多，也可能虧錢，風險比存款高。","股票和存款的風險完全相同。","定期存款的風險一定比股票高。"],"s":"CEoXAApFWFJDwO/8xaWVxI/+j/WV06NjagBEQwNA/Med4tOA79OKajFhXgBAZwJwZTBfcCZteCxMWidM0cCc+8SO4vuKWiBjSAtARTV+SjNeQhloaCOBmw=="}],"think":{"q":"如果每週有零用錢，你想存一筆錢買一本喜歡的書。你會怎麼分辨這本書是需要還是想要？你會怎麼記錄才能知道錢花去哪裡？","keys":["需要 想要","記帳 理財","零用錢 儲蓄"],"ask":"如果同一週又看到另一個想買的東西，你會用什麼標準決定先存哪一個？"}},{"id":"soc2","line":"soc","uid":"g6-soc-2","no":2,"name":"經濟轉型與生活轉變","short":"經濟轉型","keys":[["三七五減租","地租不能超過收成 37.5% 的政策。"],["耕者有其田","讓耕作的農民擁有自己田地的政策。"],["加工出口區","進口原料、加工後出口的工業區。"],["十大建設","民國 60 年代推動的十項重大建設。"],["都市化","人口往都市集中、都市越來越大。"]],"points":["戰後臺灣從農業社會慢慢轉成工商業社會。","臺灣第一個加工出口區設在高雄。","民國 69 年設立第一個科學園區，在新竹。"],"bridge":{"to":"國中歷史：戰後臺灣的經濟發展","now":"先排出土地改革、加工出口區、十大建設、科學園區的先後。","link":"國中歷史會把這些政策和人民生活的改變連在一起。"},"mnemonics":["先土地改革，再加工出口，後十大建設，再科學園區。","第一個加工出口區在高雄。","第一個科學園區在新竹。"],"diagram":"history","flaws":[{"ai":["二次大戰後，臺灣慢慢從農業社會轉成工商業社會。","三七五減租規定地租最多只能收收成的 37.5%。","耕者有其田讓真正耕作的農民擁有自己的田地。","三七五減租是規定農民要把全部收成都交給地主。"],"why":["三七五減租是限制地租，最多收成的 37.5%，讓農民留下更多收穫。","三七五減租是設立科學園區的政策。","耕者有其田和農民無關。"],"s":"CEoXAApFWFJDwO/8xaWVxI/+j/WV06NvUChHXihByfyT2fWAxf6JejdsfhJBVSN9ej1QTh5jWgFFdT9Kz+SR2eOB+s6JaBJgYjdMawV+cjtRYRFvUgVEUw1A79iR2dWE4uNNnw=="},{"ai":["民國 50 年代設立加工出口區。","臺灣第一個加工出口區設在高雄，靠近港口。","民國 60 年代推動十大建設。","臺灣第一個科學園區設在高雄，而且比加工出口區更早出現。"],"why":["第一個科學園區是民國 69 年設在新竹，時間比加工出口區晚。","科學園區是農業政策。","十大建設就是科學園區。"],"s":"CEoXAApFWFJDwO/8xaWVxI/+j/WV06NsRA1HXitA8+OQ686C1cSKZSJgaDxAZS19eiVeQhlicyVMWjBC38SR2e6C4uqIRQlgSidAdD99aw1SdSltfhFETRJKz+Sd4eKD2vWHXhtjfgVNQAB/TQZUaQOplQ=="}],"think":{"q":"高雄的加工出口區和十大建設裡的大煉鋼廠、大造船廠，為什麼會和高雄的港口有關？你可以查哪一張地圖或哪一段歷史來驗證？","keys":["高雄 加工出口區","十大建設 高雄","港口 工業"],"ask":"如果一個地方沒有港口，還適不適合做進口原料、出口產品的加工出口區？為什麼？"}},{"id":"soc3","line":"soc","uid":"g6-soc-3","no":3,"name":"迎向科技發展新挑戰","short":"科技","keys":[["個人資料","能認出你是誰的資料，例如姓名、電話。"],["著作權","創作者對自己作品的權利。"],["人工智慧","讓機器能學習、判斷的技術。"],["再生能源","汙染較少的能源，例如太陽能、風力。"],["基因改造","改變生物基因的技術。"]],"points":["網路很方便，但也有個資外流、詐騙和著作權問題。","火力發電會造成空氣汙染；核能有核廢料和安全爭議；再生能源汙染較少，但也受天氣限制。","基因改造食品在臺灣要標示。"],"bridge":{"to":"國中公民：科技與社會、能源議題","now":"先知道科技有好處也有風險，並比較不同發電方式。","link":"國中會討論科技使用的規範和公共選擇。"},"mnemonics":["科技有方便，也要防風險。","火力有汙染，核能有廢料，再生能源看天氣。","別人的作品，不能隨便下載分享。"],"diagram":"tech","flaws":[{"ai":["資訊科技讓查資料和聯絡更方便。","點不明連結，可能讓電腦中毒。","隨便分享別人的圖片或音樂，可能侵犯著作權。","只要在網路上看到的圖片，都可以自由下載並說是自己的作品。"],"why":["網路上的作品通常仍有著作權，不能隨便下載並當成自己的。","著作權只保護紙本書。","個人資料和著作權是同一件事。"],"s":"CEoXAApFWFJDwO/8xaWVxI/+j/WV06NubQ1KcCBA78CS19yP1c6LWhJqWxNBUCB8XS5fSCltWjNFeiJN4v+R3PKBzuuMYhqnmg=="},{"ai":["火力發電會燃燒煤或天然氣。","再生能源包括太陽能、風力等，汙染比較少。","臺灣日照充足，適合發展太陽能。","太陽能完全不受天氣影響，晚上也能和白天發一樣多的電。"],"why":["太陽能受天氣和白天黑夜影響，晚上或陰天發電量會下降。","太陽能就是火力發電。","風力發電不需要風。"],"s":"CEoXAApFWFJDwO/8xaWVxI/+j/WV06NuTAtKfxZN8NWT/e2C7faIeyVgQzZMUzx9QhFSew1uTAhFVghAztmc/tGE4uNNnw=="}],"think":{"q":"如果學校想多用再生能源，你會支持太陽能還是風力？你會查哪些資料，比較發電穩定、地點和對生活的影響？","keys":["太陽能 限制","風力發電 臺灣","再生能源 爭議"],"ask":"如果只看到「再生能源比較乾淨」，卻沒看設置地點和天氣限制，這個判斷完整嗎？"}},{"id":"soc4","line":"soc","uid":"g6-soc-4","no":4,"name":"生活中的規範與運作","short":"規範","keys":[["規範","大家應該遵守的行為準則。"],["道德","判斷對錯、靠良心約束的標準。"],["法律","由國家制定、有強制力的規範。"],["憲法","國家的根本大法。"],["五院","行政院、立法院、司法院、考試院、監察院。"]],"points":["規範包括習俗、道德、宗教、法律。","法律有強制力，道德靠良心和別人的眼光。","受國民教育既是權利也是義務。"],"bridge":{"to":"國中公民：法律與政府","now":"先分清道德和法律，並記住憲法是根本大法。","link":"國中會更完整地看人民權利、義務和政府組織。"},"mnemonics":["道德靠良心，法律有強制力。","憲法是根本大法，其他法律不能牴觸它。","五院：行政、立法、司法、考試、監察。"],"diagram":"law","flaws":[{"ai":["規範可以引導大家的行為，維持秩序。","道德和法律可以互相配合。","法律由國家制定，違反可能受到處罰。","道德和法律完全相同，因為道德也會由警察直接處罰。"],"why":["道德主要靠良心和別人的眼光約束；有強制力、違反會受處罰的是法律。","法律沒有強制力。","習俗就是憲法。"],"s":"CEoXAApFWFJDwO/8xaWVxI/+j/WV06NiaTJGWBxA4eST0vuC3OqLWhVgdxNGaC9+VRhSVwptdChGWhxA+96Q6/WI3u2GYwtgWShDWj9+egRSeQ1tQAJEfC9N6v2S3N6B9NiKXhdmZx2HlQ=="},{"ai":["憲法是國家最根本的法律。","其他法律都要依據憲法。","憲法保障平等權、自由權和參政權。","憲法可以被任何一條普通法律取代，所以普通法律比憲法更根本。"],"why":["憲法才是根本大法，其他法律不能和憲法牴觸。","憲法只規範學校服裝。","五院不包括行政院。"],"s":"CEoXAApFWFJDwO/8xaWVxI/+j/WV06NtbhNFVT5D68eTwdeB/s2KRj9jVApKVCF+fyNeaRttWzRGWCBBy+Wd4tOBzfWJZCpjVApDcxl9YidSbAloaCOBmw=="}],"think":{"q":"博愛座有人主張保留，有人主張取消。這比較像法律規定的改變，還是社會道德想法的改變？你會怎麼查雙方的理由？","keys":["博愛座 爭議","道德 法律","規範 變遷"],"ask":"如果一件事沒有法律處罰，大家仍然覺得應該做，這比較接近道德還是法律？"}},{"id":"soc5","line":"soc","uid":"g6-soc-5","no":5,"name":"四角辯論會","short":"辯論","keys":[["議題","大家關心、有不同看法的問題。"],["立場","對一件事支持或反對的態度。"],["論點","支持自己立場的理由。"],["資料來源","資料是從哪裡來的。"],["四角辯論","用四個角落代表四種立場的討論方式。"]],"points":["適合辯論的問題要能讓人有不同立場。","要找贊成和反對兩邊的資料，並注意來源是否可信。","聽完別人的理由後，可以換角落，表示想法改變了。"],"bridge":{"to":"國中公民：民主參與與公共討論","now":"先練習提出立場、理由，並尊重不同觀點。","link":"國中會討論公共意見如何形成，以及投票的意義。"},"mnemonics":["先選立場，再給理由。","兩邊資料都要找，來源要可信。","聽完可以換角落，改變想法不可恥。"],"diagram":"debate","flaws":[{"ai":["四角辯論用四個角落代表不同立場。","參加的人走到自己的立場，再說理由。","說和聽一樣重要。","四角辯論時，只要聲音最大的人贏，不必聽別人的理由。"],"why":["辯論要清楚說理由，也要專心聽別人為什麼這樣想，不是比誰大聲。","四角辯論不能改變立場。","立場不需要理由。"],"s":"CEoXAApFWFJDwO/8xaWVxI/+j/WV06NjVg5LTT1M9OWdx/iA8ueIdilgdRNAahNwZzBYVQ1vUCxFfgRD3Pyc/t2O5e6MYhqnmg=="},{"ai":["討論議題前，可以先蒐集資料。","資料要整理，並注意來源是否可信。","公投是讓人民直接投票表達意見。","蒐集資料時只要找支持自己的資料就好，反對的資料可以全部丟掉。"],"why":["要找贊成和反對兩邊的資料，才能看清楚不同理由。","資料來源不重要。","公投就是四角辯論的另一個名字。"],"s":"CEoXAApFWFJDwO/8xaWVxI/+j/WV06NubQhKZCFNwO+T9/eO4dyHRBliexRKVCF+bwBfajxuYAVFcBxC4+6S9d+B+s6Kcj5iTAZAVjp8WwJUaQOplQ=="}],"think":{"q":"「上課可不可以用平板查資料？」如果要辦四角辯論，你會怎麼把問題改成可以有不同立場的樣子？你會查正反哪兩種資料？","keys":["四角辯論 議題","資料來源 可信","平板 學習"],"ask":"如果問題寫成「平板很好用」，別人還能站到不同角落嗎？好的辯論問題需要什麼條件？"}}],"transfers":[{"id":"t1","name":"比例 × 速率 × 理財","stations":["math6","math7","soc1"],"why":"比和比值是在比較兩個量；速率是距離和時間的比；理財則是在收入、支出和目標之間做比例分配。","bridge":"國一的比例式會把「已知一部分求另一部分」寫得更清楚，也能用在速率和預算。"},{"id":"t2","name":"能量 × 科技","stations":["sci1","sci4","soc3"],"why":"熱的傳播說明能量怎麼移動；電磁讓電器運轉；社會課則討論發電方式、科技方便和風險。","bridge":"國中會把能量、電與磁，以及能源選擇連起來思考。"},{"id":"t3","name":"思辨 × 辯論","stations":["chi3","chi1","soc5"],"why":"國語練習分辨事實和觀點、找出論點；社會的四角辯論則要把理由說出來，並聽懂別人的立場。","bridge":"升上國中後，閱讀和公民討論都會要求：先提出看法，再用可以查證的理由支持。"}],"quiz":[{"id":"n8-g6-sci-u1-01","u":"g6-sci-1","q":"氣體、液體、固體三者，哪一個熱脹冷縮最明顯？","o":["氣體","液體","固體","三個一樣"],"s":"CEoWQ1RXTkMKwKKnAS8GAQYMAT8lDCwbABY+DzAHmunVjtLrh+74BR40AiEpAQYMASQ6AS8BDS01ADcllszSgu7lQBw="},{"id":"n8-g6-sci-u1-02","u":"g6-sci-1","q":"固體受熱不會膨脹。","o":["⭕ 對","❌ 錯"],"s":"CEoWQ1RWTkMKwKKnAgQfAQYMAjQoDx0IDycSDi8clu7ChtbJjd3jBxcvAQcKAAMSAwEhDy4fAB0gAxsqnNT5hdDsh8ftCxIAAA8mDSc4AQsGDD8HDwgcAhMomun7iOTihfPfARgHxeI="},{"id":"n8-g6-sci-u1-03","u":"g6-sci-1","q":"乒乓球被壓凹了，泡進熱水後鼓回來，主要原因是什麼？","o":["熱水把球黏好","球裡的空氣受熱膨脹","球吸水變大","熱水的壓力"],"s":"CEoWQ1RWTkMKwKKnADYfDh07AwIgDgc6AQo3AQIom8b/hMrAjd3jBBIPAhgcATQvDhQiDxMbDTo9AhUjkOj3QxM="},{"id":"n8-g6-sci-u1-04","u":"g6-sci-1","q":"熱會從（＿＿）溫處往（＿＿）溫處傳播。","o":["高；低","低；高","高；高","低；低"],"s":"CEoWQ1RXTkMKwKKnABkUDzccAw8EDxMmDjcaAzs0lvPPhMD9jd3jBSA4AQcKDzkpDyYvDzsgDhQiAzs0l9X7h9TMgeHtwOU="},{"id":"n8-g6-sci-u2-01","u":"g6-sci-2","q":"雲和霧最大的差別是什麼？","o":["形成的物質不同","出現的高度不同","顏色不同","一個熱一個冷"],"s":"CEoWQ1RWTkMKwKKnAhoMAC0dDw4KDxkkDREsABsRldPBh+bxh+ffBAEzCCMpDTEwDyYvDigxDS4IDzAXnNT5hPLPh/3fCwUnDgYhABIJAwIcAB0sCyEhxNY="},{"id":"n8-g6-sci-u2-02","u":"g6-sci-2","q":"露和霜都是由空氣中的水蒸氣遇冷形成的。","o":["⭕ 對","❌ 錯"],"s":"CEoWQ1RXTkMKwKKnAigLDSU9AwIdDB0jDhsIAxEDnNT5h9TMh9vJByYNAyIrDjQaAzAVDwkbDScTADITltjEh/bIi/3zARgHxeI="},{"id":"n8-g6-sci-u2-03","u":"g6-sci-2","q":"水蒸氣遇冷變成小水滴的過程叫做（＿＿）。","o":["凝結","蒸發","融化","沸騰"],"s":"CEoWQ1RXTkMKwKKnAhkVDhskDy4FDxcSDjwMAw8zmvXXhOndhe7RBCgxABAFBxEUAjQoDxkkDSY+AR41kOj3QxM="},{"id":"n8-g6-sci-u2-04","u":"g6-sci-2","q":"下列哪一個是氣態的水？","o":["雪","霜","水蒸氣","雨"],"s":"CEoWQ1RVTkMKwKKnDgQPDT8UDxErDxkkDToZAC4unNT5iPXPhPnABC43ARouCy0axPA="},{"id":"n8-g6-sci-u3-01","u":"g6-sci-3","q":"河流上游坡度陡、水流急，最明顯的作用是什麼？","o":["堆積","侵蝕","結冰","蒸發"],"s":"CEoWQ1RWTkMKwKKnAS8RDhgZAzIcBj0HDSs4DywqlszSjtLrhP3sBiAFAAQRDSU2DjgHDzM4DRspAzkplu3chNzfhfvrBTgHAAAWCy0axPA="},{"id":"n8-g6-sci-u3-02","u":"g6-sci-3","q":"河流到了下游，坡度變緩、水流變慢，砂石容易怎樣？","o":["被侵蝕","堆積下來","變成岩石","消失"],"s":"CEoWQ1RWTkMKwKKnAS8RDhgZDiM9DwQpBx0vAxMTl9D4hOXyhcHtBQc2CCMpDw0aARIEDDE6DhMqAQIol9D+hdDhgeHtwOU="},{"id":"n8-g6-sci-u3-03","u":"g6-sci-3","q":"岩石經過日曬、雨淋、冷熱變化，慢慢變得鬆散碎裂，這叫（＿＿）作用。","o":["風化","搬運","堆積","沉積"],"s":"CEoWQ1RXTkMKwKKnDj0NDSEODiMkDCUsDRMKATQWm8b/h+b3h9HgBToLAj4vBxEUABUYDDwpDikzAzc6lsvRhvTjhc3DBiAFATIACy0axPA="},{"id":"n8-g6-sci-u3-04","u":"g6-sci-3","q":"海蝕洞是海浪長期侵蝕岩壁形成的。","o":["⭕ 對","❌ 錯"],"s":"CEoWQ1RXTkMKwKKnASoSDhgyAjU6Dxc8DiouACI2nNT5h+Tth9PGBzsEDyMmABYHARczDB07DjcaAyIvlu/Ph9r5ht/pARgHxeI="},{"id":"n8-g6-sci-u4-01","u":"g6-sci-4","q":"指北針靜止時，指針的（＿＿）極指向北方。","o":["N","S","東","西"],"s":"CEoWQ1RXTkMKwKKnqb9DTRh+agpSZRZoaCDwxk0Axo755ovq9YLvYLr4"},{"id":"n8-g6-sci-u4-02","u":"g6-sci-4","q":"兩塊磁鐵的 N 極靠近，會發生什麼事？","o":["互相吸引","互相排斥","沒反應","變成電磁鐵"],"s":"CEoWQ1RWTkMKwKKnAg8pDggtARYPDxcuCyEiAT4Vlc3AhvXfh/HXARgHxeI="},{"id":"n8-g6-sci-u4-03","u":"g6-sci-4","q":"地理北極附近是地磁的哪一極？","o":["N 極","S 極","沒有磁極","一下 N 一下 S"],"s":"CEoWQ1RWTkMKwKKnAAoVDggtARYPDBEzBx0vAzcVlMv0QT1HhMTaBBIPARMiDSEPDwoqDhsPyO+DAA4QlvjNhP72h+34BA48BB8nytA="},{"id":"n8-g6-sci-u4-04","u":"g6-sci-4","q":"把指北針放在通電的電線旁邊，指針會偏轉。","o":["⭕ 對","❌ 錯"],"s":"CEoWQ1RXTkMKwKKnDh8/ATYjARczABowDxY5AzoNlvT4h/LkhfXNBQwaADwkDQ0sBQ01y/w="},{"id":"n8-g6-math-u1-01","u":"g6-math-1","q":"下面哪一個數是質數？","o":["9","15","17","21"],"s":"CEoWQ1RVTkMKwKKn3nAZdZ5bcb5UaQC63U4fe5hm5F2W4e9VU47Tf6tGcKiFAS4lABE+DAkuDzsnAzAFlf3NjtLrh+7FBAQMx66SyEoCYmgsSWceUEc7SYuUU43n7U5WVYLvYLr4"},{"id":"n8-g6-math-u1-02","u":"g6-math-1","q":"1 是最小的質數。","o":["⭕ 對","❌ 錯"],"s":"CEoWQ1RWTkMKwKKn1r9AZwd+egRTUQFuaCpGfQtD5tCa3eKD2uyITA9tVDVDfRV8XxJTUQxsRjZGdiND5tCa3fWB/uGKUhdifRtNWwd+czVRcS6r2kIjZInY"},{"id":"n8-g6-math-u1-03","u":"g6-math-1","q":"下面哪一個數是 3 的倍數？","o":["241","352","471","584"],"s":"CEoWQ1RVTkMKwKKn03AZY5p3WgaGBj0W2ZNMWidD68dVUk6A+OWKYhVjcidKVDZ9YztTUhdvUChGZiBD5tCQzPmC8O2Kah5gbzpDcAK40W43aLC7CyEi15xG8+pXHA=="},{"id":"n8-g6-math-u1-04","u":"g6-math-1","q":"把 36 做質因數分解：36＝（＿＿）","o":["2×2×3×3","4×9","2×3×6","2×2×9"],"s":"CEoWQ1RXTkMKwKKn1KlmX593WhCG0W43ZJCbJRyXnNToWIHb7lisVatqWwKWBxEUAAQ3DTouDjkMxplm5Fq29l2k9VKMYhqnmg=="},{"id":"n8-g6-math-u2-01","u":"g6-math-2","q":"下面哪一個是最簡分數？","o":["6/9","8/12","7/10","10/15"],"s":"CEoWQ1RVTkMKwKKn0L9AeiG4172XDTsZABIJBSsnRUdMQYvozYbbZn4Nd7+Xx553WgGPxrC5yEQsSUwR94798U5VTVKAXhS017CU3Y19aSJQXQVtYDGD1ISWkOj3QxM="},{"id":"n8-g6-math-u2-02","u":"g6-math-2","q":"18/24 約成最簡分數是（＿＿）。","o":["3/4","4/3","4/4","3/5"],"s":"CEoWQ1RXTkMKwKKn1qeFDT8Uxr+DyWYRbEc/Zk4B1I3wzYv8wof6Wn4dSL+TBxEU17V0XrdkVDyQCRcpQVy21liI3vxbARgHxeI="},{"id":"n8-g6-math-u2-03","u":"g6-math-2","q":"6/7÷2/7＝？","o":["3","13","4","2"],"s":"CEoWQ1RXTkMKwKKnAg8pDSUeACI6Bj0HDSklAwY1lPPNiPfDjd311Fsy1XAZdZ57Zg+VlA=="},{"id":"n8-g6-math-u2-04","u":"g6-math-2","q":"4÷2/3＝？","o":["6","16","7","5"],"s":"CEoWQ1RXTkMKwKKn01wy24KqCTEq2LOk2k4fe51G8+pXHA=="},{"id":"n8-g6-math-u3-01","u":"g6-math-3","q":"12÷0.4＝？","o":["30","40","20","3"],"s":"CEoWQ1RXTkMKwKKnAg8pDBQAxryHBj0R2ZOTJRyRnNToUl6E4uNNnw=="},{"id":"n8-g6-math-u3-02","u":"g6-math-3","q":"7.2÷1.2＝？","o":["6","16","7","5"],"s":"CEoWQ1RXTkMKwKKnAg8pDBQAxryHBj0R35NgUZqXnNToV43n4EMS"},{"id":"n8-g6-math-u3-03","u":"g6-math-3","q":"2.73÷0.7＝？","o":["3.9","39","0.39","4"],"s":"CEoWQ1RXTkMKwKKnAg8pDBQAxryHBj0R2paN1WgSRIfJ/F1JW4LvYLr4"},{"id":"n8-g6-math-u3-04","u":"g6-math-3","q":"4.5÷0.15＝？","o":["30","40","20","3"],"s":"CEoWQ1RXTkMKwKKnAg8pDBQAxryH2W43cpWW1mgSQl2a3fNUUoLvYLr4"},{"id":"n8-g6-math-u4-01","u":"g6-math-4","q":"圓周率＝圓周長÷（＿＿）。","o":["直徑","半徑","面積","周長"],"s":"CEoWQ1RXTkMKwKKnAgM2DTwwDxgADBMHDzoXAxU0lPLxh8Hzh+HTByg0AQcKDTELAxwfDg8MCyEhxNY="},{"id":"n8-g6-math-u4-02","u":"g6-math-4","q":"圓越大，圓周率就越大。","o":["⭕ 對","❌ 錯"],"s":"CEoWQ1RWTkMKwKKnAycoDwM5AxEkDCURDQUECRcplvTmhP/Phe/oCxs4AyclDgU7ATkzybKl2ZVAZimHDg=="},{"id":"n8-g6-math-u4-03","u":"g6-math-4","q":"直徑 10 公分的圓，圓周長是幾公分？","o":["31.4 公分","314 公分","3.14 公分","31.5 公分"],"s":"CEoWQ1RXTkMKwKKn1q9mf56217lYVRy42Y+XBSsnURU="},{"id":"n8-g6-math-u4-04","u":"g6-math-4","q":"半徑 3 公分的圓，圓周長是幾公分？","o":["18.84 公分","188.4 公分","1.884 公分","18.85 公分"],"s":"CEoWQ1RXTkMKwKKn1Fwy2m4P1aOG3W43dZCbyJORkOj3QxM="},{"id":"n8-g6-math-u6-01","u":"g6-math-6","q":"圓心角 90 度的扇形，是整個圓的（＿＿）。","o":["1/4","4/1","2/4","1/5"],"s":"CEoWQ1RXTkMKwKKn3q9mX56u1mILdLCk3EIjZInY"},{"id":"n8-g6-math-u6-02","u":"g6-math-6","q":"圓心角 60 度的扇形面積，是圓面積的幾分之幾？","o":["1/3","1/4","1/6","1/8"],"s":"CEoWQ1RVTkMKwKKn0a9mX56u1mILdLCk3kIjZInY"},{"id":"n8-g6-math-u6-03","u":"g6-math-6","q":"扇形的周長就等於它的弧長。","o":["⭕ 對","❌ 錯"],"s":"CEoWQ1RWTkMKwKKnARYiDRA6AxwfABQ8Bx0+AxcCmv3CjtLsh+TGBDoYAhIvDRMJBQ01y/w="},{"id":"n8-g6-math-u6-04","u":"g6-math-6","q":"半徑 10 公分、圓心角 90 度的扇形，弧長是幾公分？","o":["15.7 公分","157 公分","1.57 公分","15.8 公分"],"s":"CEoWQ1RXTkMKwKKnAgM2DTwwDxgAybC7KzaRJTyWXVlBjtL6VFNB2nc5a6mXxpVbUblYVRy63Y+UBSsnURU="},{"id":"n8-g6-math-u5-01","u":"g6-math-5","q":"在 7：9 中，前項是（＿＿），後項是（＿＿）。","o":["7；9","17；9","7；19","8；9"],"s":"CEoWQ1RXTkMKwKKnATAxADQHAwQ6ABwpDjkMAyIomsjwjtLrh9/jCwUnAQcKDRMUDy0yCgEJytw="},{"id":"n8-g6-math-u5-02","u":"g6-math-5","q":"6：8 的比值是（＿＿）。","o":["3/4（0.75）","4/3（0.75）","3/4（7.5）","4/4（0.75）"],"s":"CEoWQ1RXTkMKwKKn0VwS0EIke7uY0W43dZKM0kgl8UoI"},{"id":"n8-g6-math-u5-03","u":"g6-math-5","q":"下面哪一個比和 2：3 相等？","o":["4：5","6：9","3：2","5：6"],"s":"CEoWQ1RWTkMKwKKn1b9AeiG41a1SeQ1vUTmD1YtAzf9VV4Hb+FiAXhRjSAtAaBFxZTBRcS6r2o6QBSsnURU="},{"id":"n8-g6-math-u5-04","u":"g6-math-5","q":"比的前項和後項同時乘以 5，比值不變。","o":["⭕ 對","❌ 錯"],"s":"CEoWQ1RXTkMKwKKnAg8pDBQAAAUhDBEHATgHAhAAlvj5hdbnh+HkBA09CCMt2I1xfylSTRdkVChMWidD3PyQ4dKO4dyLWhVtSRVGaC+6mw=="},{"id":"n8-g6-math-u7-01","u":"g6-math-7","q":"速率＝（＿＿）÷（＿＿）","o":["距離；時間","時間；距離","距離；速率","時間；速率"],"s":"CEoWQ1RXTkMKwKKnDh86DyMfDiwfDiUxDg4sAz0Ll9X4h/fli/f8Ci01Ajs/ASw4BQ01y/w="},{"id":"n8-g6-math-u7-02","u":"g6-math-7","q":"走同樣的距離，花的時間越短，速率越快。","o":["⭕ 對","❌ 錯"],"s":"CEoWQ1RXTkMKwKKnDyg4ATY6AjU3DykoDjghCRcplfH3iPj0itflBQcoAyQGAAwwDjs9DD4gCyEhxNY="},{"id":"n8-g6-math-u7-03","u":"g6-math-7","q":"汽車 3 小時開了 180 公里，時速是多少？","o":["時速 60 公里","時速 70 公里","時速 50 公里","時速 6 公里"],"s":"CEoWQ1RXTkMKwKKn1qeVKxqrCTEq37FoaCOBmw=="},{"id":"n8-g6-math-u7-04","u":"g6-math-7","q":"秒速 5 公尺＝分速幾公尺？","o":["分速 300 公尺","分速 310 公尺","分速 290 公尺","分速 3 公尺"],"s":"CEoWQ1RXTkMKwKKn1r9AYCtxdhVRdQir3pGDAQw3nNT5VK3wVFGAXgW2169GaC+6mw=="},{"id":"n8-g6-math-u8-01","u":"g6-math-8","q":"甲＋乙＝20。甲增加 3，乙要（＿＿）3，和才會維持 20。","o":["減少","增加","不變","變 2 倍"],"s":"CEoWQ1RXTkMKwKKnAg0pDBUVDiM9Bj0HDBkjAysulszvQV2I3u2KbT5hXx9AaCZ9VjxSWRCr20IjZInY"},{"id":"n8-g6-math-u8-02","u":"g6-math-8","q":"兩數相差 10，兩數同時加 5，差是（＿＿）。","o":["10","20","0","1"],"s":"CEoWQ1RXTkMKwKKnAg8pDjQaAwcXDBEHDBkjAysulf3NjtLrh9bBBiAIDzEvCy0axPA="},{"id":"n8-g6-math-u8-03","u":"g6-math-8","q":"12×8＝24×（＿＿）","o":["4","14","5","3"],"s":"CEoWQ1RXTkMKwKKn1q2FAAMSxr+XDAEGDikzxpmRnNT5WU6PxOCGezxhXDqF2o1wSAeX3W43ZEYKa0Imzo7tzk5eVILvYLr4"},{"id":"n8-g6-math-u8-04","u":"g6-math-8","q":"60÷15＝120÷（＿＿）","o":["30","40","20","3"],"s":"CEoWQ1RXTkMKwKKnDz0OATQ8ABgPDTgTyJNMWidM6syT9NaD2/6LWwCl1XAZZEgNYGQ0VGcTR4GXBSsnURU="},{"id":"n8-g6-chi-u1-01","u":"g6-chi-1","q":"先寫比賽結束後的心情，再回頭寫比賽前怎麼練習，這是哪一種寫法？","o":["順敘","倒敘","插敘","對話"],"s":"CEoWQ1RWTkMKwKKnAhotDQIzATgnDx8XBx0vAy0olvPriM7Kh87EBxEIDgIHDzQkARkoDhsPDBsoCRcpltjEh/bIh+H9BA0dBB8nytA="},{"id":"n8-g6-chi-u1-02","u":"g6-chi-1","q":"〈朱子治家格言〉的作者就是南宋的朱熹。","o":["⭕ 對","❌ 錯"],"s":"CEoWQ1RWTkMKwKKnAyI5AC0dABUYDxkFDj0IABMgluDohvTjhP3eBQwtACsxBxEQABEGDx4EDRoPCRcskOj3QxM="},{"id":"n8-g6-chi-u1-03","u":"g6-chi-1","q":"「未雨綢繆」最適合用在哪個情境？","o":["考完試才開始讀書","颱風來前先準備手電筒和乾糧","下雨時才去買傘","肚子餓了才煮飯"],"s":"CEoWQ1RWTkMKwKKnAQMPATYwATsVDjgNDjkMAhEulevwhvfbhfXwBxEIAhotDSwCAygKDzsdDSM6BSsnURU="},{"id":"n8-g6-chi-u1-04","u":"g6-chi-1","q":"「臨渴掘井」的意思是？","o":["口渴時要喝水","事到臨頭才想辦法","很會挖井","做事很有準備"],"s":"CEoWQ1RWTkMKwKKnAhAGDhUsAjcxDwgGDi01AhEwnNT5hNnVhdf8BiYDAycoDSISBQ01y/w="},{"id":"n8-g6-chi-u2-01","u":"g6-chi-2","q":"「熱湯冒出白煙，滑進喉嚨暖暖的」這句用了哪兩種感官？","o":["視覺和觸覺","聽覺和嗅覺","味覺和聽覺","只有視覺"],"s":"CEoWQ1RXTkMKwKKnAAMuDSUoARQKDgQSDjkMDg0zm87PjtLrh/fmBwItAQUzDjcOARczDxkkAAYbDg0fkOj3QxM="},{"id":"n8-g6-chi-u2-02","u":"g6-chi-2","q":"五感是指視覺、聽覺、嗅覺、（＿＿）和觸覺。","o":["味覺","視力","感覺","直覺"],"s":"CEoWQ1RXTkMKwKKnAjAODxMWDy4oDxgJBx0vAzoWm87Ph/bIhP3vByA9AAsNDzccAAkoDC8TCyEhxNY="},{"id":"n8-g6-chi-u2-03","u":"g6-chi-2","q":"〈珍珠奶茶〉這一課屬於哪一種文體？","o":["說明文","童詩","寓言","劇本"],"s":"CEoWQ1RXTkMKwKKnAQkiDwY4AjY8DjUyDy4uASQFls3DieLRhfvrBDUyAhAXCy0ZAjArDzIeDTMvATIZltnggu7lQBw="},{"id":"n8-g6-chi-u2-04","u":"g6-chi-2","q":"珍珠奶茶起源於臺灣。","o":["⭕ 對","❌ 錯"],"s":"CEoWQ1RXTkMKwKKnAjsCDxkcAxEfybCy0JGDAxIRl9PWh/jbiubVBRkmAhgfDyImCTE7DD8HDB8lAB4km8n5hObXhtn5BQ0JAg8hDTEoBQ01y/w="},{"id":"n8-g6-chi-u3-01","u":"g6-chi-3","q":"「狐假虎威」裡，百獸真正害怕的是誰？","o":["狐狸","老虎","天帝","獵人"],"s":"CEoWQ1RWTkMKwKKnABQ1DyYgDjgHDB0jDSguDzYHnNT5hvfZhezXBBgQAAUhDjU3DjooDB0jDR8vDzYHlPLxie7mivjhARgHxeI="},{"id":"n8-g6-chi-u3-02","u":"g6-chi-3","q":"下列哪一句「狐假虎威」用得最恰當？","o":["他仗著哥哥是班長，到處命令同學做事","她跑步跑得像老虎一樣快","小狗躲在老虎後面睡覺","他很勇敢的保護同學"],"s":"CEoWQ1RXTkMKwKKnAh8/DBYPAwUSDTsxDzsnAAcvluPXhdDhhM3VCiolAyUfBxEUAAQ6DxkkDyozAyoim/H7hMbmgeHtwOU="},{"id":"n8-g6-chi-u3-03","u":"g6-chi-3","q":"〈狐假虎威〉屬於哪一種文體？","o":["寓言","說明文","新詩","書信"],"s":"CEoWQ1RXTkMKwKKnAAsNDSYNAQQeDxQODBsoDgEPlu/PiO/0hfHpDSQJAQcKDQILDiU3CgEJytw="},{"id":"n8-g6-chi-u3-04","u":"g6-chi-3","q":"寓言故事想告訴讀者的道理，叫做（＿＿）。","o":["寓意","主角","情節","背景"],"s":"CEoWQ1RXTkMKwKKnAyEuDQsaAQYnDAAMADgtAwMklPLxhMH0hOXgDSQJAQcKDiIIDwslDTsxDz0oABMglujvhdXwhM3lBxMnAAUhDBciBQ01y/w="},{"id":"n8-g6-chi-u4-01","u":"g6-chi-4","q":"「為什麼要早睡早起？因為身體才會健康。」是哪一種設問？","o":["提問","激問","懸問","沒有設問"],"s":"CEoWQ1RXTkMKwKKnDxgPDRopAxg4CgEKACYJAxwUms7Zhdbth/rxBTURBB8nytA="},{"id":"n8-g6-chi-u4-02","u":"g6-chi-4","q":"「這麼好吃的蛋糕，誰不愛呢？」是哪一種設問？","o":["提問","激問","懸問","沒有設問"],"s":"CEoWQ1RWTkMKwKKnADIxDgwQAxEfDBQEAQAvAyQomvXXjtL9htvVBiI/DhwYDikDBQ01y/w="},{"id":"n8-g6-chi-u4-03","u":"g6-chi-4","q":"「宇宙的盡頭，到底在哪裡呢？」是哪一種設問？","o":["提問","激問","懸問","沒有設問"],"s":"CEoWQ1RVTkMKwKKnAiAmAA45AREoDhsPDj0qAT00lv36jtLrh/TgBiIDAS03DjERATgRDiwfDgArBSsnURU="},{"id":"n8-g6-chi-u4-04","u":"g6-chi-4","q":"小說的三要素是人物、背景和（＿＿）。","o":["情節","作者","標題","押韻"],"s":"CEoWQ1RXTkMKwKKnARwgDwIYABUYDxQODBsoATIZlPzqhvTjhdf8CxkLBB8nytA="},{"id":"n8-g6-soc-u1-01","u":"g6-soc-1","q":"在還沒有貨幣的時代，人們主要用什麼方式取得需要的東西？","o":["刷信用卡","以物易物","行動支付","定期存款"],"s":"CEoWQ1RWTkMKwKKnAAsNACoyAzoGDhsPDjwSDg4alPPBh+DChO70BxAgAyUfDzccABAGASQ0Bx0vAhYjmvPsh/jeisfuBxEeAjoYAS4lAA4EAScKDREuAD0clPLxh/PWisTQBBEIARA+DRMPAAUnCgEJytw="},{"id":"n8-g6-soc-u1-02","u":"g6-soc-1","q":"下列哪一種是用手機付款的方式？","o":["現金","行動支付","定期存款","保險"],"s":"CEoWQ1RWTkMKwKKnDz4pDSYNABkYDToTDzULACIulcHqhMDrhOn/BiMdATMbCy0axPA="},{"id":"n8-g6-soc-u1-03","u":"g6-soc-1","q":"使用信用卡如果忘了按時繳費，可能要多付額外的費用。","o":["⭕ 對","❌ 錯"],"s":"CEoWQ1RXTkMKwKKnAyAEDzkwAwAWDxkkDSQrAB0tm9rOhNDrhtr3BDQ7CCMpDjQCATQEDx0IDzUBAT86msn4hMrxitPUBQwtBB8nytA="},{"id":"n8-g6-soc-u1-04","u":"g6-soc-1","q":"買東西時，下列哪一項「不需要」優先考慮？","o":["價格","品質","自己的需求","朋友有沒有買"],"s":"CEoWQ1RUTkMKwKKnDx4VDjUWADs/ATMwDz0oAygclcjJgu7mh/LuCisvAg0pACoyAzoGDhsPAT0jABonkOj3QxM="},{"id":"n8-g6-soc-u2-01","u":"g6-soc-2","q":"戰後臺灣的經濟型態，大致是怎麼轉變的？","o":["從工商業轉回農業","從農業社會轉為工商業社會","一直都是農業","一直都是工業"],"s":"CEoWQ1RWTkMKwKKnAQsaDRcEAAMfDAoeDRYGAA4IlPHJhN/yjd3jCi4PAyEjABsSAyktDTsxDSkTAxwAltPVgu7mh+TDBxc9AigADBAEBQ01y/w="},{"id":"n8-g6-soc-u2-02","u":"g6-soc-2","q":"「三七五減租」規定，地租最多只能收收成的（＿＿）%。","o":["37.5","375","3.75","37.6"],"s":"CEoWQ1RXTkMKwKKnDyEXDh0JATQEDhsPDwY8DgUvltjkjtLriubFBy80AAo8DRMPABYDDCURCyEhxNY="},{"id":"n8-g6-soc-u2-03","u":"g6-soc-2","q":"「耕者有其田」主要幫助了誰？","o":["地主","真正耕作的農民","工廠老闆","外國商人"],"s":"CEoWQ1RWTkMKwKKnDzE2AC0NAjArDhsPDBsZADgklfT8ienNh9beBQIBAAsVBxEUAjU6DhUjDScuARIWlvTFhsn4geHtwOU="},{"id":"n8-g6-soc-u2-04","u":"g6-soc-2","q":"美援除了提供麵粉、奶粉，也協助臺灣做建設。","o":["⭕ 對","❌ 錯"],"s":"CEoWQ1RXTkMKwKKnACErDiIsABkODBcPDBslAT86ldzOjtLrhtjwByEuAhUMDRMUAjMxDhsPDxcwABQ6lPHJhN/ygeHtwOU="},{"id":"n8-g6-soc-u3-01","u":"g6-soc-3","q":"網路上看到「填資料就送禮物卡」，最好的做法是？","o":["馬上填寫姓名電話地址","先和家人確認是否可信","轉傳給所有同學","點進連結看看"],"s":"CEoWQ1RWTkMKwKKnDgUNDBMnAywcDAEADBsZDhgilf7shOHIiuLSBzwTASokBxEUDi8cDhUjDB8lDgI1msDsgu7lQBw="},{"id":"n8-g6-soc-u3-02","u":"g6-soc-3","q":"把網路上別人創作的音樂下載後隨意公開分享，可能侵犯著作權。","o":["⭕ 對","❌ 錯"],"s":"CEoWQ1RXTkMKwKKnAhYQDBAEDg0yDxIKDj0qAhY5lvv0hvTjhM3lBxAsCCMpDBAnARkfDAgGAAciAyQzltbihP7rhOXgBBATAD0fAAcVAAM/Dy0BCyEhxNY="},{"id":"n8-g6-soc-u3-03","u":"g6-soc-3","q":"下列哪一個是人工智慧在生活中的應用？","o":["汽車的自動駕駛功能","手搖杯","紙本字典","算盤"],"s":"CEoWQ1RXTkMKwKKnDxgPDSYNDyoiACYQCyEiDyskmszlh8f4h/jHBiI/DhwYDzkwAwUHDTsxDRYGADIfle3Sgu7lQBw="},{"id":"n8-g6-soc-u3-04","u":"g6-soc-3","q":"下列哪一種屬於再生能源？","o":["煤","天然氣","太陽能","石油"],"s":"CEoWQ1RVTkMKwKKnAjsPATQlDg4KDhUjDBkuAwUpkOj0h9/+hP78BygUCCM+Dyg8BQ02DCUiDyUVABsGkOj0hvHUhNPWBR8XAjEpDR0pAD8lDTsNCyEhxNY="},{"id":"n8-g6-soc-u4-01","u":"g6-soc-4","q":"下列哪一種規範具有強制力，違反會被處罰？","o":["習俗","道德","法律","個人喜好"],"s":"CEoWQ1RVTkMKwKKnASwwDRMTARkGDB0ADQ8VAyMTlsbvjtLrhP3mByQyAhcTDScDBQ01y/w="},{"id":"n8-g6-soc-u4-02","u":"g6-soc-4","q":"社會的規範可能隨著時代改變。","o":["⭕ 對","❌ 錯"],"s":"CEoWQ1RXTkMKwKKnAyEuDQsaAz06DAwRDiU4AxEClPLxhvLshNL6DSQJADsbDjEbAjU9DDE6Dj0qAhMolvj5hvTjisnhCjMTBB8nytA="},{"id":"n8-g6-soc-u4-03","u":"g6-soc-4","q":"國家最根本的法律是（＿＿）。","o":["憲法","財產權","公司","養寵物"],"s":"CEoWQ1RXTkMKwKKnAhoTDBYOAD4iDD8AASIeAhMom+vIhPzrhOfdBCsQABYRAAogBQ01y/w="},{"id":"n8-g6-soc-u4-04","u":"g6-soc-4","q":"《兒童及少年福利與權益保障法》保護的是幾歲以下的人？","o":["未滿 12 歲","未滿 15 歲","未滿 18 歲","未滿 20 歲"],"s":"CEoWQ1RVTkMKwKKnAho3DwY9AwI9DDEaDRgXACcilfTfh9XYQlBXwn4oVXg/bEkiXG43a6P2"},{"id":"n8-g6-soc-u5-01","u":"g6-soc-5","q":"四角辯論中，四個角落代表什麼？","o":["四個班級","四種不同的立場","四個組長","四種顏色"],"s":"CEoWQ1RWTkMKwKKnAyEuDQsaDxApDDkzDTEvAC8qkOj0hP7rhOXgARgEAycoDT0UAAk4CgEKATw9AxMdl9D4hP7rhOXgARgHxeI="},{"id":"n8-g6-soc-u5-02","u":"g6-soc-5","q":"蒐集資料時，只要找支持自己立場的資料就好。","o":["⭕ 對","❌ 錯"],"s":"CEoWQ1RWTkMKwKKnAhoMAS8SARczATIMDjc6DygYm870hvLsjd3jBBEIDxwYDBceDioUDC8HDjQXATEhlODYicPXgeHtwOU="},{"id":"n8-g6-soc-u5-03","u":"g6-soc-5","q":"下列哪一個是好的辯論問題？","o":["今天星期幾？","學校該不該全面使用再生能源？","一加一等於多少？","你叫什麼名字？"],"s":"CEoWQ1RWTkMKwKKnAjoYDzccDiAHACAHAAciDigYm8bmhdTdhP3mBiAIAg8pDwYTAy0DCgEKDTEnADcslPjzhvrWgeHtwOU="},{"id":"n8-g6-soc-u5-04","u":"g6-soc-5","q":"聽完別人的理由後改變立場、換到別的角落，是可以的。","o":["⭕ 對","❌ 錯"],"s":"CEoWQ1RXTkMKwKKnDx4YDioaABsHDhsPDzElAT8Um+j5icTYhPTbBBs2ASwwBxEUABUYDCQ2DzsnACs4m+j2ic/Phe7RARgHxeI="}]};
 
@@ -321,7 +385,7 @@ function currentOutfit(){ if(S.avatar && S.avatar.outfit) return S.avatar.outfit
 function paintHead(){
   $("#ticketChip").textContent = "🎟️ " + S.tickets;
   $("#progChip").textContent = "通車 " + litCount() + "/21";
-  $("#avatarBtn").innerHTML = dollSVG(currentOutfit());
+  $("#avatarFace").innerHTML = dollSVG(currentOutfit()).replace('viewBox="0 0 320 420"', 'viewBox="70 40 180 180"');
 }
 
 const HAIR = {"hc-brown":"#6b4636","hc-black":"#2c2624","hc-milk":"#c4a484","hc-chest":"#8d4e32"};
@@ -333,82 +397,84 @@ function dollSVG(o){
   return '<svg viewBox="0 0 320 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="姊姊的分身">'
     + bgArt(o.bg) + hairArt(o.hair, hair, true)
     + '<ellipse cx="160" cy="392" rx="62" ry="10" fill="rgba(80,50,30,.08)"/>'
-    + '<rect x="132" y="292" width="22" height="78" rx="10" fill="'+skin+'"/>'
-    + '<rect x="166" y="292" width="22" height="78" rx="10" fill="'+skin+'"/>'
-    + '<ellipse cx="143" cy="372" rx="16" ry="8" fill="#6d5346"/>'
-    + '<ellipse cx="177" cy="372" rx="16" ry="8" fill="#6d5346"/>'
+    + '<rect x="132" y="292" width="22" height="78" rx="10" fill="'+skin+'" stroke="#4E3B31" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>'
+    + '<rect x="166" y="292" width="22" height="78" rx="10" fill="'+skin+'" stroke="#4E3B31" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>'
+    + '<ellipse cx="143" cy="372" rx="16" ry="8" fill="#7A5A48" stroke="#4E3B31" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>'
+    + '<ellipse cx="177" cy="372" rx="16" ry="8" fill="#7A5A48" stroke="#4E3B31" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>'
     + bottomArt(o)
-    + '<path d="M118 188 C118 176 202 176 202 188 L210 292 C210 304 110 304 110 292 Z" fill="'+skin+'"/>'
+    + '<path d="M118 188 C118 176 202 176 202 188 L210 292 C210 304 110 304 110 292 Z" fill="'+skin+'" stroke="#4E3B31" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>'
     + topArt(o)
+    + '<path d="M118 196 C96 214 92 250 104 268" stroke="#4E3B31" stroke-width="21" fill="none" stroke-linecap="round"/>'
+    + '<path d="M202 196 C224 214 228 250 216 268" stroke="#4E3B31" stroke-width="21" fill="none" stroke-linecap="round"/>'
     + '<path d="M118 196 C96 214 92 250 104 268" stroke="'+skin+'" stroke-width="16" fill="none" stroke-linecap="round"/>'
     + '<path d="M202 196 C224 214 228 250 216 268" stroke="'+skin+'" stroke-width="16" fill="none" stroke-linecap="round"/>'
     + outerArt(o)
-    + '<rect x="148" y="158" width="24" height="22" rx="8" fill="'+skin+'"/>'
-    + '<circle cx="160" cy="122" r="52" fill="'+skin+'"/>'
-    + '<ellipse cx="108" cy="126" rx="8" ry="12" fill="'+skin+'"/>'
-    + '<ellipse cx="212" cy="126" rx="8" ry="12" fill="'+skin+'"/>'
+    + '<rect x="148" y="158" width="24" height="22" rx="8" fill="'+skin+'" stroke="#4E3B31" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>'
+    + '<circle cx="160" cy="122" r="52" fill="'+skin+'" stroke="#4E3B31" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>'
+    + '<ellipse cx="108" cy="126" rx="8" ry="12" fill="'+skin+'" stroke="#4E3B31" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>'
+    + '<ellipse cx="212" cy="126" rx="8" ry="12" fill="'+skin+'" stroke="#4E3B31" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>'
     + faceArt(o.face) + hairArt(o.hair, hair, false) + accArt(o.acc) + handArt(o.hand)
     + '</svg>';
 }
 function bgArt(id){
-  if(id==="bg-study") return '<rect width="320" height="420" fill="#f7efe4"/><rect x="18" y="28" width="70" height="90" rx="6" fill="#fff" stroke="#e2c7ae"/><rect x="28" y="40" width="50" height="8" fill="#f0c7a8"/><rect x="230" y="40" width="64" height="120" rx="8" fill="#f3d7c4"/><circle cx="262" cy="78" r="16" fill="#ffe7a8"/>';
-  if(id==="bg-cafe") return '<rect width="320" height="420" fill="#f6e7d6"/><rect x="0" y="300" width="320" height="120" fill="#e7cbb3"/><circle cx="60" cy="70" r="26" fill="#fff6ea"/><rect x="40" y="86" width="40" height="28" rx="8" fill="#fff"/>';
-  if(id==="bg-sakura") return '<rect width="320" height="420" fill="#fdeef2"/><circle cx="40" cy="40" r="18" fill="#f7c1d0"/><circle cx="70" cy="28" r="12" fill="#f4b3c6"/><circle cx="280" cy="50" r="20" fill="#f7c1d0"/><rect x="0" y="330" width="320" height="90" fill="#f6d5de"/><rect x="20" y="180" width="18" height="150" fill="#c9a27a"/>';
-  if(id==="bg-library") return '<rect width="320" height="420" fill="#fff6df"/><rect x="16" y="36" width="54" height="150" fill="#f0d7a8"/><rect x="24" y="48" width="38" height="10" fill="#e7b7b0"/><rect x="24" y="66" width="38" height="10" fill="#b7d3c8"/><rect x="250" y="30" width="54" height="160" fill="#f0d7a8"/><circle cx="160" cy="36" r="22" fill="#ffe39a"/>';
-  if(id==="bg-bamboo") return '<rect width="320" height="420" fill="#eef6ea"/><rect x="28" y="0" width="14" height="420" fill="#8fbf7a"/><rect x="52" y="0" width="10" height="420" fill="#a8d094"/><rect x="268" y="0" width="14" height="420" fill="#8fbf7a"/>';
-  if(id==="bg-tower") return '<rect width="320" height="420" fill="#2c3358"/><circle cx="48" cy="42" r="3" fill="#fff"/><circle cx="90" cy="70" r="2" fill="#ffe9a8"/><circle cx="250" cy="36" r="3" fill="#fff"/><circle cx="280" cy="88" r="2" fill="#ffe9a8"/><circle cx="160" cy="28" r="16" fill="#f6e7b0"/><path d="M230 420 L250 250 L290 250 L310 420 Z" fill="#3d4674"/>';
-  return '<rect width="320" height="420" fill="#fff8f1"/><circle cx="270" cy="48" r="22" fill="#ffe3d4"/>';
+  if(id==="bg-study") return '<rect width="320" height="420" fill="#f7efe4"/><rect x="18" y="28" width="70" height="90" rx="6" fill="#fff" stroke="#e2c7ae"/><rect x="28" y="40" width="50" height="8" fill="#f0c7a8" stroke="#4E3B31" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><rect x="230" y="40" width="64" height="120" rx="8" fill="#f3d7c4" stroke="#4E3B31" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="262" cy="78" r="16" fill="#ffe7a8" stroke="#4E3B31" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>';
+  if(id==="bg-cafe") return '<rect width="320" height="420" fill="#f6e7d6"/><rect x="0" y="300" width="320" height="120" fill="#e7cbb3"/><circle cx="60" cy="70" r="26" fill="#fff6ea" stroke="#4E3B31" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><rect x="40" y="86" width="40" height="28" rx="8" fill="#fff" stroke="#4E3B31" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>';
+  if(id==="bg-sakura") return '<rect width="320" height="420" fill="#fdeef2"/><circle cx="40" cy="40" r="18" fill="#f7c1d0" stroke="#4E3B31" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="70" cy="28" r="12" fill="#f4b3c6" stroke="#4E3B31" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="280" cy="50" r="20" fill="#f7c1d0" stroke="#4E3B31" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><rect x="0" y="330" width="320" height="90" fill="#f6d5de"/><rect x="20" y="180" width="18" height="150" fill="#c9a27a" stroke="#4E3B31" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>';
+  if(id==="bg-library") return '<rect width="320" height="420" fill="#fff6df"/><rect x="16" y="36" width="54" height="150" fill="#f0d7a8" stroke="#4E3B31" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><rect x="24" y="48" width="38" height="10" fill="#e7b7b0" stroke="#4E3B31" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><rect x="24" y="66" width="38" height="10" fill="#b7d3c8" stroke="#4E3B31" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><rect x="250" y="30" width="54" height="160" fill="#f0d7a8" stroke="#4E3B31" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="160" cy="36" r="22" fill="#ffe39a" stroke="#4E3B31" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>';
+  if(id==="bg-bamboo") return '<rect width="320" height="420" fill="#eef6ea"/><rect x="28" y="0" width="14" height="420" fill="#8fbf7a" stroke="#4E3B31" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><rect x="52" y="0" width="10" height="420" fill="#a8d094" stroke="#4E3B31" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><rect x="268" y="0" width="14" height="420" fill="#8fbf7a" stroke="#4E3B31" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>';
+  if(id==="bg-tower") return '<rect width="320" height="420" fill="#2c3358"/><circle cx="48" cy="42" r="3" fill="#fff" stroke="#4E3B31" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="90" cy="70" r="2" fill="#ffe9a8" stroke="#4E3B31" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="250" cy="36" r="3" fill="#fff" stroke="#4E3B31" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="280" cy="88" r="2" fill="#ffe9a8" stroke="#4E3B31" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="160" cy="28" r="16" fill="#f6e7b0" stroke="#4E3B31" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M230 420 L250 250 L290 250 L310 420 Z" fill="#3d4674" stroke="#4E3B31" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>';
+  return '<rect width="320" height="420" fill="#fff8f1"/><circle cx="270" cy="48" r="22" fill="#ffe3d4" stroke="#4E3B31" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>';
 }
 function hairArt(style, color, back){
   if(back){
-    if(style==="hair-bob") return '<path d="M104 120 C96 70 224 70 216 120 L222 176 C200 196 120 196 98 176 Z" fill="'+color+'"/>';
-    if(style==="hair-twin") return '<ellipse cx="92" cy="168" rx="22" ry="48" fill="'+color+'"/><ellipse cx="228" cy="168" rx="22" ry="48" fill="'+color+'"/><path d="M108 112 C110 68 210 68 212 112 L214 160 L106 160 Z" fill="'+color+'"/>';
-    if(style==="hair-bun") return '<circle cx="160" cy="62" r="26" fill="'+color+'"/><path d="M106 120 C104 72 216 72 214 120 L220 188 C190 206 130 206 100 188 Z" fill="'+color+'"/>';
-    if(style==="hair-wave") return '<path d="M100 120 C90 64 230 64 220 120 C236 170 228 230 206 250 C190 220 130 220 114 250 C92 230 84 170 100 120 Z" fill="'+color+'"/>';
-    return '<path d="M102 118 C96 66 224 66 218 118 L230 250 C200 276 120 276 90 250 Z" fill="'+color+'"/>';
+    if(style==="hair-bob") return '<path d="M104 120 C96 70 224 70 216 120 L222 176 C200 196 120 196 98 176 Z" fill="'+color+'" stroke="#4E3B31" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>';
+    if(style==="hair-twin") return '<ellipse cx="92" cy="168" rx="22" ry="48" fill="'+color+'" stroke="#4E3B31" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="228" cy="168" rx="22" ry="48" fill="'+color+'" stroke="#4E3B31" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M108 112 C110 68 210 68 212 112 L214 160 L106 160 Z" fill="'+color+'" stroke="#4E3B31" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>';
+    if(style==="hair-bun") return '<circle cx="160" cy="62" r="26" fill="'+color+'" stroke="#4E3B31" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M106 120 C104 72 216 72 214 120 L220 188 C190 206 130 206 100 188 Z" fill="'+color+'" stroke="#4E3B31" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>';
+    if(style==="hair-wave") return '<path d="M100 120 C90 64 230 64 220 120 C236 170 228 230 206 250 C190 220 130 220 114 250 C92 230 84 170 100 120 Z" fill="'+color+'" stroke="#4E3B31" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>';
+    return '<path d="M102 118 C96 66 224 66 218 118 L230 250 C200 276 120 276 90 250 Z" fill="'+color+'" stroke="#4E3B31" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>';
   }
-  return '<path d="M110 104 C128 78 192 78 210 104 C198 90 176 96 160 108 C146 94 124 90 110 104 Z" fill="'+color+'"/>';
+  return '<path d="M110 104 C128 78 192 78 210 104 C198 90 176 96 160 108 C146 94 124 90 110 104 Z" fill="'+color+'" stroke="#4E3B31" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>';
 }
 function faceArt(face){
-  const blush = '<ellipse cx="132" cy="136" rx="8" ry="5" fill="#f4b2a6" opacity=".8"/><ellipse cx="188" cy="136" rx="8" ry="5" fill="#f4b2a6" opacity=".8"/>';
-  if(face==="face-wink") return blush+'<path d="M136 122 Q144 116 152 122" stroke="#3d342c" stroke-width="3" fill="none"/><circle cx="180" cy="122" r="4" fill="#3d342c"/><path d="M148 146 Q160 156 174 146" stroke="#c46b62" stroke-width="3" fill="none"/>';
-  if(face==="face-calm") return blush+'<circle cx="142" cy="122" r="3.5" fill="#3d342c"/><circle cx="178" cy="122" r="3.5" fill="#3d342c"/><path d="M150 148 Q160 152 172 148" stroke="#c46b62" stroke-width="3" fill="none"/>';
-  return blush+'<circle cx="142" cy="122" r="4" fill="#3d342c"/><circle cx="178" cy="122" r="4" fill="#3d342c"/><path d="M146 144 Q160 158 176 144" stroke="#c46b62" stroke-width="3" fill="none"/>';
+  const blush = '<ellipse cx="132" cy="136" rx="8" ry="5" fill="#f4b2a6" opacity=".8" stroke="#4E3B31" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="188" cy="136" rx="8" ry="5" fill="#f4b2a6" opacity=".8" stroke="#4E3B31" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>';
+  if(face==="face-wink") return blush+'<path d="M136 122 Q144 116 152 122" stroke="#3d342c" stroke-width="3" fill="none"/><circle cx="180" cy="122" r="4" fill="#3d342c" stroke="#4E3B31" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M148 146 Q160 156 174 146" stroke="#c46b62" stroke-width="3" fill="none"/>';
+  if(face==="face-calm") return blush+'<circle cx="142" cy="122" r="3.5" fill="#3d342c" stroke="#4E3B31" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="178" cy="122" r="3.5" fill="#3d342c" stroke="#4E3B31" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M150 148 Q160 152 172 148" stroke="#c46b62" stroke-width="3" fill="none"/>';
+  return blush+'<circle cx="142" cy="122" r="4" fill="#3d342c" stroke="#4E3B31" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="178" cy="122" r="4" fill="#3d342c" stroke="#4E3B31" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M146 144 Q160 158 176 144" stroke="#c46b62" stroke-width="3" fill="none"/>';
 }
 function bottomArt(o){
-  if(o.top==="top-overall") return '<path d="M124 250 L196 250 L202 340 L170 340 L160 286 L150 340 L118 340 Z" fill="#6f93b5"/>';
-  if(o.top==="top-ruqun" || o.bottom==="bottom-ru") return '<path d="M112 236 L208 236 L236 360 L84 360 Z" fill="#d7e4f2"/><path d="M112 236 L208 236 L214 258 L106 258 Z" fill="#f4d7c8"/>';
-  if(o.bottom==="bottom-plaid") return '<path d="M118 268 L202 268 L220 332 L100 332 Z" fill="#e7b7a4"/><path d="M124 286 H210 M118 304 H216 M112 322 H222" stroke="#c47b68" stroke-width="3"/>';
-  if(o.bottom==="bottom-uniform") return '<path d="M118 266 L202 266 L222 334 L98 334 Z" fill="#3f4f78"/><path d="M126 284 H208 M116 304 H216 M108 322 H222" stroke="#d9e2f5" stroke-width="2"/>';
-  return '<path d="M126 268 L194 268 L198 344 L168 344 L160 292 L152 344 L122 344 Z" fill="#8aa0b8"/>';
+  if(o.top==="top-overall") return '<path d="M124 250 L196 250 L202 340 L170 340 L160 286 L150 340 L118 340 Z" fill="#A9C6E3" stroke="#4E3B31" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>';
+  if(o.top==="top-ruqun" || o.bottom==="bottom-ru") return '<path d="M112 236 L208 236 L236 360 L84 360 Z" fill="#d7e4f2" stroke="#4E3B31" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M112 236 L208 236 L214 258 L106 258 Z" fill="#f4d7c8" stroke="#4E3B31" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>';
+  if(o.bottom==="bottom-plaid") return '<path d="M118 268 L202 268 L220 332 L100 332 Z" fill="#e7b7a4" stroke="#4E3B31" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M124 286 H210 M118 304 H216 M112 322 H222" stroke="#c47b68" stroke-width="3"/>';
+  if(o.bottom==="bottom-uniform") return '<path d="M118 266 L202 266 L222 334 L98 334 Z" fill="#6C7DA8" stroke="#4E3B31" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M126 284 H208 M116 304 H216 M108 322 H222" stroke="#d9e2f5" stroke-width="2"/>';
+  return '<path d="M126 268 L194 268 L198 344 L168 344 L160 292 L152 344 L122 344 Z" fill="#B9CCE0" stroke="#4E3B31" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>';
 }
 function topArt(o){
-  if(o.top==="top-cardigan") return '<path d="M116 186 C116 176 204 176 204 186 L214 286 L106 286 Z" fill="#f3e0c8"/><path d="M160 188 L160 284" stroke="#e2c2a4" stroke-width="3"/><circle cx="160" cy="214" r="3" fill="#c9a07e"/><circle cx="160" cy="236" r="3" fill="#c9a07e"/>';
-  if(o.top==="top-overall") return '<path d="M122 188 L198 188 L204 268 L116 268 Z" fill="#7ea0c2"/><path d="M136 188 L132 160" stroke="#7ea0c2" stroke-width="8"/><path d="M184 188 L188 160" stroke="#7ea0c2" stroke-width="8"/><rect x="146" y="214" width="28" height="22" rx="4" fill="#6b8aab"/>';
-  if(o.top==="top-sailor") return '<path d="M116 186 C116 176 204 176 204 186 L212 280 L108 280 Z" fill="#f7fbff"/><path d="M124 188 L160 214 L196 188 L188 176 L160 196 L132 176 Z" fill="#3d5288"/><path d="M150 210 L160 236 L170 210 Z" fill="#e36d6d"/>';
-  if(o.top==="top-vest") return '<path d="M118 186 L202 186 L210 282 L110 282 Z" fill="#fff"/><path d="M128 186 L192 186 L198 278 L122 278 Z" fill="#d9c3a4"/><path d="M160 186 L146 214 L174 214 Z" fill="#fff"/>';
-  if(o.top==="top-ruqun") return '<path d="M108 190 C90 210 86 250 104 268 L118 250 L122 196 Z" fill="#f4d7c8"/><path d="M212 190 C230 210 234 250 216 268 L202 250 L198 196 Z" fill="#f4d7c8"/><path d="M118 184 C120 174 200 174 202 184 L210 250 L110 250 Z" fill="#f8efe4"/><path d="M112 214 L208 214 L214 246 L106 246 Z" fill="#c9847a"/><path d="M150 184 L160 206 L170 184" fill="none" stroke="#c9847a" stroke-width="3"/>';
+  if(o.top==="top-cardigan") return '<path d="M116 186 C116 176 204 176 204 186 L214 286 L106 286 Z" fill="#f3e0c8" stroke="#4E3B31" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M160 188 L160 284" stroke="#e2c2a4" stroke-width="3"/><circle cx="160" cy="214" r="3" fill="#c9a07e" stroke="#4E3B31" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="160" cy="236" r="3" fill="#c9a07e" stroke="#4E3B31" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>';
+  if(o.top==="top-overall") return '<path d="M122 188 L198 188 L204 268 L116 268 Z" fill="#A9C6E3" stroke="#4E3B31" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M136 188 L132 160" stroke="#A9C6E3" stroke-width="8"/><path d="M184 188 L188 160" stroke="#A9C6E3" stroke-width="8"/><rect x="146" y="214" width="28" height="22" rx="4" fill="#93B2D2" stroke="#4E3B31" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>';
+  if(o.top==="top-sailor") return '<path d="M116 186 C116 176 204 176 204 186 L212 280 L108 280 Z" fill="#f7fbff" stroke="#4E3B31" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M124 188 L160 214 L196 188 L188 176 L160 196 L132 176 Z" fill="#6B7FB0" stroke="#4E3B31" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M150 210 L160 236 L170 210 Z" fill="#e36d6d" stroke="#4E3B31" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>';
+  if(o.top==="top-vest") return '<path d="M118 186 L202 186 L210 282 L110 282 Z" fill="#fff" stroke="#4E3B31" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M128 186 L192 186 L198 278 L122 278 Z" fill="#d9c3a4" stroke="#4E3B31" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M160 186 L146 214 L174 214 Z" fill="#fff" stroke="#4E3B31" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>';
+  if(o.top==="top-ruqun") return '<path d="M108 190 C90 210 86 250 104 268 L118 250 L122 196 Z" fill="#f4d7c8" stroke="#4E3B31" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M212 190 C230 210 234 250 216 268 L202 250 L198 196 Z" fill="#f4d7c8" stroke="#4E3B31" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M118 184 C120 174 200 174 202 184 L210 250 L110 250 Z" fill="#f8efe4" stroke="#4E3B31" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M112 214 L208 214 L214 246 L106 246 Z" fill="#c9847a" stroke="#4E3B31" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M150 184 L160 206 L170 184" fill="none" stroke="#c9847a" stroke-width="3"/>';
   return '<path d="M118 186 C118 176 202 176 202 186 L210 276 L110 276 Z" fill="#fffdf8" stroke="#f0d2c4"/>';
 }
 function outerArt(o){
-  if(o.outer==="outer-trench") return '<path d="M104 190 L128 184 L132 300 L96 308 Z" fill="#d7b394"/><path d="M216 190 L192 184 L188 300 L224 308 Z" fill="#d7b394"/>';
-  if(o.outer==="outer-cape") return '<path d="M112 184 C80 220 78 310 104 340 L150 300 L160 188 Z" fill="#4d4a86"/><path d="M208 184 C240 220 242 310 216 340 L170 300 L160 188 Z" fill="#5b57a0"/><circle cx="108" cy="250" r="4" fill="#ffe9a0"/><circle cx="214" cy="270" r="3" fill="#ffe9a0"/>';
+  if(o.outer==="outer-trench") return '<path d="M104 190 L128 184 L132 300 L96 308 Z" fill="#d7b394" stroke="#4E3B31" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M216 190 L192 184 L188 300 L224 308 Z" fill="#d7b394" stroke="#4E3B31" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>';
+  if(o.outer==="outer-cape") return '<path d="M112 184 C80 220 78 310 104 340 L150 300 L160 188 Z" fill="#8E88C4" stroke="#4E3B31" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M208 184 C240 220 242 310 216 340 L170 300 L160 188 Z" fill="#9C96D0" stroke="#4E3B31" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="108" cy="250" r="4" fill="#ffe9a0" stroke="#4E3B31" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="214" cy="270" r="3" fill="#ffe9a0" stroke="#4E3B31" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>';
   if(o.outer==="outer-shawl") return '<path d="M108 190 C80 230 96 280 130 250" stroke="#d9d3c8" stroke-width="10" fill="none"/><path d="M212 190 C246 236 220 292 188 252" stroke="#cfc6ba" stroke-width="10" fill="none"/>';
   return "";
 }
 function accArt(id){
-  if(id==="acc-beret") return '<ellipse cx="160" cy="78" rx="46" ry="16" fill="#c98474"/><circle cx="160" cy="64" r="6" fill="#a86458"/>';
-  if(id==="acc-bow") return '<path d="M196 86 L214 76 L214 98 Z" fill="#f0a0b0"/><path d="M214 86 L232 76 L232 98 Z" fill="#f0a0b0"/><circle cx="214" cy="87" r="4" fill="#e8836b"/>';
-  if(id==="acc-ribbon") return '<path d="M146 176 L160 190 L174 176 L168 198 L152 198 Z" fill="#c45d6a"/><circle cx="160" cy="188" r="4" fill="#f2d27a"/>';
+  if(id==="acc-beret") return '<ellipse cx="160" cy="78" rx="46" ry="16" fill="#c98474" stroke="#4E3B31" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="160" cy="64" r="6" fill="#a86458" stroke="#4E3B31" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>';
+  if(id==="acc-bow") return '<path d="M196 86 L214 76 L214 98 Z" fill="#f0a0b0" stroke="#4E3B31" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M214 86 L232 76 L232 98 Z" fill="#f0a0b0" stroke="#4E3B31" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="214" cy="87" r="4" fill="#e8836b" stroke="#4E3B31" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>';
+  if(id==="acc-ribbon") return '<path d="M146 176 L160 190 L174 176 L168 198 L152 198 Z" fill="#c45d6a" stroke="#4E3B31" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="160" cy="188" r="4" fill="#f2d27a" stroke="#4E3B31" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>';
   if(id==="acc-glasses") return '<circle cx="142" cy="124" r="14" fill="none" stroke="#5c5148" stroke-width="2"/><circle cx="178" cy="124" r="14" fill="none" stroke="#5c5148" stroke-width="2"/><path d="M156 124 H164" stroke="#5c5148" stroke-width="2"/>';
-  if(id==="acc-pin") return '<path d="M186 70 L232 58" stroke="#d4b06a" stroke-width="4"/><circle cx="232" cy="58" r="6" fill="#e7c98a"/>';
-  if(id==="acc-witch") return '<path d="M112 86 L160 18 L208 86 Z" fill="#4a4578"/><ellipse cx="160" cy="88" rx="58" ry="12" fill="#3b3764"/><path d="M150 52 L160 40 L170 52 L160 64 Z" fill="#ffe08a"/>';
+  if(id==="acc-pin") return '<path d="M186 70 L232 58" stroke="#d4b06a" stroke-width="4"/><circle cx="232" cy="58" r="6" fill="#e7c98a" stroke="#4E3B31" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>';
+  if(id==="acc-witch") return '<path d="M112 86 L160 18 L208 86 Z" fill="#8A84BE" stroke="#4E3B31" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="160" cy="88" rx="58" ry="12" fill="#7771A8" stroke="#4E3B31" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M150 52 L160 40 L170 52 L160 64 Z" fill="#ffe08a" stroke="#4E3B31" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>';
   return "";
 }
 function handArt(id){
   if(id==="hand-book") return '<rect x="214" y="250" width="34" height="44" rx="3" fill="#f4efe4" stroke="#c9b49a"/><path d="M231 250 V294" stroke="#e0cbb4"/>';
   if(id==="hand-fan") return '<path d="M214 286 L248 236 A40 40 0 0 1 268 286 Z" fill="#f6e2c8" stroke="#d7b48a"/>';
-  if(id==="hand-wand") return '<path d="M220 286 L252 214" stroke="#c9a36a" stroke-width="5"/><path d="M252 206 L256 216 L266 216 L258 222 L261 232 L252 226 L243 232 L246 222 L238 216 L248 216 Z" fill="#ffe08a"/>';
+  if(id==="hand-wand") return '<path d="M220 286 L252 214" stroke="#c9a36a" stroke-width="5"/><path d="M252 206 L256 216 L266 216 L258 222 L261 232 L252 226 L243 232 L246 222 L238 216 L248 216 Z" fill="#ffe08a" stroke="#4E3B31" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>';
   return "";
 }
 
@@ -442,7 +508,7 @@ function diagramSVG(kind){
 }
 
 
-let view = "map";
+let view = "home";
 let filter = "all";
 let mapMode = "map";
 let stationId = null;
@@ -450,15 +516,27 @@ let tab = "concept";
 let closetStyle = "korean";
 let closetSlot = "top";
 
+function navKey(v){ return v==="station" ? "map" : v; }
 function setNav(){
-  document.querySelectorAll(".nav button").forEach(b => b.classList.toggle("on", b.dataset.view===view || (view==="station" && b.dataset.view==="map")));
+  const k = navKey(view);
+  document.querySelectorAll(".dock button").forEach(b => b.classList.toggle("on", b.dataset.view===k));
+  document.querySelectorAll(".nav button").forEach(b => {
+    const g = b.dataset.go;
+    const on = g==="home" ? (k==="home" || k==="map") : g===k || (g==="closet" && k==="looks");
+    b.classList.toggle("on", on);
+  });
 }
-document.querySelectorAll(".nav button").forEach(b => b.onclick = () => { view = b.dataset.view; stationId=null; render(); });
+function go(v){ view = v; stationId = null; render(); window.scrollTo(0, 0); }
+document.querySelectorAll(".dock button").forEach(b => b.onclick = () => go(b.dataset.view));
+document.querySelectorAll(".nav button").forEach(b => b.onclick = () => go(b.dataset.go));
+$("#brandBtn").onclick = () => go("home");
 $("#avatarBtn").onclick = () => { view = "closet"; render(); };
 
 function render(){
   setNav(); paintHead();
-  if(view==="map") renderMap();
+  if(view==="home") renderHome();
+  else if(view==="map") renderMap();
+  else if(view==="looks") renderLooks();
   else if(view==="station") renderStation();
   else if(view==="closet") renderCloset();
   else if(view==="book") renderBook();
@@ -480,44 +558,47 @@ function stationPos(){
 function renderMap(){
   const pos = stationPos();
   const n = litCount();
+  const PASTEL = {chi:"#F6D49A", math:"#B9D9F2", sci:"#BFE0A8", soc:"#D3C4EE"};
   const lines = DATA.lines.map(l => {
     const ids = DATA.stations.filter(s=>s.line===l.id).map(s=>s.id);
     const a = pos[ids[0]], b = pos[ids[ids.length-1]];
     const dim = filter!=="all" && filter!==l.id;
-    return '<line x1="'+(a.x-28)+'" y1="'+a.y+'" x2="'+(b.x+28)+'" y2="'+b.y+'" stroke="'+l.color+'" stroke-width="14" stroke-linecap="round" opacity="'+(dim?0.18:1)+'"/>'
-      + '<text x="18" y="'+(a.y+6)+'" font-size="16" font-weight="800" fill="'+l.color+'" opacity="'+(dim?0.3:1)+'">'+l.name+'</text>';
+    const pc = PASTEL[l.id] || l.color;
+    return '<g opacity="'+(dim?0.18:1)+'"><line x1="'+(a.x-30)+'" y1="'+a.y+'" x2="'+(b.x+30)+'" y2="'+b.y+'" stroke="#4E3B31" stroke-width="20" stroke-linecap="round"/>'
+      + '<line x1="'+(a.x-28)+'" y1="'+a.y+'" x2="'+(b.x+28)+'" y2="'+b.y+'" stroke="'+pc+'" stroke-width="14" stroke-linecap="round"/></g>'
+      + '<text x="18" y="'+(a.y+6)+'" font-size="16" font-weight="800" fill="#4E3B31" opacity="'+(dim?0.3:1)+'">'+l.emoji+' '+l.name+'</text>';
   }).join("");
   const stations = DATA.stations.map(s => {
     const p = pos[s.id];
     const lit = stState(s.id).lit;
     const ln = lineOf(s.line);
     const dim = filter!=="all" && filter!==s.line;
-    const fill = lit ? ln.color : "#f4f1ec";
-    const stroke = lit ? "#fff" : "#d5cdc4";
+    const fill = lit ? (PASTEL[s.line] || ln.color) : "#FFFDF9";
     const labelY = (s.line==="math" || s.line==="soc") ? p.y + 40 : p.y - 26;
     return '<g class="st" data-id="'+s.id+'" role="button" aria-label="'+s.name+'" opacity="'+(dim?0.22:1)+'" style="cursor:pointer">'
-      + (lit?'<circle cx="'+p.x+'" cy="'+p.y+'" r="22" fill="'+ln.color+'" opacity=".25"/>':"")
-      + '<circle cx="'+p.x+'" cy="'+p.y+'" r="13" fill="'+fill+'" stroke="'+ln.color+'" stroke-width="4"/>'
-      + (lit?'<text x="'+p.x+'" y="'+(p.y+5)+'" text-anchor="middle" font-size="12" fill="#fff">★</text>':"")
-      + '<text x="'+p.x+'" y="'+labelY+'" text-anchor="middle" font-size="15" font-weight="700" fill="#3d342c">'+s.short+'</text></g>';
+      + '<rect x="'+(p.x-46)+'" y="'+(Math.min(p.y-18, labelY-18))+'" width="92" height="'+(Math.max(p.y+18, labelY+6)-Math.min(p.y-18, labelY-18))+'" fill="transparent"/>'
+      + (lit?'<circle cx="'+p.x+'" cy="'+p.y+'" r="21" fill="#FCE8B2" stroke="#4E3B31" stroke-width="2" stroke-dasharray="3 4"/>':"")
+      + '<circle cx="'+p.x+'" cy="'+p.y+'" r="13" fill="'+fill+'" stroke="#4E3B31" stroke-width="3"/>'
+      + (lit?'<text x="'+p.x+'" y="'+(p.y+5)+'" text-anchor="middle" font-size="13" fill="#4E3B31">★</text>':"")
+      + '<text x="'+p.x+'" y="'+labelY+'" text-anchor="middle" font-size="15" font-weight="700" fill="#4E3B31">'+s.short+'</text></g>';
   }).join("");
   const spots = [[250,205],[900,372],[430,548]];
   const transfers = DATA.transfers.map((t,i) => {
     const tx = spots[i][0], ty = spots[i][1];
-    const links = t.stations.map(id => { const p = pos[id]; return '<path d="M'+tx+' '+ty+' Q '+((tx+p.x)/2)+' '+((ty+p.y)/2)+' '+p.x+' '+p.y+'" fill="none" stroke="#e0b7a4" stroke-width="2" stroke-dasharray="5 5"/>'; }).join("");
-    return links + '<g class="tr" data-tr="'+t.id+'" style="cursor:pointer"><circle cx="'+tx+'" cy="'+ty+'" r="16" fill="#fff" stroke="#e8836b" stroke-width="3"/><circle cx="'+tx+'" cy="'+ty+'" r="8" fill="#fff" stroke="#e8836b" stroke-width="3"/><text x="'+(i===1?tx+22:tx)+'" y="'+(i===1?ty+5:ty-24)+'" text-anchor="'+(i===1?'start':'middle')+'" font-size="14" font-weight="800" fill="#c45d45">'+t.name+'</text></g>';
+    const links = t.stations.map(id => { const p = pos[id]; return '<path d="M'+tx+' '+ty+' Q '+((tx+p.x)/2)+' '+((ty+p.y)/2)+' '+p.x+' '+p.y+'" fill="none" stroke="#C9A98C" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="2 7"/>'; }).join("");
+    return links + '<g class="tr" data-tr="'+t.id+'" style="cursor:pointer"><circle cx="'+tx+'" cy="'+ty+'" r="24" fill="transparent"/><circle cx="'+tx+'" cy="'+ty+'" r="17" fill="#F8D5DB" stroke="#4E3B31" stroke-width="3"/><circle cx="'+tx+'" cy="'+ty+'" r="8" fill="#FFFDF9" stroke="#4E3B31" stroke-width="2.5"/><text x="'+(i===1?tx+22:tx)+'" y="'+(i===1?ty+5:ty-24)+'" text-anchor="'+(i===1?'start':'middle')+'" font-size="14" font-weight="800" fill="#4E3B31">'+t.name+'</text></g>';
   }).join("");
   const list = DATA.lines.map(l => '<h3>'+l.emoji+' '+l.name+'（'+l.pub+'）</h3>' + DATA.stations.filter(s=>s.line===l.id && (filter==="all"||filter===l.id)).map(s => {
     const lit = stState(s.id).lit;
     return '<button class="stationCard" data-id="'+s.id+'"><span class="dot" style="border-color:'+l.color+';background:'+(lit?l.color:"#f7f4ef")+'"></span><span><b>'+s.name+'</b><br><span class="muted">'+(lit?"已點亮 ★":"尚未點亮")+'</span></span></button>';
   }).join("")).join("") + '<h3>🔁 轉乘站</h3>' + DATA.transfers.map(t => '<button class="stationCard" data-tr="'+t.id+'"><span class="dot" style="border-color:#e8836b"></span><span><b>'+t.name+'</b><br><span class="muted">跨科交會</span></span></button>').join("");
 
-  app.innerHTML = '<div class="hero"><div><h1>小六 → 國一知識捷運圖</h1><p class="sub">四條路線、21 站。完成站內實力檢核，車站就會點亮。沒有計時，也沒有排名。</p></div>'
+  app.innerHTML = '<div class="hero"><div><h1>🚇 奶油小站・小六 → 國一知識捷運圖</h1><p class="sub">四條路線、21 站。完成站內實力檢核，車站就會點亮。沒有計時，也沒有排名。</p></div>'
     + '<div style="min-width:220px"><div class="row"><b>全網通車 '+n+'/21</b></div><div class="progress"><i style="width:'+(n/21*100).toFixed(1)+'%"></i></div></div></div>'
     + '<div class="filters"><button data-f="all" class="'+(filter==="all"?"on":"")+'">全部路線</button>'
     + DATA.lines.map(l=>'<button data-f="'+l.id+'" class="'+(filter===l.id?"on":"")+'">'+l.emoji+' '+l.name+'</button>').join("")
     + '<button data-mode="map" class="'+(mapMode==="map"?"on":"")+'">地圖</button><button data-mode="list" class="'+(mapMode==="list"?"on":"")+'">列表</button></div>'
-    + '<div class="mapwrap '+(mapMode==="list"?"hidden":"")+'"><svg viewBox="0 0 1200 740" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="知識捷運圖"><rect width="1200" height="740" fill="#fffdf9"/>'+lines+transfers+stations+'</svg></div>'
+    + '<div class="mapwrap '+(mapMode==="list"?"hidden":"")+'"><svg viewBox="0 0 1200 740" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="知識捷運圖"><rect width="1200" height="740" fill="#FFFDF9"/>'+mapDecor()+lines+transfers+stations+'</svg></div>'
     + '<div class="list" style="'+(mapMode==="list"?"display:block":"display:none")+'">'+list+'</div><div id="transferBox"></div>';
   app.querySelectorAll(".filters button[data-f]").forEach(b => b.onclick = () => { filter = b.dataset.f; renderMap(); });
   app.querySelectorAll(".filters button[data-mode]").forEach(b => b.onclick = () => { mapMode = b.dataset.mode; renderMap(); });
@@ -733,7 +814,7 @@ function startQuiz(s){
 
 function renderCloset(){
   const styleItems = ITEMS.filter(it => it.slot===closetSlot && (closetStyle==="all" || it.style===closetStyle || it.style==="base"));
-  app.innerHTML = '<div class="hero"><div><h1>👗 姊姊的換裝衣櫥</h1><p class="sub">開局就有基本款。漂亮的衣服用學習得到的設計券解鎖，不靠刷題。</p></div></div>'
+  app.innerHTML = '<div class="hero"><div><h1>👗 奶油小站・姊姊的換裝衣櫥</h1><p class="sub">開局就有基本款。漂亮的衣服用學習得到的設計券解鎖，不靠刷題。</p></div></div>'
     + '<div class="wardrobe"><div class="dollbox" id="doll">'+dollSVG(S.outfit)+'</div><div class="panel">'
     + '<div class="filters"><button data-style="korean" class="'+(closetStyle==="korean"?"on":"")+'">韓系日常</button><button data-style="academy" class="'+(closetStyle==="academy"?"on":"")+'">可愛學院</button><button data-style="classic" class="'+(closetStyle==="classic"?"on":"")+'">古風／奇幻魔法</button><button data-style="all" class="'+(closetStyle==="all"?"on":"")+'">全部</button></div>'
     + '<div class="filters">'+SLOTS.map(pair=>'<button data-slot="'+pair[0]+'" class="'+(closetSlot===pair[0]?"on":"")+'">'+pair[1]+'</button>').join("")+'</div>'
@@ -787,11 +868,129 @@ function paintLooks(){
 }
 function renderBook(){
   const ids = Object.keys(S.notes);
-  app.innerHTML = '<h1>📖 我的筆記本</h1><p class="sub">這裡收著你自己寫過的重點和口訣。</p>' + (ids.length ? ids.map(id => { const s = stOf(id); return s ? noteCardHTML(s) : ""; }).join("") : '<div class="panel">還沒有筆記。到任何一站的「筆記與自創口訣」寫下自己的話吧。</div>');
+  app.innerHTML = '<h1>📖 奶油小站・我的筆記本</h1><p class="sub">這裡收著你自己寫過的重點和口訣。</p>' + (ids.length ? ids.map(id => { const s = stOf(id); return s ? noteCardHTML(s) : ""; }).join("") : '<div class="panel">還沒有筆記。到任何一站的「筆記與自創口訣」寫下自己的話吧。</div>');
   ids.forEach(id => { const s = stOf(id); if(s) bindCardButtons(s); });
 }
+
+const COCOA = "#4E3B31";
+function mascotSVG(cls){
+  return '<svg class="'+(cls||"mascot")+'" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">'
+    + '<path d="M60 30 C58 18 50 12 40 14 C42 24 50 30 60 30 Z" fill="#A9D18E" stroke="#4E3B31" stroke-width="3" stroke-linejoin="round"/>'
+    + '<path d="M60 30 C62 16 72 10 82 14 C79 25 70 30 60 30 Z" fill="#BFE0A0" stroke="#4E3B31" stroke-width="3" stroke-linejoin="round"/>'
+    + '<path d="M60 30 V40" stroke="#4E3B31" stroke-width="3" stroke-linecap="round"/>'
+    + '<path d="M60 38 C34 38 18 56 18 76 C18 98 36 110 60 110 C84 110 102 98 102 76 C102 56 86 38 60 38 Z" fill="#FFF8EA" stroke="#4E3B31" stroke-width="3.2" stroke-linejoin="round"/>'
+    + '<path d="M30 62 C36 52 46 47 54 46" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".9"/>'
+    + '<circle cx="46" cy="76" r="4" fill="#4E3B31"/><circle cx="74" cy="76" r="4" fill="#4E3B31"/>'
+    + '<ellipse cx="36" cy="86" rx="7" ry="4" fill="#F4A9B4" opacity=".85"/><ellipse cx="84" cy="86" rx="7" ry="4" fill="#F4A9B4" opacity=".85"/>'
+    + '<path d="M55 86 Q60 91 65 86" stroke="#4E3B31" stroke-width="2.6" fill="none" stroke-linecap="round"/>'
+    + '</svg>';
+}
+function greetingText(){
+  const h = new Date().getHours();
+  const t = h < 5 ? "夜深了" : h < 11 ? "早安" : h < 14 ? "午安" : h < 18 ? "下午好" : "晚安";
+  const n = litCount();
+  const tail = n >= 21 ? "全部車站都點亮了，好厲害！" : n > 0 ? "已經點亮 "+n+" 站了，今天也慢慢來就好。" : "今天想去哪一站逛逛？記得喝水喔。";
+  return t + "，姊姊～" + tail;
+}
+function noticeText(){
+  const notes = Object.keys(S.notes).length;
+  if(notes) return "你已經寫了 "+notes+" 張自己的筆記，想複習時可以到「我的筆記」翻翻看。";
+  return "這裡沒有計時、也沒有排名。先用自己的話寫下重點，再想想為什麼，奶油小站長會陪著你。";
+}
+function flower(x, y, c){
+  return '<g><path d="M'+x+' '+(y+4)+' V'+(y+22)+'" stroke="#4E3B31" stroke-width="2.2" stroke-linecap="round"/><path d="M'+x+' '+(y+15)+' q-8 -2 -9 -8 q7 0 9 8" fill="#B7D79A" stroke="#4E3B31" stroke-width="1.8" stroke-linejoin="round"/>'
+    + '<circle cx="'+(x-5)+'" cy="'+y+'" r="4.5" fill="'+c+'" stroke="#4E3B31" stroke-width="2"/><circle cx="'+(x+5)+'" cy="'+y+'" r="4.5" fill="'+c+'" stroke="#4E3B31" stroke-width="2"/><circle cx="'+x+'" cy="'+(y-5)+'" r="4.5" fill="'+c+'" stroke="#4E3B31" stroke-width="2"/><circle cx="'+x+'" cy="'+(y+4)+'" r="4.5" fill="'+c+'" stroke="#4E3B31" stroke-width="2"/><circle cx="'+x+'" cy="'+y+'" r="2.6" fill="#FCE8B2" stroke="#4E3B31" stroke-width="1.6"/></g>';
+}
+function label(x, y, w, t1, t2){
+  return '<g class="lbl"><rect x="'+(x-w/2)+'" y="'+y+'" width="'+w+'" height="58" rx="18" fill="#FFFDF9" stroke="#4E3B31" stroke-width="2.8"/>'
+    + '<text x="'+x+'" y="'+(y+26)+'" text-anchor="middle" font-size="21" font-weight="900" fill="#4E3B31">'+t1+'</text>'
+    + '<text x="'+x+'" y="'+(y+47)+'" text-anchor="middle" font-size="14" fill="#8A7566">'+t2+'</text></g>';
+}
+function sceneSVG(){
+  const hedge = [];
+  for(let x=0; x<900; x+=50) hedge.push('M'+x+' 118 Q'+(x+25)+' 84 '+(x+50)+' 118');
+  return '<svg viewBox="0 0 900 470" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="奶油小站插畫場景">'
+    + '<rect width="900" height="560" fill="#E3F0D4" pointer-events="none"/>'
+    + '<rect y="0" width="900" height="120" fill="#DDEFFA" pointer-events="none"/>'
+    + '<g fill="#FFFDF9" stroke="#4E3B31" stroke-width="2.4" stroke-linejoin="round" opacity=".95"><path d="M90 60 q6 -22 28 -18 q8 -18 30 -8 q16 -12 28 6 q18 0 14 20 z"/><path d="M700 50 q6 -20 26 -16 q8 -16 28 -6 q16 -10 26 6 q16 0 12 16 z"/></g>'
+    + '<path d="M0 118 '+hedge.join(" ").replace(/^M0 118 /, "M0 118 ")+' V150 H0 Z" fill="#B9D9A0" stroke="#4E3B31" stroke-width="3" stroke-linejoin="round"/>'
+    + '<rect y="146" width="900" height="8" fill="#A9CC8E"/>'
+    + '<line x1="0" y1="150" x2="900" y2="150" stroke="#4E3B31" stroke-width="3"/>'
+    // station arch
+    + '<path d="M372 150 V96 Q372 52 450 52 Q528 52 528 96 V150" fill="#E8C5A0" stroke="#4E3B31" stroke-width="3" stroke-linejoin="round"/>'
+    + '<path d="M392 150 V100 Q392 74 450 74 Q508 74 508 100 V150 Z" fill="#FFF6E3" stroke="#4E3B31" stroke-width="3" stroke-linejoin="round"/>'
+    + '<circle cx="392" cy="70" r="6" fill="#FFFDF9" stroke="#4E3B31" stroke-width="2.4"/><circle cx="421" cy="56" r="6" fill="#FFFDF9" stroke="#4E3B31" stroke-width="2.4"/><circle cx="450" cy="51" r="6" fill="#FFFDF9" stroke="#4E3B31" stroke-width="2.4"/><circle cx="479" cy="56" r="6" fill="#FFFDF9" stroke="#4E3B31" stroke-width="2.4"/><circle cx="508" cy="70" r="6" fill="#FFFDF9" stroke="#4E3B31" stroke-width="2.4"/>'
+    + '<rect x="414" y="92" width="72" height="26" rx="13" fill="#FCE8B2" stroke="#4E3B31" stroke-width="2.6"/><text x="450" y="111" text-anchor="middle" font-size="15" font-weight="900" fill="#4E3B31">奶油小站</text>'
+    // stepping stones
+    + '<g fill="#F6EBD9" stroke="#4E3B31" stroke-width="2.2"><ellipse cx="450" cy="176" rx="15" ry="7"/><ellipse cx="450" cy="206" rx="15" ry="7"/></g>'
+    + flower(70, 214, "#F8D5DB") + flower(262, 200, "#FCE8B2") + flower(640, 206, "#F8D5DB") + flower(846, 222, "#E6DCF7")
+    + flower(96, 470, "#FCE8B2") + flower(300, 486, "#F8D5DB") + flower(612, 480, "#FCE8B2") + flower(830, 466, "#F8D5DB")
+    // spot 1: metro map board
+    + '<g class="spot" data-go="map" role="button" tabindex="0" aria-label="知識捷運圖"><rect x="40" y="180" width="220" height="272" fill="transparent"/>'
+    + '<path d="M150 262 L128 372 M150 262 L176 372" stroke="#4E3B31" stroke-width="4" stroke-linecap="round"/>'
+    + '<rect x="62" y="196" width="176" height="118" rx="16" fill="#FFFDF9" stroke="#4E3B31" stroke-width="3.2"/>'
+    + '<path d="M84 232 H214" stroke="#F2C27A" stroke-width="8" stroke-linecap="round"/><path d="M84 262 H214" stroke="#A9CFEE" stroke-width="8" stroke-linecap="round"/><path d="M84 292 H214" stroke="#AED59A" stroke-width="8" stroke-linecap="round"/>'
+    + '<g fill="#FFFDF9" stroke="#4E3B31" stroke-width="2.4"><circle cx="110" cy="232" r="6"/><circle cx="170" cy="232" r="6"/><circle cx="128" cy="262" r="6"/><circle cx="196" cy="262" r="6"/><circle cx="104" cy="292" r="6"/><circle cx="160" cy="292" r="6"/></g>'
+    + '<circle cx="170" cy="232" r="10" fill="none" stroke="#4E3B31" stroke-width="2" stroke-dasharray="2 3"/>'
+    + label(150, 372, 176, "捷運圖", "知識捷運圖・小六接國一")
+    + '</g>'
+    // spot 2: wardrobe
+    + '<g class="spot" data-go="closet" role="button" tabindex="0" aria-label="穿搭衣櫥"><rect x="350" y="180" width="200" height="272" fill="transparent"/>'
+    + '<rect x="372" y="214" width="156" height="150" rx="12" fill="#E8C5A0" stroke="#4E3B31" stroke-width="3.2"/>'
+    + '<line x1="450" y1="216" x2="450" y2="362" stroke="#4E3B31" stroke-width="2.6"/>'
+    + '<line x1="374" y1="290" x2="526" y2="290" stroke="#4E3B31" stroke-width="2.6"/>'
+    + '<circle cx="438" cy="252" r="4" fill="#4E3B31"/><circle cx="462" cy="252" r="4" fill="#4E3B31"/><circle cx="438" cy="326" r="4" fill="#4E3B31"/><circle cx="462" cy="326" r="4" fill="#4E3B31"/>'
+    + '<path d="M366 214 H534" stroke="#4E3B31" stroke-width="3.2" stroke-linecap="round"/>'
+    + '<rect x="384" y="188" width="34" height="26" rx="6" fill="#F8D5DB" stroke="#4E3B31" stroke-width="2.6"/>'
+    + '<path d="M440 214 V190 Q450 176 460 190 V214" fill="#D8EBC7" stroke="#4E3B31" stroke-width="2.6" stroke-linejoin="round"/>'
+    + '<rect x="484" y="184" width="30" height="30" rx="15" fill="#FCE8B2" stroke="#4E3B31" stroke-width="2.6"/>'
+    + '<path d="M372 364 V376 M528 364 V376" stroke="#4E3B31" stroke-width="4" stroke-linecap="round"/>'
+    + label(450, 372, 176, "衣櫥", "穿搭衣櫥・47 件服飾")
+    + '</g>'
+    // spot 3: notebook house
+    + '<g class="spot" data-go="book" role="button" tabindex="0" aria-label="我的筆記本"><rect x="640" y="180" width="220" height="272" fill="transparent"/>'
+    + '<rect x="676" y="236" width="150" height="128" rx="8" fill="#FFF8EA" stroke="#4E3B31" stroke-width="3.2"/>'
+    + '<path d="M660 244 L751 176 L842 244 Z" fill="#E9AEB4" stroke="#4E3B31" stroke-width="3.2" stroke-linejoin="round"/>'
+    + '<rect x="700" y="262" width="62" height="50" rx="6" fill="#D5E9F8" stroke="#4E3B31" stroke-width="2.6"/>'
+    + '<path d="M731 262 V312 M700 287 H762" stroke="#4E3B31" stroke-width="2.2"/>'
+    + '<path d="M782 364 V318 Q782 306 794 306 Q806 306 806 318 V364" fill="#E8C5A0" stroke="#4E3B31" stroke-width="2.6"/>'
+    + '<circle cx="799" cy="338" r="2.4" fill="#4E3B31"/>'
+    + '<rect x="676" y="352" width="150" height="12" fill="#F1E2CC" stroke="#4E3B31" stroke-width="2.4"/>'
+    + label(750, 372, 196, "筆記本", "我的筆記本・圖解與口訣")
+    + '</g>'
+    + '</svg>';
+}
+function renderHome(){
+  const n = litCount();
+  const notes = Object.keys(S.notes).length;
+  app.innerHTML = '<section class="greet">'+mascotSVG()+'<div class="bubble"><p class="hi">奶油小站長・小六接國一</p><p class="say" id="greetSay">'+greetingText()+'</p></div></section>'
+    + '<div class="notice"><span class="ic">📣</span><span>'+noticeText()+'</span></div>'
+    + '<div class="sect"><span>🌷</span><span>今天想去哪裡？</span></div>'
+    + '<div class="scene">'+sceneSVG()+'<div class="sceneCap">🌷 奶油小站的中央・我的學習小站</div></div>'
+    + '<button class="quick" data-go="looks"><span><span class="qt" style="display:block">📔 今天的穿搭手帳</span><span class="qs" style="display:block">把喜歡的造型存起來，也可以設成主畫面頭像</span></span><span style="font-size:22px">›</span></button>'
+    + '<div class="stats"><div class="stat s1"><b>'+n+'/21</b>點亮車站</div><div class="stat s2"><b>'+S.tickets+'</b>🎟️ 設計券</div><div class="stat s3"><b>'+notes+'</b>📖 我的筆記</div></div>';
+  app.querySelectorAll("[data-go]").forEach(g => {
+    g.addEventListener("click", () => go(g.getAttribute("data-go")));
+    g.addEventListener("keydown", e => { if(e.key==="Enter" || e.key===" "){ e.preventDefault(); go(g.getAttribute("data-go")); } });
+  });
+}
+function renderLooks(){
+  app.innerHTML = '<div class="hero"><div><h1>📔 奶油小站・穿搭手帳</h1><p class="sub">存下來的造型都在這裡。可以把最喜歡的一套設成主畫面頭像。</p></div><button class="btn pri" data-go="closet">👗 去衣櫥搭配新造型</button></div>'
+    + '<div class="panel"><div class="row"><b>目前的造型</b></div><div class="looks"><div class="look">'+dollSVG(S.outfit)+'<b>現在身上的穿搭</b></div></div></div>'
+    + '<h3>收藏的穿搭卡（'+S.looks.length+'）</h3><div class="looks" id="looks"></div>';
+  app.querySelectorAll("[data-go]").forEach(g => g.addEventListener("click", () => go(g.getAttribute("data-go"))));
+  paintLooks();
+}
+function mapDecor(){
+  const cloud = (x,y,s) => '<g transform="translate('+x+' '+y+') scale('+s+')" fill="#F1F7FC" stroke="#D5CABB" stroke-width="2" stroke-linejoin="round"><path d="M0 20 q4 -18 22 -14 q6 -16 26 -6 q14 -10 24 6 q16 0 12 14 z"/></g>';
+  const fl = (x,y,c) => '<g transform="translate('+x+' '+y+')"><circle cx="-6" cy="0" r="5" fill="'+c+'" stroke="#4E3B31" stroke-width="1.8"/><circle cx="6" cy="0" r="5" fill="'+c+'" stroke="#4E3B31" stroke-width="1.8"/><circle cx="0" cy="-6" r="5" fill="'+c+'" stroke="#4E3B31" stroke-width="1.8"/><circle cx="0" cy="5" r="5" fill="'+c+'" stroke="#4E3B31" stroke-width="1.8"/><circle cx="0" cy="0" r="3" fill="#FCE8B2" stroke="#4E3B31" stroke-width="1.5"/></g>';
+  return '<g aria-hidden="true" opacity=".9">'+cloud(520, 18, 1)+cloud(1040, 560, .9)+cloud(40, 690, .8)
+    + fl(1130, 60, "#F8D5DB") + fl(70, 380, "#FCE8B2") + fl(1140, 690, "#E6DCF7") + fl(640, 700, "#F8D5DB") + fl(1120, 200, "#FCE8B2")
+    + '</g>';
+}
+
 render();
-window.METRO = { get save(){ return S; }, version: "1.0.0", dec, items: ITEMS };
+window.METRO = { get save(){ return S; }, version: METRO_VERSION, dec, items: ITEMS };
 
 
 </script>
