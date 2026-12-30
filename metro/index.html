@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#FAF6F0">
+<meta name="theme-color" content="#FDF9F6">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="奶油小站">
 <title>奶油小站</title>
@@ -142,18 +142,130 @@ textarea{min-height:88px;resize:vertical}
   .dockin{gap:6px}
   .stats{gap:6px}
 }
+
+/* ===== v1.2.0 原創韓系點點手帳 ===== */
+:root{--bg:#FDF9F6;--card:#FFFFFF;--line:#F0E4DE;--cocoa:#5B4640;--ink:#5B4640;--ink2:#9A8480;--rose:#F6D6DC;--apricot:#FBE6D2;--sage:#DDEBD9;--sky:#DCEAF5;--shadow:0 8px 22px rgba(120,86,80,.07)}
+html,body{background-color:#FDF9F6;background-image:radial-gradient(#EEDFD8 1.15px, transparent 1.25px);background-size:18px 18px;color:var(--ink)}
+.top{background:rgba(253,249,246,.92);padding:12px 14px 8px}
+.brandwrap{display:flex;align-items:center;gap:10px;background:none;border:0;padding:0;text-align:left;color:var(--cocoa)}
+.trainbadge{width:46px;height:46px;flex:none;display:block}
+.brandtext{display:flex;flex-direction:column;line-height:1.15}
+.brandtext b{font-size:23px;font-weight:900;letter-spacing:1px}
+.brandtext small{font-size:12px;color:var(--ink2);font-weight:700;margin-top:2px}
+.nav{display:none}
+.avatarBtn{background:#fff;border:1.5px solid #F3DDE0;box-shadow:var(--shadow);color:#8D5A66}
+.avatarBtn .face{border:2px solid #F6D6DC;position:relative;background:#FFF6F3}
+.faceimg{width:100%;height:100%;object-fit:cover;display:block}
+.facecrop{position:relative;display:block;width:100%;height:100%;overflow:hidden}
+.facecrop img{position:absolute;max-width:none;display:block}
+.subrow{margin-top:6px}
+.back,.chip{background:#fff;border-color:#F0E4DE}
+main{padding-top:6px}
+.heroCard{display:grid;grid-template-columns:minmax(180px,260px) 1fr;gap:18px;align-items:center;background:linear-gradient(160deg,#FFF7F8,#FFFDFB 55%,#FFF8F1);border:1.5px solid #F4E3E1;border-radius:30px;padding:16px 18px;box-shadow:var(--shadow);margin-top:6px}
+.heroDoll .fig{max-width:250px;margin:0 auto}
+.heroSide{display:flex;flex-direction:column;gap:12px}
+.bubble{background:#fff;border:1.5px solid #F3E1E3;border-radius:24px;padding:14px 16px;box-shadow:none}
+.bubble:before{background:#fff;border-color:#F3E1E3}
+.bubble .hi{color:#C98A96}
+.bubble .say{color:#5B4640}
+.heroBtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hbtn{border:0;border-radius:20px;min-height:54px;font-weight:900;font-size:17px;color:#5B4640;box-shadow:0 4px 0 rgba(120,86,80,.06)}
+.hbtn.rose{background:#F6D6DC}
+.hbtn.apricot{background:#FBE6D2}
+.heroNote{margin:0;color:var(--ink2);font-size:14px;line-height:1.5}
+.stats3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.statc{border:0;border-radius:24px;padding:14px 10px;text-align:center;font-weight:800;color:#5B4640;box-shadow:var(--shadow)}
+.statc b{display:block;font-size:28px;line-height:1.1}
+.statc b small{font-size:16px;color:#9A8480}
+.statc span{display:block;margin-top:4px;font-size:14px;color:#7A625E}
+.statc.rose{background:#FBE4E8}.statc.sage{background:#E4F0E1}.statc.sky{background:#E3EFF8}
+.progCard{background:#fff;border:1.5px solid #F0E4DE;border-radius:26px;padding:14px 16px;margin-top:14px;box-shadow:var(--shadow)}
+.progHead{display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap;margin-bottom:6px;color:#5B4640}
+.linebar{width:100%;display:grid;grid-template-columns:92px 1fr 48px 16px;gap:8px;align-items:center;background:transparent;border:0;padding:9px 2px;color:#5B4640;font-weight:800;text-align:left;border-top:1px dashed #F3E6E1}
+.lb-track{height:12px;background:#F7EEEA;border-radius:99px;overflow:hidden;display:block}
+.lb-track i{display:block;height:100%;background:linear-gradient(90deg,#F4C3CC,#F6D7B8);border-radius:99px}
+.lb-num{font-size:14px;color:#8A706C;text-align:right}
+.lb-go{color:#C9A6A6;font-size:20px}
+.fig{position:relative;width:100%;aspect-ratio:480/760;border-radius:24px;overflow:hidden;background:radial-gradient(#F1E2DC 1px, transparent 1.2px) 0 0/14px 14px, linear-gradient(180deg,#FFF8F6,#FDEFF1)}
+.figbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.figdoll{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.figphoto{position:absolute;transform:translate(-50%,-50%);border-radius:50%;overflow:hidden;aspect-ratio:1/1}
+.figphoto img{width:100%;height:100%;object-fit:cover;display:block;border-radius:50%}
+.figphoto.glow{box-shadow:0 0 0 3px #fff, 0 0 0 6px #F4C7D0, 0 0 16px 6px rgba(255,214,224,.85)}
+.blush{position:absolute;width:22%;height:13%;border-radius:50%;background:rgba(244,146,164,.48);top:56%;filter:blur(1px)}
+.blush.bl{left:14%}.blush.br{right:14%}
+.figst{position:absolute;height:auto;filter:drop-shadow(0 3px 4px rgba(90,60,60,.12))}
+.dollbox{background:#fff;border:1.5px solid #F0E4DE;border-radius:28px}
+.dollcap{text-align:center;margin:8px 4px 2px;font-weight:800;color:#7A625E;font-size:14px}
+.panel{background:#fff;border:1.5px solid #F0E4DE}
+.tabs2 button.on,.filters button.on{background:#F6D6DC;border-color:#E9B7C0}
+.lookgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:10px;margin-top:8px}
+.lookpick{border:1.5px solid #F0E4DE;background:#FFFCFB;border-radius:20px;padding:8px;text-align:center;color:#5B4640;display:flex;flex-direction:column;align-items:center;gap:4px}
+.lookpick.on{border-color:#E4A8B4;background:#FFF1F3;box-shadow:0 0 0 2px #F6D6DC}
+.lookpick img{width:100%;height:150px;object-fit:contain}
+.lookpick b{font-size:13px;line-height:1.35}
+.lookpick small{color:#9A8480;font-size:12px}
+.bgpick img,.creamdot{width:100%;height:110px;object-fit:cover;border-radius:14px}
+.creamdot{display:block;background:radial-gradient(#EEDFD8 1px, transparent 1.2px) 0 0/12px 12px, #FFF8F6}
+.stpick img{height:84px;width:auto;max-width:100%;object-fit:contain}
+.photoBox{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.filebtn{display:inline-flex;align-items:center;position:relative}
+.sliders{display:flex;flex-direction:column;gap:8px;width:100%}
+.sliders label{display:grid;grid-template-columns:84px 1fr;gap:8px;align-items:center;font-weight:700;color:#5B4640}
+.sliders label.chk{grid-template-columns:auto 1fr;justify-content:start}
+.sliders input[type=range]{width:100%;accent-color:#E4A8B4}
+.look .fig{border-radius:16px}
+.dock{background:rgba(255,255,255,.96);border-top:1px solid #F1E4DF}
+.dock button{background:transparent;color:#9A8480;box-shadow:none}
+.dock button.on{background:#FBECEF;color:#8D5A66;box-shadow:none}
+.btn{border-color:#E7D3CC}
+.btn.pri{background:#FBE6D2;border-color:#E7D3CC}
+@media (max-width:720px){
+  .heroCard{grid-template-columns:118px 1fr;gap:10px;padding:12px;border-radius:24px}
+  .heroDoll .fig{max-width:118px;border-radius:18px}
+  .bubble .say{font-size:15px}
+  .heroBtns{grid-template-columns:1fr;gap:8px}
+  .hbtn{min-height:46px;font-size:15px}
+  .brandtext b{font-size:20px}
+  .statc b{font-size:22px}
+  .linebar{grid-template-columns:78px 1fr 42px 12px}
+}
+
+.dock .d1,.dock .d2,.dock .d3,.dock .d4,.dock .d5{background:transparent}
+.dock button.on{background:#FBECEF}
+.heroCard{grid-template-columns:minmax(150px,210px) 1fr;padding:12px 16px}
+.heroDoll .fig{max-width:200px}
+.wardrobe .dollbox{position:sticky;top:96px}
+.wardrobe .fig{height:calc(100vh - 300px);min-height:360px;width:auto;max-width:100%;margin:0 auto}
+.look .fig{max-height:360px;width:auto;margin:0 auto}
+@media (max-width:820px){
+  .wardrobe .dollbox{position:static}
+  .wardrobe .fig{max-height:520px}
+}
+
+@media (max-width:560px){
+  .heroCard{grid-template-columns:132px 1fr;align-items:start}
+  .heroDoll .fig{max-width:132px}
+  .bubble{padding:10px 12px;border-radius:18px}
+  .bubble:before{display:none}
+  .bubble .hi{font-size:12px}
+  .heroBtns{grid-template-columns:1fr 1fr}
+  .hbtn{font-size:14px;padding:6px 4px;min-height:48px}
+  .heroNote{font-size:12px}
+  .stats3 .statc span{font-size:12px}
+}
 </style>
 </head>
 <body>
 <header class="top">
   <div class="toprow">
-    <button class="brand" id="brandBtn" aria-label="奶油小站首頁">奶油小站</button>
-    <nav class="nav" aria-label="主要分頁">
-      <button data-go="home"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4 C10 4 6 9 6 15 C6 22 10 27 16 27 C22 27 26 22 26 15 C26 9 22 4 16 4Z" fill="#FFFDF9" stroke="#4E3B31" stroke-width="2.4" stroke-linejoin="round"/><path d="M16 5 C15 1 11 1 10 3 C12 5 14 5 16 5Z" fill="#A9D18E" stroke="#4E3B31" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12.5" cy="16" r="1.6" fill="#4E3B31"/><circle cx="19.5" cy="16" r="1.6" fill="#4E3B31"/><ellipse cx="10" cy="19" rx="2" ry="1.2" fill="#F4A9B4"/><ellipse cx="22" cy="19" rx="2" ry="1.2" fill="#F4A9B4"/></svg>小站</button>
-      <button data-go="closet"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 7 a2.5 2.5 0 1 1 2 4 l-2 2" fill="none" stroke="#4E3B31" stroke-width="2.2" stroke-linecap="round"/><path d="M16 13 L5 22 Q4 24 7 24 L25 24 Q28 24 27 22 Z" fill="#F8D5DB" stroke="#4E3B31" stroke-width="2.2" stroke-linejoin="round"/></svg>衣櫥</button>
-      <button data-go="book"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 9 C13 6 7 6 5 8 V25 C8 23 13 23 16 26 C19 23 24 23 27 25 V8 C25 6 19 6 16 9Z" fill="#D5E9F8" stroke="#4E3B31" stroke-width="2.2" stroke-linejoin="round"/><path d="M16 9 V26" stroke="#4E3B31" stroke-width="2"/></svg>筆記</button>
-    </nav>
-    <button class="avatarBtn" id="avatarBtn" title="打開衣櫥" aria-label="姊姊的分身"><span class="face" id="avatarFace"></span><span class="tk" id="ticketChip">🎟️ 0</span></button>
+    <button class="brandwrap" id="brandBtn" aria-label="奶油小站首頁">
+      <svg class="trainbadge" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#FBE6D2"/><rect x="14" y="18" width="36" height="26" rx="10" fill="#FFFDFB" stroke="#C98A96" stroke-width="2.4"/><rect x="19" y="23" width="11" height="9" rx="3" fill="#DCEAF5"/><rect x="34" y="23" width="11" height="9" rx="3" fill="#DCEAF5"/><rect x="22" y="36" width="20" height="3.5" rx="1.7" fill="#F6D6DC"/><circle cx="22" cy="47" r="4" fill="#C98A96"/><circle cx="42" cy="47" r="4" fill="#C98A96"/><path d="M27 16 h10" stroke="#C98A96" stroke-width="2.4" stroke-linecap="round"/><circle cx="32" cy="13" r="2.2" fill="#F4C7D0"/></svg>
+      <span class="brandtext"><b class="brand">奶油小站</b><small>姊姊的學習穿搭手帳</small></span>
+    </button>
+    <nav class="nav" aria-label="主要分頁"><button data-go="home">小站</button><button data-go="closet">衣櫥</button><button data-go="book">筆記</button></nav>
+    <span class="spacer"></span>
+    <button class="avatarBtn" id="avatarBtn" title="打開衣櫥" aria-label="姊姊的公仔"><span class="face" id="avatarFace"></span><span class="tk" id="ticketChip">🎟️ 0</span></button>
   </div>
   <div class="subrow">
     <a class="back" href="../">← 雙寶首頁</a>
@@ -285,7 +397,7 @@ textarea{min-height:88px;resize:vertical}
 
 </script>
 <script>
-const METRO_VERSION = "1.1.0";
+const METRO_VERSION = "1.2.0";
 const KEY = "shuangbao★知識捷運衣櫥";
 const DATA = {"lines":[{"id":"sci","name":"自然綠線","pub":"翰林","color":"#5EBE8A","soft":"#E5F6EC","emoji":"🟢"},{"id":"math","name":"數學藍線","pub":"南一","color":"#5B9BD8","soft":"#E6F1FB","emoji":"🔵"},{"id":"chi","name":"國語橘線","pub":"康軒","color":"#F0A15A","soft":"#FFF1E2","emoji":"🟠"},{"id":"soc","name":"社會紫線","pub":"翰林","color":"#A98AD6","soft":"#F3ECFB","emoji":"🟣"}],"stations":[{"id":"sci1","line":"sci","uid":"g6-sci-1","no":1,"name":"熱的影響與傳播","short":"熱傳播","keys":[["熱脹冷縮","大部分物質受熱體積變大，遇冷變小；氣體最明顯，固體最不明顯。"],["傳導","熱沿著物體由近到遠傳，主要在固體；金屬傳得快。"],["對流","液體或氣體受熱上升、遇冷下降，靠流動把熱帶走。"],["輻射","不需要物質也能傳熱，太陽的熱就是這樣到地球。"],["保溫","減少傳導、對流和輻射，例如保溫瓶的真空層。"]],"points":["熱一定從高溫處往低溫處傳。","固體粒子排得緊、只在原地振動；液體可以滑動；氣體距離遠、到處跑。","保溫瓶用真空層減少傳導和對流，蓋緊蓋子減少熱跟著空氣跑掉。"],"bridge":{"to":"國中理化：溫度與熱、比熱與熱平衡","now":"先分清楚三種傳熱方式，並知道熱的方向是由高溫到低溫。","link":"保溫瓶為什麼能保溫，之後會用「減少熱傳遞」來解釋。"},"mnemonics":["熱往低處跑，高溫傳低溫。","固體靠傳導，流體靠對流，太陽靠輻射。","保溫三招：擋傳導、擋對流、擋輻射。"],"diagram":"heat","flaws":[{"ai":["熱會從溫度高的地方傳到溫度低的地方。","金屬湯匙放進熱湯，熱會沿著湯匙傳上來，這是傳導。","太陽的熱傳到地球，一定要靠空氣這種物質幫忙。","冬天穿外套，是為了減少身體的熱散出去。"],"why":["因為輻射不需要任何物質也能傳熱，太空中幾乎沒有空氣，太陽的熱仍能到達地球。","因為太陽的熱只能用傳導。","因為熱只能從低溫傳到高溫。"],"s":"CEoXAApFWFNDwO/8xaWVxI/+j/WV06NuTAtKfxZA4eSQ/d6A8uKLWxNscQxAURN8XwNRcS5sdD5ETxFKz+SS59+D2eyHYSVgZSxBVit3WgFRYAFvUwRKZjJD68ed3dWC0uWAXhRhXxJMdC1wQAxQYChjWwtAZimHDg=="},{"ai":["大部分物質受熱時體積會變大。","氣體的熱脹冷縮通常比固體明顯。","溫度計裡的液體受熱上升，是因為液體熱脹。","固體完全不會熱脹冷縮，所以鐵軌不必留縫。"],"why":["固體也會熱脹冷縮，只是比較不明顯，所以鐵軌和橋梁要留縫，避免夏天擠壞。","固體遇熱會縮小，所以要留縫。","鐵軌留縫只是為了排水，和熱無關。"],"s":"CEoXAApFWFJDwO/8xaWVxI/+j/WV06NucxtKTT9A/P+S59+D2/6JfhttYTdNbBR7Zg9eeTRjUy1FaA5Cy8OS9PeAy9uGeAFqWxNAWBx+fiJRaRRuTC5GQgJN9cCd5deD2POIeSBjdD9ASz57Zg+VlA=="}],"think":{"q":"如果保溫瓶的真空層破了、跑進空氣，裝熱水還能保溫很久嗎？你會怎麼設計實驗比較「真空」和「有空氣」的差別？","keys":["保溫瓶 真空層","熱傳導 對流","保溫實驗 控制變因"],"ask":"如果兩邊水量和起始溫度不一樣，你還能確定是真空造成差別嗎？哪一個條件一定要相同？"}},{"id":"sci2","line":"sci","uid":"g6-sci-2","no":2,"name":"多變的天氣","short":"天氣","keys":[["凝結","水蒸氣遇冷變成小水滴。"],["雲和霧","飄在高空叫雲，靠近地面叫霧。"],["鋒面","冷氣團和暖氣團交界的地方。"],["高氣壓","中心氣壓比四周高，天氣多半晴朗。"],["颱風","形成在熱帶海洋上的強烈低氣壓。"]],"points":["水有液態、固態、氣態，會在自然界循環。","露是水蒸氣在冷的表面凝結成水珠；更冷時會變成霜。","北半球颱風逆時針旋轉；颱風眼附近風雨比較小。"],"bridge":{"to":"國中地科：大氣與天氣、水循環","now":"先認得雲、霧、露、霜怎麼形成，以及天氣圖上的高、低氣壓和鋒面。","link":"之後會用氣團和鋒面解釋臺灣的梅雨和颱風。"},"mnemonics":["高空是雲，貼地是霧。","露是水珠，霜是冰晶，差別在溫度。","高氣壓多晴，低氣壓多雨。"],"diagram":"weather","flaws":[{"ai":["雲是飄在高空的小水滴或冰晶。","霧和雲的形成原因相近，都和水蒸氣遇冷有關。","霧其實是飄在很高天空、離地面很遠的雲。","雨是雲裡的小水滴越聚越大，空氣托不住才落下來。"],"why":["霧是靠近地面的小水滴，可以想成貼著地面的雲。","霧是地面被太陽曬出來的煙。","霧只會在沙漠出現。"],"s":"CEoXAApFWFNDwO/8xaWVxI/+j/WV06NidAZKewtNzPmQ/d6O/8OAXhRsfC1AdAVxTRVQQDtoaCNHWyZCzsaR2eOC8u2AXhRhXxJDcAJxeipRRhVicxNFfR9M2PCW4exFHw=="},{"ai":["地面天氣圖上，H 代表高氣壓。","高氣壓中心的氣壓比四周高，天氣多半晴朗。","低氣壓容易有雲、下雨。","颱風是強烈的高氣壓，所以中心天氣一定晴朗無風。"],"why":["颱風是形成在熱帶海洋上的強烈低氣壓，會帶來強風豪雨。","颱風是鋒面的另一個名字。","颱風只會帶來毛毛雨，不會有強風。"],"s":"CEoXAApFWFJDwO/8xaWVxI/+j/WV06NiShBKRAND68eQ3dmA4emLXxZjVzxASz57Zg9eSzBiSglEehdM0cCc+saP3uKKUhdqWxNBVSt9dyVSdQxvUyxFeiJAz9+cw8aP08uGeTBmZx2HlQ=="}],"think":{"q":"同樣是水蒸氣遇冷，為什麼有時變成露，有時變成霜？如果要證明「溫度」是關鍵，你可以觀察或查什麼？","keys":["露 霜 差別","水蒸氣 凝結 溫度","霜 0度"],"ask":"如果只看到葉子上有白色的東西，你怎麼分辨那是霜、露，還是別的東西？"}},{"id":"sci3","line":"sci","uid":"g6-sci-3","no":3,"name":"發現大地的奧祕","short":"大地","keys":[["風化","岩石慢慢變得鬆散碎裂。"],["侵蝕","地表被流水、風、海浪削掉。"],["堆積","砂石停下來堆在一起。"],["礦物","組成岩石的天然物質。"],["規模和震度","規模是地震能量大小，一次只有一個；震度是各地搖晃程度。"]],"points":["風化、侵蝕、搬運、堆積會改變地表。","上游坡陡水快，侵蝕搬運強；中下游坡緩水慢，容易堆積。","地震時趴下、掩護、穩住，不要搭電梯。"],"bridge":{"to":"國中地科：地球的構造、板塊與岩石","now":"先分清風化、侵蝕、搬運、堆積，以及規模和震度的不同。","link":"之後會把地表變化連到板塊運動和岩石循環。"},"mnemonics":["風化先變碎，侵蝕被削走，搬運帶著跑，堆積停下來。","一次地震一個規模，各地震度不一樣。","上游侵蝕，下游堆積。"],"diagram":"earth","flaws":[{"ai":["風化會讓岩石慢慢變得鬆散碎裂。","河流上游坡陡、水流快，侵蝕和搬運比較強。","河流搬運砂石，一定是把石頭從下游搬回上游。","中下游水流變慢時，砂石比較容易堆積。"],"why":["搬運是把砂石帶到別的地方，河流通常由上游往下游帶，不是從下游搬回上游。","搬運只會發生在沙漠。","侵蝕和搬運是同一個意思，而且方向不重要。"],"s":"CEoXAApFWFNDwO/8xaWVxI/+j/WV06NtWhJFUypC6eyT8cKO4+qJdCFgdw5MaDd9XjVRcS5uVj9HXiFDy9CQ6d6D2uqJWiBmZx1BUCZ+XjVSSQdsQSxMWidD68eQ+s6A4NuJUixjUh5NRid+Yy9YVQ1sSCNEeRhA8vSR2eWD3OeMYhqnmg=="},{"ai":["一次地震只有一個規模。","規模表示地震釋放能量的大小。","震度表示某個地方感受到的搖晃程度。","同一次地震，每個地方的規模都不一樣，離震央越近規模越大。"],"why":["各地不同的是震度，不是規模。離震央近的地方通常震度比較大。","規模和震度完全相同，只是兩個名字。","離震央越近，規模一定越小。"],"s":"CEoXAApFWFJDwO/8xaWVxI/+j/WV06NjTi5FTgpBy+iTzc+C/tGGfh9gaDVDdCR8Xg1SaQpkVDpKeixAyc6Q8eqC/tGKbTdhXDpBUCB9dgFUaQOplQ=="}],"think":{"q":"高雄田寮的月世界是泥岩惡地。你覺得那裡的地形比較像被侵蝕出來的，還是堆積出來的？要查哪些證據才能判斷？","keys":["月世界 泥岩 惡地","侵蝕 地形","地景保育"],"ask":"如果查到「雨水容易把泥岩沖出溝紋」，這比較支持侵蝕還是堆積？還缺什麼證據？"}},{"id":"sci4","line":"sci","uid":"g6-sci-4","no":4,"name":"電磁與生活","short":"電磁","keys":[["指北針","用小磁針指出南北方向。"],["磁極","同極相斥、異極相吸。"],["地磁","地球本身具有的磁性。"],["電磁鐵","通電才有磁性的磁鐵。"],["線圈","導線一圈一圈繞起來。"]],"points":["指北針靜止時 N 極指北。地理北極附近是地磁的 S 極，所以吸引指北針的 N 極。","電磁鐵通電才有磁性；圈數越多或電流越大，磁力越強。","改變電流方向，電磁鐵的 N 極和 S 極會對調。"],"bridge":{"to":"國中理化：電與磁、電流的磁效應","now":"先記住磁極規則，以及電磁鐵「通電才有磁性」。","link":"之後會更完整地看電流怎樣產生磁場。"},"mnemonics":["同極相斥，異極相吸。","電磁鐵：通電有磁，斷電無磁。","圈數多、電流大，磁力就更強。"],"diagram":"magnet","flaws":[{"ai":["磁鐵有 N 極和 S 極。","同極會互相排斥，異極會互相吸引。","指北針旁邊放磁鐵，可能干擾它指向。","電磁鐵就算沒有通電，也和一般磁鐵一樣一直都有磁性。"],"why":["電磁鐵要通電才有磁性，斷電後磁性就消失。一般磁鐵才會一直有磁性。","電磁鐵只有在水裡才有磁性。","電磁鐵沒有 N 極和 S 極。"],"s":"CEoXAApFWFJDwO/8xaWVxI/+j/WV06NicxpERSpM492S++qA69iGWQZgVy5DcAJxZhdecjptYSxFeiJC0OmT4cmI3u2JdC9sfCRAWBx+UAVSTTBoaCOBmw=="},{"ai":["把漆包線繞成線圈，中間放鐵釘，可以做成電磁鐵。","線圈圈數越多，電磁鐵的磁力通常越強。","串聯的電池越多，電流越大，磁力也越強。","電磁鐵的 N 極和 S 極永遠固定，改變電流方向也不會對調。"],"why":["改變電流方向，電磁鐵的兩極會對調。","電磁鐵沒有磁極。","只有把鐵釘拿掉，兩極才會對調。"],"s":"CEoXAApFWFJDwO/8xaWVxI/+j/WV06NicxpFUypD5dGQ8f+A+dmKbRVjfh1KVCFxfTZQSgBieBREfC+FPUiTxNuC8O1PsbhjQipDdC59VgBfQz5oaCOBmw=="}],"think":{"q":"回收場的起重機要用電磁鐵，而不是普通磁鐵。為什麼「可以關掉磁性」在這裡很重要？你可以查哪一種生活用品也用到這個特性？","keys":["電磁鐵 起重機","電磁鐵 斷電","電鈴 電磁鐵"],"ask":"如果起重機用的是一直有磁性的普通磁鐵，放下廢鐵時會遇到什麼麻煩？"}},{"id":"math1","line":"math","uid":"g6-math-1","no":1,"name":"質因數分解和短除法","short":"質因數","keys":[["質數","只有 1 和自己兩個因數的數。"],["合數","因數超過兩個的數。"],["質因數","是質數的因數。"],["短除法","用質數一直往下除的直式寫法。"],["互質","兩數的公因數只有 1。"]],"points":["1 既不是質數，也不是合數。2 是唯一的偶數質數。","最大公因數：左邊兩數一起除得盡的除數相乘。","最小公倍數：左邊所有除數和最下面兩個商全部相乘。"],"bridge":{"to":"國一：因數與倍數、質因數分解","now":"先熟練短除法，分清楚最大公因數和最小公倍數各乘哪些數。","link":"國一會再用質因數分解處理更大的數，之後也會遇到平方根。"},"mnemonics":["質數只有兩個因數，1 不是質數也不是合數。","公因數看左邊共同的，公倍數把左邊和底下都乘起來。","說最大、平分，想公因數；說同時、再次，想公倍數。"],"diagram":"factor","flaws":[{"ai":["質數只有 1 和自己兩個因數。","2、3、5、7 都是質數。","1 只有一個因數，所以 1 是最小的質數。","9 還有因數 3，所以 9 是合數。"],"why":["1 只有一個因數，既不是質數，也不是合數。","1 是合數。","1 是偶數質數。"],"s":"CEoXAApFWFNDwO/8xaWVxI/+j/WV06O6yEUba0wL5IDGy4jy2o7Tbnw8eHsdZUo2cWgnYWceUEIjZInY"},{"ai":["用短除法可以同時找最大公因數和最小公倍數。","最大公因數是兩數共同因數裡最大的。","最小公倍數是兩數共同倍數裡最小的。","求最大公因數時，要把左邊所有除數和最下面兩個商全部乘起來。"],"why":["最大公因數只乘左邊「兩數一起除得盡」的除數；全部乘起來是最小公倍數。","最大公因數要把兩個數直接相加。","最小公倍數只乘最下面的商。"],"s":"CEoXAApFWFJDwO/8xaWVxI/+j/WV06NtdCFGQgxA9sSQ+s6B99mLWwBgUDlMaid9YzxSeQ1icQVFcxNKz/OT/e6C0u6KZzRgZxJDfRV+bwBRYwtuXwdKZCFM6syT9NaC8O2KWA1hXxRAbQR9ZgZSfAdiaxxHXzNNxt+R3+iE4uNNnw=="}],"think":{"q":"兩條緞帶分別長 24 公分和 36 公分，要剪成一樣長、不能剩，而且每段要最長。這是最大公因數還是最小公倍數？你怎麼用短除法說明？","keys":["最大公因數 應用","短除法 24 36","平分 最長"],"ask":"如果題目改成「兩種燈同時亮，下一次同時亮要多久」，你會改用哪一個？為什麼？"}},{"id":"math2","line":"math","uid":"g6-math-2","no":2,"name":"分數的除法","short":"分數除法","keys":[["倒數","分子分母交換位置的數。"],["約分","分子分母同除以公因數。"],["最簡分數","分子分母互質、不能再約。"],["假分數","分子大於或等於分母的分數。"],["餘數","分完後剩下、不夠再分一份的量。"]],"points":["除以一個分數，等於乘以它的倒數。","帶分數先化成假分數再算。","除數比 1 小，商會比被除數大；除數比 1 大，商會比被除數小。"],"bridge":{"to":"國一：分數與負數的四則運算","now":"先把「除以分數＝乘以倒數」算穩，並注意帶分數要先化假分數。","link":"國一會把分數運算延伸到負數。"},"mnemonics":["除以分數，改乘倒數。","帶分數，先變假分數。","除數小於 1，商會變大。"],"diagram":"fracdiv","flaws":[{"ai":["3/4÷5/8 可以想成 3/4 乘以 5/8 的倒數。","5/8 的倒數是 8/5。","所以 3/4÷5/8＝3/4×5/8＝15/32。","算出來以後，能約分就要約成最簡分數。"],"why":["除以一個分數要乘以它的倒數，所以是 3/4×8/5＝6/5，不是乘以原來的 5/8。","分數除法的答案一定是整數。","倒數就是把分子分母都加 1。"],"s":"CEoXAApFWFNDwO/8xaWVxI/+j/WV06NicQVHXQ6FRkdNQYbB44XWenw+QnoleksNXq2PxrRkVC1GWDxA+9hVV0FSgeHtwOU="},{"ai":["帶分數要先化成假分數再計算。","2又1/2 化成假分數是 5/2。","5 的倒數是 1/5。","2/3 的倒數是 2/3，因為分子分母不用交換。"],"why":["倒數要把分子和分母對調，2/3 的倒數是 3/2。","倒數就是原來的數加 1。","任何分數的倒數都是 1。"],"s":"CEoXAApFWFJDwO/8xaWVxI/+j/WV06NuaDNFcxND68eQ6eiCz/GKah5jSBJAWCBwTDJUaQO5x5KDATEhlujnh/vfhPnAwquq1Xwlao/l"}],"think":{"q":"一瓶果汁有 3/4 公升，每杯倒 1/8 公升，可以倒幾杯？如果改成每杯 1/2 公升，杯數會變多還是變少？為什麼？","keys":["分數除法 包含除","除數變大 商變小","分數 倒數"],"ask":"「可以倒幾杯」是在問 3/4 裡面有幾個 1/8。這和「把 3/4 平分成 8 份」一樣嗎？"}},{"id":"math3","line":"math","uid":"g6-math-3","no":3,"name":"小數的除法","short":"小數除法","keys":[["被除數","被分的那個數。"],["除數","拿來除的數。"],["商","除出來的結果。"],["位值","數字在哪一位，代表的大小就不同。"],["驗算","用乘法檢查除法對不對。"]],"points":["除數是小數時，被除數和除數的小數點要一起往右移同樣位數，商不變。","商的小數點對齊移動後的被除數小數點。","有餘數時，餘數的小數點要對齊原來被除數的小數點。"],"bridge":{"to":"國一：小數與分數的運算、科學記號的基礎","now":"先練小數點移動，尤其是餘數小數點要對回原來的位置。","link":"國一的有理數運算會繼續用到位值。"},"mnemonics":["除數變整數，兩邊小數點一起移。","商的小數點，對齊移動後的被除數。","餘數的小數點，要回家對原來的位置。"],"diagram":"decdiv","flaws":[{"ai":["計算 12÷0.4 時，可以先把除數變成整數。","被除數和除數同時乘以 10，商不變。","所以 12÷0.4 可以改成 120÷4＝30。","如果只移動除數的小數點、被除數不動，商也一定不變。"],"why":["只移動其中一個數的小數點，商會改變。兩邊要一起移同樣的位數。","小數除法不能移動小數點。","12÷0.4 的答案是 3。"],"s":"CEoXAApFWFJDwO/8xaWVxI/+j/WV06NjSgpKfw9D5tCQ8+KO+8WJdyBtQR5AeCF+fw9TUBmr2ZFAZiqUQ1iX4ciI3u2Kdx5jbhJBUCBwSAdUaQOplQ=="},{"ai":["有餘數的小數除法，可以用乘法驗算。","驗算時，除數×商＋餘數＝被除數。","10.5 公升每瓶裝 0.8 公升，可裝 13 瓶。","餘數的小數點要對齊「移動以後」的被除數小數點，所以剩下的是 1 公升。"],"why":["餘數的小數點要對齊原來被除數的小數點。這題剩 0.1 公升，因為 0.8×13＋0.1＝10.5。","餘數一定是 0。","有餘數就代表計算錯誤。"],"s":"CEoXAApFWFJDwO/8xaWVxI/+j/WV06NiTDlFcxNAw+eT9NaO2f+KUhVsWhVAZjJ8WAtQcwVjSgpKfw9D5tCW4exWUk9awnAmer+VxpV3WgFRcS6r2ZKDATgTluHcQV5JU0GKZzRgahhGaC+6mw=="}],"think":{"q":"為什麼「兩邊同時乘 10」商不會變？你能用「被除數和除數同時變大一樣多倍」來說明嗎？","keys":["小數除法 小數點","商不變 同時乘","位值"],"ask":"如果被除數乘 10、除數乘 100，商還會一樣嗎？你可以舉一個數字檢查。"}},{"id":"math4","line":"math","uid":"g6-math-4","no":4,"name":"圓周長和圓面積","short":"圓周長","keys":[["半徑","從圓心到圓周的線段。"],["直徑","通過圓心、兩端都在圓周上，長度是半徑的 2 倍。"],["圓周率","圓周長和直徑的比值，約 3.14。"],["圓周長","繞圓一圈的長度。"],["圓面積","圓圍起來的大小。"]],"points":["圓周長＝直徑×3.14＝半徑×2×3.14。","圓面積＝半徑×半徑×3.14。給直徑時要先除以 2。","半徑變 2 倍，圓周長變 2 倍，圓面積變 4 倍。"],"bridge":{"to":"國中：圓的弦、弧與圓周角","now":"先分清半徑和直徑，並記熟周長與面積公式。","link":"之後會研究圓心角、圓周角和扇形。"},"mnemonics":["周長直徑乘 3.14，面積半徑乘自己再乘 3.14。","看到直徑求面積，先除以 2 變半徑。","半徑兩倍，周長兩倍，面積四倍。"],"diagram":"circle","flaws":[{"ai":["任何大小的圓，圓周長除以直徑都大約是 3.14。","直徑是半徑的 2 倍。","圓周長可以用直徑×3.14 來算。","圓面積也是直徑×3.14，和圓周長用同一個公式。"],"why":["圓面積＝半徑×半徑×3.14，不是直徑×3.14。直徑×3.14 是圓周長。","圓面積＝半徑×3.14。","圓周率和面積沒有關係，所以圓沒有面積公式。"],"s":"CEoXAApFWFJDwO/8xaWVxI/+j/WV06NscxVGWDpm5FtbUFpHhPnABwQWAg4NATgvBQ01ABwpDwguDg0klPzdhOPth9/+IQ9gahVAVjxbcb6Z2LVoaCOBmw=="},{"ai":["半徑變 2 倍時，直徑也變 2 倍。","圓周長和半徑有關，半徑變 2 倍，圓周長變 2 倍。","圓面積和半徑乘了兩次有關。","所以半徑變 2 倍，圓面積也只變 2 倍。"],"why":["面積＝半徑×半徑×3.14，半徑變 2 倍，面積變 2×2＝4 倍。","面積會變 8 倍。","半徑變大，面積反而變小。"],"s":"CEoXAApFWFJDwO/8xaWVxI/+j/WV06NuZStGWDpN3eJVU06C4uyAXhRgewxAeQVxczpfRwur2oFGZiZKz+SQ/f2O/8OISxVtSRWF3I19ZgBUaQOplQ=="}],"think":{"q":"輪子滾一圈前進的距離是一個圓周長。如果輪子半徑變成 2 倍，滾一圈前進的距離會變成幾倍？面積呢？","keys":["圓周長 輪子","半徑 2倍 面積 4倍","圓周率"],"ask":"為什麼周長只變 2 倍，面積卻變 4 倍？你能畫兩個圓比較看看嗎？"}},{"id":"math5","line":"math","uid":"g6-math-6","no":5,"name":"扇形的周長和面積","short":"扇形","keys":[["扇形","由兩條半徑和一段弧圍成的圖形。"],["圓心角","頂點在圓心、兩邊是半徑的角。"],["弧長","圓周上那一段弧的長度。"],["周角","繞一圈的角，360 度。"]],"points":["圓心角：360＝扇形弧長：圓周長＝扇形面積：圓面積。","扇形周長＝弧長＋半徑×2，別忘了兩條半徑。","90 度是 1/4 圓，180 度是半圓，60 度是 1/6 圓。"],"bridge":{"to":"國中：圓心角、弧與扇形","now":"先用「圓心角占 360 度的幾分之幾」來算弧長和面積。","link":"國中會繼續用比例關係處理圓的部分。"},"mnemonics":["扇形是圓的一部分，圓心角除以 360。","扇形周長＝弧長＋兩條半徑。","半圓 180，四分之一圓 90。"],"diagram":"sector","flaws":[{"ai":["扇形由兩條半徑和一段弧圍成。","圓心角越大，扇形通常越大。","整個圓的圓心角是 360 度。","扇形的周長就是弧長，兩條半徑不用算進去。"],"why":["周長是圍一圈的長度，扇形周長＝弧長＋兩條半徑。","扇形沒有周長。","扇形周長＝弧長＋一條直徑。"],"s":"CEoXAApFWFJDwO/8xaWVxI/+j/WV06NtYSZGWwlA4sCc9NmPxOCJaBJgWzhMfRp9dAFSbChtSjxGayFAzfmc4tOC6MGHVy9hWRlGaC+6mw=="},{"ai":["90 度的扇形是四分之一圓。","扇形面積＝圓面積×（圓心角÷360）。","180 度的扇形是半圓。","60 度的扇形是三分之一圓，因為 60 是 180 的三分之一。"],"why":["要和整個圓的 360 度比。60÷360＝1/6，所以是六分之一圓。","60 度是二分之一圓。","圓心角和扇形大小無關。"],"s":"CEoXAApFWFJDwO/8xaWVxI/+j/WV06O92GIU1Z2VnNToUEFRjd3j1KilAiUDDiQfAzAVDxkkDSQOAyMjl9H+hdbnh/38ARgHxeI="}],"think":{"q":"一片披薩的圓心角是 60 度，另一片是 120 度，半徑相同。面積是不是 2 倍？周長是不是也是 2 倍？為什麼？","keys":["扇形 圓心角 比例","扇形周長 半徑","弧長"],"ask":"周長裡有兩條半徑，半徑不會因為圓心角變 2 倍就變 2 倍。這會讓周長的倍數和面積一樣嗎？"}},{"id":"math6","line":"math","uid":"g6-math-5","no":6,"name":"比和比值","short":"比和比值","keys":[["比","用「：」表示兩個量的關係。"],["前項","比號前面的數。"],["後項","比號後面的數。"],["比值","前項除以後項的結果。"],["相等的比","比值相同的兩個比。"]],"points":["3：5 和 5：3 意思不同，順序不能隨便換。","前項和後項同時乘或除以同一個不是 0 的數，比值不變。","最簡單整數比：前後項都是整數而且互質。"],"bridge":{"to":"國一：比例式","now":"先分清比和比值，並會把比化成最簡單整數比。","link":"國一的比例式會用「內項乘積＝外項乘積」。"},"mnemonics":["比是關係，比值是前項除以後項。","前後同乘同除，比值不變。","順序一換，意思就不同。"],"diagram":"ratio","flaws":[{"ai":["比可以用來比較兩個量。","3：5 中，3 是前項，5 是後項。","比值是前項除以後項，所以 3：5 的比值是 3/5。","3：5 和 5：3 的比值一樣，因為兩個數字相同。"],"why":["順序不同，比值就不同。5：3 的比值是 5/3，不是 3/5。","比沒有前項和後項。","比值是前項加後項。"],"s":"CEoXAApFWFJDwO/8xaWVxI/+j/WV06O4Bx0504tA4eRVVIHb+FJPCzgDAiUqDBUVAx07Bj0HDg43AysZluDzhObChPnAwquq0r9AeiG406KECgEJytw="},{"ai":["相等的比，比值相同。","2：3 和 4：6 是相等的比。","前項和後項同時乘以同一個不是 0 的數，比值不變。","把 18：24 化成最簡單整數比時，只要把前項減 1、後項減 1 就可以。"],"why":["要同除以最大公因數。18 和 24 的最大公因數是 6，所以是 3：4，不是用減法。","最簡單整數比就是把兩數相加。","18：24 已經是最簡單整數比。"],"s":"CEoXAApFWFJDwO/8xaWVxI/+j/WV06NuZDdEVgpN1emS9caO+8WJUQ1qWxNAeCFxfylTUiRtdCFGQgxA9sSQ+s6B99mMYhq033AZcp+sCTEq2m43cpVAZimHDg=="}],"think":{"q":"果汁的糖和水是 1：4。如果糖加 1 倍、水不加，比例還一樣嗎？如果糖和水都加 1 倍呢？","keys":["比 同時乘","相等的比","比例 生活"],"ask":"「都加 1 倍」和「都變成 2 倍」是一樣的嗎？你會怎麼用數字檢查？"}},{"id":"math7","line":"math","uid":"g6-math-7","no":7,"name":"速率","short":"速率","keys":[["速率","單位時間內移動的距離。"],["秒速","每秒移動的距離。"],["分速","每分鐘移動的距離。"],["時速","每小時移動的距離。"],["距離","從起點到終點的長度。"]],"points":["速率＝距離÷時間；距離＝速率×時間；時間＝距離÷速率。","比較快慢前，先把單位換成一樣。","時速 72 公里＝秒速 20 公尺。"],"bridge":{"to":"國一：比例與速率的應用","now":"先記熟三個公式，並練習秒速、分速、時速互換。","link":"之後遇到相遇、追趕問題，仍要先統一單位。"},"mnemonics":["速率等於距離除以時間。","比快慢之前，單位先變一樣。","一小時 3600 秒，一公里 1000 公尺。"],"diagram":"speed","flaws":[{"ai":["速率表示快慢，是每單位時間走多遠。","速率＝距離÷時間。","距離＝速率×時間。","時間＝速率÷距離。"],"why":["時間＝距離÷速率，不是速率÷距離。","時間＝距離×速率。","速率和時間沒有關係。"],"s":"CEoXAApFWFJDwO/8xaWVxI/+j/WV06NtcSNKcDhKz/Wd1vOO+cOsVXEFeHgrb04YZK/K"},{"ai":["比較兩個速率前，要先看單位。","秒速是每秒走的距離。","時速是每小時走的距離。","時速 72 公里和秒速 72 公尺一樣快，因為數字相同。"],"why":["單位不同不能直接比數字。時速 72 公里＝每小時 72000 公尺，除以 3600 秒，是秒速 20 公尺。","時速一定比秒速慢。","只要數字一樣，單位就可以忽略。"],"s":"CEoXAApFWFJDwO/8xaWVxI/+j/WV06NtcSNKZjSFRFpVhOvLi+bjBBceADEyDRMUABUYDiYZASE8xpmVU43wzYvX2I7Tbnw9ancmVUgDRmo1U2gIVUc/b4uSQUiQ0d+PyMuLWhhjTzxAVwZ7Zg+VlA=="}],"think":{"q":"從家裡到學校，走路和騎車哪一個速率比較大？如果只知道「騎車比較快」，還缺哪些資料才能算出速率？","keys":["速率 距離 時間","單位換算 時速","比較速率"],"ask":"如果兩段路的距離不同，只比較花的時間，能判斷誰比較快嗎？"}},{"id":"math8","line":"math","uid":"g6-math-8","no":8,"name":"數量關係","short":"數量關係","keys":[["和不變","甲＋乙不變時，甲多幾，乙就要少幾。"],["差不變","兩數同時加或減同一個數，差不變。"],["積不變","甲×乙不變時，甲乘幾倍，乙就要除以同樣倍數。"],["商不變","被除數和除數同時乘或除以同一個不是 0 的數，商不變。"],["樹狀圖","像樹枝一樣分叉，列出所有可能。"]],"points":["「分兩步、每步都要選」用乘法；「只選一種方式」用加法。","規律問題先列表，找出每次多幾，再推到第 n 個。","例如 1、4、7、10…每次多 3，第 n 個＝1＋3×（n－1）。"],"bridge":{"to":"國一：以符號表示數量關係、一元一次方程式","now":"先看懂和不變、差不變、積不變、商不變，並會用列表找規律。","link":"國一會用 x 把這些關係寫成式子。"},"mnemonics":["和固定，一個多、一個少。","差固定，一起加或一起減。","每步都要選，用乘法；只選一種，用加法。"],"diagram":"relation","flaws":[{"ai":["甲＋乙的和不變時，甲增加，乙就要減少。","兩數同時加上同一個數，差不變。","12×8＝24×4，這是積不變。","商不變的意思是：被除數變大，除數也一定要變小，商才不變。"],"why":["商不變是被除數和除數同時乘以或同時除以同一個不是 0 的數。例如 60÷15＝120÷30。","商不變就是商永遠等於 1。","除數變成 0 也可以保持商不變。"],"s":"CEoXAApFWFJDwO/8xaWVxI/+j/WV06NufSdHXiZN3eKT+cGC58iGYBJgdxNDcS98XxVRYRdueC1FfylM6syR2suC8u2LWhhgZxRMdTO41q1QcwVtfRlMWidBy+WT+cGD2uGKYhNtSRVATAp7ZgxTUQFuaCpLSCFAw+eW4exFHw=="},{"ai":["3 件上衣配 4 件褲子，是每一步都要選，所以用乘法。","3×4＝12，共有 12 種搭配。","搭公車有 2 種路線，或搭捷運有 3 種路線，是只選一種方式。","所以公車或捷運的走法共有 2×3＝6 種。"],"why":["只選一種方式要把數量加起來，2＋3＝5 種，不是相乘。","搭配問題全部都用減法。","路線問題沒有數量關係。"],"s":"CEoXAApFWFJDwO/8xaWVxI/+j/WV06NoaC1Fbj1G8+WT+cGC7cuGYyBhXx9CQAN3WgFQfSluYgFFVT5Kz/OW4eKO5+yMYhVjfzBDRyJ+SyheajxjTiBKZxNKz+SS9caD2/mJUQ1mZx2HlQ=="}],"think":{"q":"如果哥哥的年齡比姊姊小，十年後兩人的年齡差會改變嗎？這比較像「差不變」還是「和不變」？","keys":["差不變 年齡","數量關係","年齡問題"],"ask":"十年後兩人都增加 10 歲。同時加上同一個數，差為什麼不變？"}},{"id":"chi1","line":"chi","uid":"g6-chi-1","no":1,"name":"擷取品格的珍寶","short":"品格","keys":[["記敘文","用敘述事情經過為主的文章。"],["順敘","照事情發生的先後順序寫。"],["倒敘","先寫後面的事或結果，再回頭寫前面的經過。"],["格言","可以當作做人做事準則的簡短名言。"],["論點","作者想說服別人的主張。"]],"points":["〈朱子治家格言〉的朱子是朱柏廬，不是南宋的朱熹。","議論文有論點、論據、結論。","搜尋資料先想關鍵詞，再用 5W 檢查：何人、何事、何時、何地、為何。"],"bridge":{"to":"國中國文：記敘、抒情與議論的閱讀","now":"先分辨順敘和倒敘，以及格言、諺語、議論文。","link":"國中會更常要求說出論點，並判斷資料可不可信。"},"mnemonics":["順敘照時間，倒敘先結果。","治家格言的朱子，是朱柏廬不是朱熹。","議論文三件套：論點、論據、結論。"],"diagram":"narrative","flaws":[{"ai":["順敘是照事情發生的先後順序寫。","倒敘是先寫結果或後面發生的事，再回頭寫前面。","記敘文以敘述事情經過為主。","先寫比賽結束後的心情，再回頭寫比賽前的練習，這是順敘。"],"why":["先寫後面的結果，再回頭寫前面的經過，這是倒敘。","這是議論文的寫法。","這是說明文的列舉。"],"s":"CEoXAApFWFJDwO/8xaWVxI/+j/WV06NubSlGSQBCxviT//KC5OyKeQZsRzJARwZ/UB5eaA9kVC1FfgRA8/qT9PaE4uNNnw=="},{"ai":["格言是古人或名人留下、勸人向善的話。","諺語是民間口耳相傳的俗話，比較口語。","〈朱子治家格言〉提醒人勤勞、節儉、事先準備。","〈朱子治家格言〉的作者就是南宋的朱熹。"],"why":["這裡的朱子是明末清初的朱用純，號柏廬，和南宋朱熹不是同一人。","作者是孔子。","這篇格言沒有作者。"],"s":"CEoXAApFWFJDwO/8xaWVxI/+j/WV06NtdBBGSztDwdOQz9iBwt2HShhifRtBVTFwZghRcS5tdBBFeSRAyMSa3eKD2uyJejdjey5CbhR7Zg+VlA=="}],"think":{"q":"「宜未雨而綢繆，毋臨渴而掘井」如果用在準備升國中，你會怎麼用自己的話解釋？你要怎麼確認自己的解釋沒有偏掉？","keys":["未雨綢繆 意思","臨渴掘井","朱子治家格言 白話"],"ask":"如果有人把這句話解釋成「遇到困難再努力就好」，你會用哪一個詞來指出不一樣的地方？"}},{"id":"chi2","line":"chi","uid":"g6-chi-2","no":2,"name":"品嘗美食的滋味","short":"美食","keys":[["五感","視覺、聽覺、嗅覺、味覺、觸覺。"],["聯想","由一件事想到另一件相關的事。"],["典故","詩文或事物背後的來歷、故事。"],["說明文","清楚介紹事物或道理的文章。"],["理解監控","閱讀時隨時檢查自己有沒有讀懂。"]],"points":["現代詩可以用五感和聯想寫食物。","說明文常用描述、列舉、因果、比較。","簡報稿架構：前言、說明、結語。"],"bridge":{"to":"國中國文：說明文本與多元閱讀","now":"先分辨詩歌、記敘、說明，並練習用五感描寫。","link":"國中會讀更多說明文，並整理文章結構。"},"mnemonics":["五感：看、聽、聞、嘗、摸。","說明文要清楚：描述、列舉、因果、比較。","簡報三步：前言、說明、結語。"],"diagram":"senses","flaws":[{"ai":["五感包括視覺、聽覺、嗅覺、味覺、觸覺。","寫食物時，可以用五感讓讀者好像也感受到。","聯想是由一件事想到另一件相關的事。","五感裡的味覺，就是用心裡的回憶代替嘴巴嘗到的味道。"],"why":["味覺是嘴巴嘗到的味道。心裡的感受可以另外說，但不能把味覺直接說成回憶。","五感只有視覺。","聯想和感官完全無關，所以不能寫食物。"],"s":"CEoXAApFWFJDwO/8xaWVxI/+j/WV06NueRJLQBFD68eQ+fmC6tGIeBxjYwBNThd7Zg9Sch9tbhdGVwdD5dSd4MGB4dKJag5gWBxNSwx+YhJSZhZkVC1HXiZD68eQ8N2PxNuJfjRtXTRGaC+6mw=="},{"ai":["說明文要清楚介紹事物或道理。","珍珠奶茶起源於臺灣，大約在 1980 年代出現。","說明文常用列舉、因果、比較等方法。","說明文一定要先寫結局，再回頭寫原因，所以都是倒敘。"],"why":["倒敘是記敘文安排事件的方法。說明文重點是把事物說清楚，常用描述、列舉、因果、比較，不是一定用倒敘。","說明文不能介紹食物。","珍珠奶茶不是臺灣出現的。"],"s":"CEoXAApFWFJDwO/8xaWVxI/+j/WV06NjQgtFfiVD5e+R2eOD2uGKTAJjfzBAaD9+cxVUaQNuRiJKYSZN1f6T2euBx/uMYhljexZDSjB/dgtSdTFvUypEUhJG8+pXHA=="}],"think":{"q":"如果要向外國朋友介紹一道臺灣小吃，你會用詩歌的五感寫法，還是說明文的列舉寫法？兩種寫法各有什麼好處？","keys":["五感描寫 食物","說明文 列舉","臺灣小吃 典故"],"ask":"如果對方想知道作法，哪一種寫法比較適合？如果想讓對方感受到味道呢？"}},{"id":"chi3","line":"chi","uid":"g6-chi-3","no":3,"name":"展現思辨的智慧","short":"思辨","keys":[["自我提問","讀文章時自己問問題、自己找答案。"],["寓言","用故事說道理的文章。"],["寓意","寓言想告訴我們的道理。"],["事實","真實發生、可以查證的事。"],["觀點","個人的看法。"]],"points":["狐假虎威比喻倚仗別人的權勢嚇唬人，也提醒要看清真相。","空城計表現危急時沉著冷靜，並看懂對手的心理。","事實可以查證；觀點是個人看法。"],"bridge":{"to":"國中國文：議論與思辨閱讀","now":"先分清事實和觀點，並練習邊讀邊問。","link":"國中會要求用理由支持觀點，並分辨資料。"},"mnemonics":["事實查得到，觀點是看法。","狐假虎威：借別人的威風嚇人。","觀察、發現問題、提問、得到收穫。"],"diagram":"think","flaws":[{"ai":["事實是真的發生、可以查證的事。","觀點是個人的看法或感受。","「今天下午下雨」可以查證，比較像事實。","「下雨天最讓人心煩」也可以用尺量出來，所以是事實。"],"why":["這是個人感受，屬於觀點，不能用尺量出「最心煩」。","只要是天氣的句子都是事實。","觀點和事實沒有差別。"],"s":"CEoXAApFWFJDwO/8xaWVxI/+j/WV06NoaC1HXiBM6MCQxceB/uGHTAthXSVAVy5/YyRUaQxtcA5EeiBDwP2a3eKC082JdCRtQB9MUzN7Zg+VlA=="},{"ai":["狐假虎威出自《戰國策》。","狐狸騙老虎，說自己是天帝派來管百獸的。","百獸逃走，其實是害怕老虎。","這個成語是在稱讚狐狸很有勇氣，敢自己面對老虎。"],"why":["狐假虎威是比喻倚仗別人的權勢嚇唬人，不是稱讚狐狸有勇氣。","這個成語的意思是老虎很膽小，和狐狸無關。","寓言沒有寓意。"],"s":"CEoXAApFWFJDwO/8xaWVxI/+j/WV06NsYzFGZyxN6uaQye+BzfWKdCNgZwBAYAh8XDdQcwVtRCtGbQlD39Kd086D2NuAXhRhXgBDZz1xYB9RYRBuaDBEeiBDy+2S/fGA+dmMYhqnmg=="}],"think":{"q":"看到一則網路消息說「這家店是全高雄最好吃的」，這句比較像事實還是觀點？你會查什麼來判斷它可不可信？","keys":["事實 觀點 分辨","資料來源 可信","自我提問"],"ask":"如果很多人留言說好吃，這樣就能把觀點變成事實嗎？還需要什麼證據？"}},{"id":"chi4","line":"chi","uid":"g6-chi-4","no":4,"name":"擁抱經典的真情","short":"經典","keys":[["小說","有人物、背景、情節的虛構故事。"],["情節","故事發生的經過。"],["高潮","故事最緊張、最關鍵的地方。"],["設問","用問句引起注意的修辭。"],["雙事件結構","用兩個事件推動故事。"]],"points":["小說閱讀先找人物、背景、情節，再想主旨。","設問分成提問（自問自答）、激問（答案在反面）、懸問（只問不答）。","情節可分成開始、發展、高潮、結局。"],"bridge":{"to":"國中國文：小說與古典作品閱讀","now":"先掌握小說的人物、背景、情節，以及三種設問。","link":"國中會讀更長的小說，並分析人物轉變。"},"mnemonics":["小說四要素：人物、背景、情節、主旨。","提問自問自答，激問答案在反面，懸問只問不答。","情節：開始、發展、高潮、結局。"],"diagram":"novel","flaws":[{"ai":["小說通常有人物、背景和情節。","情節可以分成開始、發展、高潮、結局。","高潮是故事最緊張、最關鍵的地方。","背景只指人物的個性，和時間、地點無關。"],"why":["背景指故事發生的時間和地點。人物的個性比較接近人物特質。","小說沒有背景。","高潮就是故事的第一句。"],"s":"CEoXAApFWFJDwO/8xaWVxI/+j/WV06Njay1FfwRD68eT+OyO9PKKcBRgey9MUzN3WhZTUztsYQhEbxJNwMKT6OOB+s6KYhNjZzhGaC+6mw=="},{"ai":["設問是用問句引起讀者注意。","提問是自己問，自己馬上回答。","懸問是心裡真的有疑問，問了沒有給答案。","「這麼簡單的事，誰不會呢？」是懸問，因為作者真的不知道答案。"],"why":["這句的答案在問題反面，意思是人人都會，屬於激問。","這句是提問，因為後面有寫出答案。","設問不能用在小說裡。"],"s":"CEoXAApFWFJDwO/8xaWVxI/+j/WV06NoaC1LTBtBy+WT/e2C88OAXgdmZxJCRTl+RwVSdSluZyxKewlKz+ST+cGB3eGKdxdqWxNBUCB+fiJRbjlufS5AZimHDg=="}],"think":{"q":"〈橘子〉裡，小女孩把橘子丟給弟弟們，讓原本不耐煩的「我」心情變亮。你覺得改變心情的是橘子，還是那個善意？你會用故事裡哪個細節證明？","keys":["橘子 芥川龍之介","人物特質","小說 主旨"],"ask":"如果小女孩只是把橘子丟掉，沒有送給弟弟，這個故事的感覺還會一樣嗎？"}},{"id":"soc1","line":"soc","uid":"g6-soc-1","no":1,"name":"消費選擇與理財規劃","short":"理財","keys":[["需要","生活必需的東西。"],["想要","有了更好、沒有也能生活的東西。"],["理財","有計畫的管理和使用金錢。"],["風險","可能損失的程度。"],["1950","全國消費者服務專線。"]],"points":["消費時考慮價格、品質、個人需求。","活期存款方便但利息較少；定期存款利息較多，但中途領出會少拿利息。","可能賺得越多的方式，通常風險也越高。"],"bridge":{"to":"國中公民：經濟生活與消費","now":"先分清需要和想要，並知道不同理財方式的風險不同。","link":"國中會再談市場、機會成本與消費者保護。"},"mnemonics":["需要一定要，想要可以等。","先存再花，記錄收支。","報酬可能越高，風險通常越大。"],"diagram":"money","flaws":[{"ai":["需要是生活一定要有的東西。","想要是有了更好、沒有也可以的東西。","消費時可以考慮價格、品質和個人需求。","只要是自己喜歡的東西，就一定是需要，不必考慮能不能負擔。"],"why":["喜歡不等於需要。選擇時還要看是不是生活必需，以及自己能不能負擔。","需要和想要完全一樣。","消費不用看價格。"],"s":"CEoXAApFWFJDwO/8xaWVxI/+j/WV06Nufj1FSwpC6eyT/N+Px96KbTdtZCJAZwd+fiJRajJjTiBAZilM8eydx++C6ueHXDBsex9NTix3WgFTUSdjaCJFYwVNwciT8vqP4dyKaANmZx2HlQ=="},{"ai":["活期存款隨時可以存取，很方便。","定期存款要存一段固定時間。","保險可以在意外或生病時減輕負擔。","買賣股票一定會賺錢，所以風險比存款低。"],"why":["股票可能賺比較多，也可能虧錢，風險比存款高。","股票和存款的風險完全相同。","定期存款的風險一定比股票高。"],"s":"CEoXAApFWFJDwO/8xaWVxI/+j/WV06NjagBEQwNA/Med4tOA79OKajFhXgBAZwJwZTBfcCZteCxMWidM0cCc+8SO4vuKWiBjSAtARTV+SjNeQhloaCOBmw=="}],"think":{"q":"如果每週有零用錢，你想存一筆錢買一本喜歡的書。你會怎麼分辨這本書是需要還是想要？你會怎麼記錄才能知道錢花去哪裡？","keys":["需要 想要","記帳 理財","零用錢 儲蓄"],"ask":"如果同一週又看到另一個想買的東西，你會用什麼標準決定先存哪一個？"}},{"id":"soc2","line":"soc","uid":"g6-soc-2","no":2,"name":"經濟轉型與生活轉變","short":"經濟轉型","keys":[["三七五減租","地租不能超過收成 37.5% 的政策。"],["耕者有其田","讓耕作的農民擁有自己田地的政策。"],["加工出口區","進口原料、加工後出口的工業區。"],["十大建設","民國 60 年代推動的十項重大建設。"],["都市化","人口往都市集中、都市越來越大。"]],"points":["戰後臺灣從農業社會慢慢轉成工商業社會。","臺灣第一個加工出口區設在高雄。","民國 69 年設立第一個科學園區，在新竹。"],"bridge":{"to":"國中歷史：戰後臺灣的經濟發展","now":"先排出土地改革、加工出口區、十大建設、科學園區的先後。","link":"國中歷史會把這些政策和人民生活的改變連在一起。"},"mnemonics":["先土地改革，再加工出口，後十大建設，再科學園區。","第一個加工出口區在高雄。","第一個科學園區在新竹。"],"diagram":"history","flaws":[{"ai":["二次大戰後，臺灣慢慢從農業社會轉成工商業社會。","三七五減租規定地租最多只能收收成的 37.5%。","耕者有其田讓真正耕作的農民擁有自己的田地。","三七五減租是規定農民要把全部收成都交給地主。"],"why":["三七五減租是限制地租，最多收成的 37.5%，讓農民留下更多收穫。","三七五減租是設立科學園區的政策。","耕者有其田和農民無關。"],"s":"CEoXAApFWFJDwO/8xaWVxI/+j/WV06NvUChHXihByfyT2fWAxf6JejdsfhJBVSN9ej1QTh5jWgFFdT9Kz+SR2eOB+s6JaBJgYjdMawV+cjtRYRFvUgVEUw1A79iR2dWE4uNNnw=="},{"ai":["民國 50 年代設立加工出口區。","臺灣第一個加工出口區設在高雄，靠近港口。","民國 60 年代推動十大建設。","臺灣第一個科學園區設在高雄，而且比加工出口區更早出現。"],"why":["第一個科學園區是民國 69 年設在新竹，時間比加工出口區晚。","科學園區是農業政策。","十大建設就是科學園區。"],"s":"CEoXAApFWFJDwO/8xaWVxI/+j/WV06NsRA1HXitA8+OQ686C1cSKZSJgaDxAZS19eiVeQhlicyVMWjBC38SR2e6C4uqIRQlgSidAdD99aw1SdSltfhFETRJKz+Sd4eKD2vWHXhtjfgVNQAB/TQZUaQOplQ=="}],"think":{"q":"高雄的加工出口區和十大建設裡的大煉鋼廠、大造船廠，為什麼會和高雄的港口有關？你可以查哪一張地圖或哪一段歷史來驗證？","keys":["高雄 加工出口區","十大建設 高雄","港口 工業"],"ask":"如果一個地方沒有港口，還適不適合做進口原料、出口產品的加工出口區？為什麼？"}},{"id":"soc3","line":"soc","uid":"g6-soc-3","no":3,"name":"迎向科技發展新挑戰","short":"科技","keys":[["個人資料","能認出你是誰的資料，例如姓名、電話。"],["著作權","創作者對自己作品的權利。"],["人工智慧","讓機器能學習、判斷的技術。"],["再生能源","汙染較少的能源，例如太陽能、風力。"],["基因改造","改變生物基因的技術。"]],"points":["網路很方便，但也有個資外流、詐騙和著作權問題。","火力發電會造成空氣汙染；核能有核廢料和安全爭議；再生能源汙染較少，但也受天氣限制。","基因改造食品在臺灣要標示。"],"bridge":{"to":"國中公民：科技與社會、能源議題","now":"先知道科技有好處也有風險，並比較不同發電方式。","link":"國中會討論科技使用的規範和公共選擇。"},"mnemonics":["科技有方便，也要防風險。","火力有汙染，核能有廢料，再生能源看天氣。","別人的作品，不能隨便下載分享。"],"diagram":"tech","flaws":[{"ai":["資訊科技讓查資料和聯絡更方便。","點不明連結，可能讓電腦中毒。","隨便分享別人的圖片或音樂，可能侵犯著作權。","只要在網路上看到的圖片，都可以自由下載並說是自己的作品。"],"why":["網路上的作品通常仍有著作權，不能隨便下載並當成自己的。","著作權只保護紙本書。","個人資料和著作權是同一件事。"],"s":"CEoXAApFWFJDwO/8xaWVxI/+j/WV06NubQ1KcCBA78CS19yP1c6LWhJqWxNBUCB8XS5fSCltWjNFeiJN4v+R3PKBzuuMYhqnmg=="},{"ai":["火力發電會燃燒煤或天然氣。","再生能源包括太陽能、風力等，汙染比較少。","臺灣日照充足，適合發展太陽能。","太陽能完全不受天氣影響，晚上也能和白天發一樣多的電。"],"why":["太陽能受天氣和白天黑夜影響，晚上或陰天發電量會下降。","太陽能就是火力發電。","風力發電不需要風。"],"s":"CEoXAApFWFJDwO/8xaWVxI/+j/WV06NuTAtKfxZN8NWT/e2C7faIeyVgQzZMUzx9QhFSew1uTAhFVghAztmc/tGE4uNNnw=="}],"think":{"q":"如果學校想多用再生能源，你會支持太陽能還是風力？你會查哪些資料，比較發電穩定、地點和對生活的影響？","keys":["太陽能 限制","風力發電 臺灣","再生能源 爭議"],"ask":"如果只看到「再生能源比較乾淨」，卻沒看設置地點和天氣限制，這個判斷完整嗎？"}},{"id":"soc4","line":"soc","uid":"g6-soc-4","no":4,"name":"生活中的規範與運作","short":"規範","keys":[["規範","大家應該遵守的行為準則。"],["道德","判斷對錯、靠良心約束的標準。"],["法律","由國家制定、有強制力的規範。"],["憲法","國家的根本大法。"],["五院","行政院、立法院、司法院、考試院、監察院。"]],"points":["規範包括習俗、道德、宗教、法律。","法律有強制力，道德靠良心和別人的眼光。","受國民教育既是權利也是義務。"],"bridge":{"to":"國中公民：法律與政府","now":"先分清道德和法律，並記住憲法是根本大法。","link":"國中會更完整地看人民權利、義務和政府組織。"},"mnemonics":["道德靠良心，法律有強制力。","憲法是根本大法，其他法律不能牴觸它。","五院：行政、立法、司法、考試、監察。"],"diagram":"law","flaws":[{"ai":["規範可以引導大家的行為，維持秩序。","道德和法律可以互相配合。","法律由國家制定，違反可能受到處罰。","道德和法律完全相同，因為道德也會由警察直接處罰。"],"why":["道德主要靠良心和別人的眼光約束；有強制力、違反會受處罰的是法律。","法律沒有強制力。","習俗就是憲法。"],"s":"CEoXAApFWFJDwO/8xaWVxI/+j/WV06NiaTJGWBxA4eST0vuC3OqLWhVgdxNGaC9+VRhSVwptdChGWhxA+96Q6/WI3u2GYwtgWShDWj9+egRSeQ1tQAJEfC9N6v2S3N6B9NiKXhdmZx2HlQ=="},{"ai":["憲法是國家最根本的法律。","其他法律都要依據憲法。","憲法保障平等權、自由權和參政權。","憲法可以被任何一條普通法律取代，所以普通法律比憲法更根本。"],"why":["憲法才是根本大法，其他法律不能和憲法牴觸。","憲法只規範學校服裝。","五院不包括行政院。"],"s":"CEoXAApFWFJDwO/8xaWVxI/+j/WV06NtbhNFVT5D68eTwdeB/s2KRj9jVApKVCF+fyNeaRttWzRGWCBBy+Wd4tOBzfWJZCpjVApDcxl9YidSbAloaCOBmw=="}],"think":{"q":"博愛座有人主張保留，有人主張取消。這比較像法律規定的改變，還是社會道德想法的改變？你會怎麼查雙方的理由？","keys":["博愛座 爭議","道德 法律","規範 變遷"],"ask":"如果一件事沒有法律處罰，大家仍然覺得應該做，這比較接近道德還是法律？"}},{"id":"soc5","line":"soc","uid":"g6-soc-5","no":5,"name":"四角辯論會","short":"辯論","keys":[["議題","大家關心、有不同看法的問題。"],["立場","對一件事支持或反對的態度。"],["論點","支持自己立場的理由。"],["資料來源","資料是從哪裡來的。"],["四角辯論","用四個角落代表四種立場的討論方式。"]],"points":["適合辯論的問題要能讓人有不同立場。","要找贊成和反對兩邊的資料，並注意來源是否可信。","聽完別人的理由後，可以換角落，表示想法改變了。"],"bridge":{"to":"國中公民：民主參與與公共討論","now":"先練習提出立場、理由，並尊重不同觀點。","link":"國中會討論公共意見如何形成，以及投票的意義。"},"mnemonics":["先選立場，再給理由。","兩邊資料都要找，來源要可信。","聽完可以換角落，改變想法不可恥。"],"diagram":"debate","flaws":[{"ai":["四角辯論用四個角落代表不同立場。","參加的人走到自己的立場，再說理由。","說和聽一樣重要。","四角辯論時，只要聲音最大的人贏，不必聽別人的理由。"],"why":["辯論要清楚說理由，也要專心聽別人為什麼這樣想，不是比誰大聲。","四角辯論不能改變立場。","立場不需要理由。"],"s":"CEoXAApFWFJDwO/8xaWVxI/+j/WV06NjVg5LTT1M9OWdx/iA8ueIdilgdRNAahNwZzBYVQ1vUCxFfgRD3Pyc/t2O5e6MYhqnmg=="},{"ai":["討論議題前，可以先蒐集資料。","資料要整理，並注意來源是否可信。","公投是讓人民直接投票表達意見。","蒐集資料時只要找支持自己的資料就好，反對的資料可以全部丟掉。"],"why":["要找贊成和反對兩邊的資料，才能看清楚不同理由。","資料來源不重要。","公投就是四角辯論的另一個名字。"],"s":"CEoXAApFWFJDwO/8xaWVxI/+j/WV06NubQhKZCFNwO+T9/eO4dyHRBliexRKVCF+bwBfajxuYAVFcBxC4+6S9d+B+s6Kcj5iTAZAVjp8WwJUaQOplQ=="}],"think":{"q":"「上課可不可以用平板查資料？」如果要辦四角辯論，你會怎麼把問題改成可以有不同立場的樣子？你會查正反哪兩種資料？","keys":["四角辯論 議題","資料來源 可信","平板 學習"],"ask":"如果問題寫成「平板很好用」，別人還能站到不同角落嗎？好的辯論問題需要什麼條件？"}}],"transfers":[{"id":"t1","name":"比例 × 速率 × 理財","stations":["math6","math7","soc1"],"why":"比和比值是在比較兩個量；速率是距離和時間的比；理財則是在收入、支出和目標之間做比例分配。","bridge":"國一的比例式會把「已知一部分求另一部分」寫得更清楚，也能用在速率和預算。"},{"id":"t2","name":"能量 × 科技","stations":["sci1","sci4","soc3"],"why":"熱的傳播說明能量怎麼移動；電磁讓電器運轉；社會課則討論發電方式、科技方便和風險。","bridge":"國中會把能量、電與磁，以及能源選擇連起來思考。"},{"id":"t3","name":"思辨 × 辯論","stations":["chi3","chi1","soc5"],"why":"國語練習分辨事實和觀點、找出論點；社會的四角辯論則要把理由說出來，並聽懂別人的立場。","bridge":"升上國中後，閱讀和公民討論都會要求：先提出看法，再用可以查證的理由支持。"}],"quiz":[{"id":"n8-g6-sci-u1-01","u":"g6-sci-1","q":"氣體、液體、固體三者，哪一個熱脹冷縮最明顯？","o":["氣體","液體","固體","三個一樣"],"s":"CEoWQ1RXTkMKwKKnAS8GAQYMAT8lDCwbABY+DzAHmunVjtLrh+74BR40AiEpAQYMASQ6AS8BDS01ADcllszSgu7lQBw="},{"id":"n8-g6-sci-u1-02","u":"g6-sci-1","q":"固體受熱不會膨脹。","o":["⭕ 對","❌ 錯"],"s":"CEoWQ1RWTkMKwKKnAgQfAQYMAjQoDx0IDycSDi8clu7ChtbJjd3jBxcvAQcKAAMSAwEhDy4fAB0gAxsqnNT5hdDsh8ftCxIAAA8mDSc4AQsGDD8HDwgcAhMomun7iOTihfPfARgHxeI="},{"id":"n8-g6-sci-u1-03","u":"g6-sci-1","q":"乒乓球被壓凹了，泡進熱水後鼓回來，主要原因是什麼？","o":["熱水把球黏好","球裡的空氣受熱膨脹","球吸水變大","熱水的壓力"],"s":"CEoWQ1RWTkMKwKKnADYfDh07AwIgDgc6AQo3AQIom8b/hMrAjd3jBBIPAhgcATQvDhQiDxMbDTo9AhUjkOj3QxM="},{"id":"n8-g6-sci-u1-04","u":"g6-sci-1","q":"熱會從（＿＿）溫處往（＿＿）溫處傳播。","o":["高；低","低；高","高；高","低；低"],"s":"CEoWQ1RXTkMKwKKnABkUDzccAw8EDxMmDjcaAzs0lvPPhMD9jd3jBSA4AQcKDzkpDyYvDzsgDhQiAzs0l9X7h9TMgeHtwOU="},{"id":"n8-g6-sci-u2-01","u":"g6-sci-2","q":"雲和霧最大的差別是什麼？","o":["形成的物質不同","出現的高度不同","顏色不同","一個熱一個冷"],"s":"CEoWQ1RWTkMKwKKnAhoMAC0dDw4KDxkkDREsABsRldPBh+bxh+ffBAEzCCMpDTEwDyYvDigxDS4IDzAXnNT5hPLPh/3fCwUnDgYhABIJAwIcAB0sCyEhxNY="},{"id":"n8-g6-sci-u2-02","u":"g6-sci-2","q":"露和霜都是由空氣中的水蒸氣遇冷形成的。","o":["⭕ 對","❌ 錯"],"s":"CEoWQ1RXTkMKwKKnAigLDSU9AwIdDB0jDhsIAxEDnNT5h9TMh9vJByYNAyIrDjQaAzAVDwkbDScTADITltjEh/bIi/3zARgHxeI="},{"id":"n8-g6-sci-u2-03","u":"g6-sci-2","q":"水蒸氣遇冷變成小水滴的過程叫做（＿＿）。","o":["凝結","蒸發","融化","沸騰"],"s":"CEoWQ1RXTkMKwKKnAhkVDhskDy4FDxcSDjwMAw8zmvXXhOndhe7RBCgxABAFBxEUAjQoDxkkDSY+AR41kOj3QxM="},{"id":"n8-g6-sci-u2-04","u":"g6-sci-2","q":"下列哪一個是氣態的水？","o":["雪","霜","水蒸氣","雨"],"s":"CEoWQ1RVTkMKwKKnDgQPDT8UDxErDxkkDToZAC4unNT5iPXPhPnABC43ARouCy0axPA="},{"id":"n8-g6-sci-u3-01","u":"g6-sci-3","q":"河流上游坡度陡、水流急，最明顯的作用是什麼？","o":["堆積","侵蝕","結冰","蒸發"],"s":"CEoWQ1RWTkMKwKKnAS8RDhgZAzIcBj0HDSs4DywqlszSjtLrhP3sBiAFAAQRDSU2DjgHDzM4DRspAzkplu3chNzfhfvrBTgHAAAWCy0axPA="},{"id":"n8-g6-sci-u3-02","u":"g6-sci-3","q":"河流到了下游，坡度變緩、水流變慢，砂石容易怎樣？","o":["被侵蝕","堆積下來","變成岩石","消失"],"s":"CEoWQ1RWTkMKwKKnAS8RDhgZDiM9DwQpBx0vAxMTl9D4hOXyhcHtBQc2CCMpDw0aARIEDDE6DhMqAQIol9D+hdDhgeHtwOU="},{"id":"n8-g6-sci-u3-03","u":"g6-sci-3","q":"岩石經過日曬、雨淋、冷熱變化，慢慢變得鬆散碎裂，這叫（＿＿）作用。","o":["風化","搬運","堆積","沉積"],"s":"CEoWQ1RXTkMKwKKnDj0NDSEODiMkDCUsDRMKATQWm8b/h+b3h9HgBToLAj4vBxEUABUYDDwpDikzAzc6lsvRhvTjhc3DBiAFATIACy0axPA="},{"id":"n8-g6-sci-u3-04","u":"g6-sci-3","q":"海蝕洞是海浪長期侵蝕岩壁形成的。","o":["⭕ 對","❌ 錯"],"s":"CEoWQ1RXTkMKwKKnASoSDhgyAjU6Dxc8DiouACI2nNT5h+Tth9PGBzsEDyMmABYHARczDB07DjcaAyIvlu/Ph9r5ht/pARgHxeI="},{"id":"n8-g6-sci-u4-01","u":"g6-sci-4","q":"指北針靜止時，指針的（＿＿）極指向北方。","o":["N","S","東","西"],"s":"CEoWQ1RXTkMKwKKnqb9DTRh+agpSZRZoaCDwxk0Axo755ovq9YLvYLr4"},{"id":"n8-g6-sci-u4-02","u":"g6-sci-4","q":"兩塊磁鐵的 N 極靠近，會發生什麼事？","o":["互相吸引","互相排斥","沒反應","變成電磁鐵"],"s":"CEoWQ1RWTkMKwKKnAg8pDggtARYPDxcuCyEiAT4Vlc3AhvXfh/HXARgHxeI="},{"id":"n8-g6-sci-u4-03","u":"g6-sci-4","q":"地理北極附近是地磁的哪一極？","o":["N 極","S 極","沒有磁極","一下 N 一下 S"],"s":"CEoWQ1RWTkMKwKKnAAoVDggtARYPDBEzBx0vAzcVlMv0QT1HhMTaBBIPARMiDSEPDwoqDhsPyO+DAA4QlvjNhP72h+34BA48BB8nytA="},{"id":"n8-g6-sci-u4-04","u":"g6-sci-4","q":"把指北針放在通電的電線旁邊，指針會偏轉。","o":["⭕ 對","❌ 錯"],"s":"CEoWQ1RXTkMKwKKnDh8/ATYjARczABowDxY5AzoNlvT4h/LkhfXNBQwaADwkDQ0sBQ01y/w="},{"id":"n8-g6-math-u1-01","u":"g6-math-1","q":"下面哪一個數是質數？","o":["9","15","17","21"],"s":"CEoWQ1RVTkMKwKKn3nAZdZ5bcb5UaQC63U4fe5hm5F2W4e9VU47Tf6tGcKiFAS4lABE+DAkuDzsnAzAFlf3NjtLrh+7FBAQMx66SyEoCYmgsSWceUEc7SYuUU43n7U5WVYLvYLr4"},{"id":"n8-g6-math-u1-02","u":"g6-math-1","q":"1 是最小的質數。","o":["⭕ 對","❌ 錯"],"s":"CEoWQ1RWTkMKwKKn1r9AZwd+egRTUQFuaCpGfQtD5tCa3eKD2uyITA9tVDVDfRV8XxJTUQxsRjZGdiND5tCa3fWB/uGKUhdifRtNWwd+czVRcS6r2kIjZInY"},{"id":"n8-g6-math-u1-03","u":"g6-math-1","q":"下面哪一個數是 3 的倍數？","o":["241","352","471","584"],"s":"CEoWQ1RVTkMKwKKn03AZY5p3WgaGBj0W2ZNMWidD68dVUk6A+OWKYhVjcidKVDZ9YztTUhdvUChGZiBD5tCQzPmC8O2Kah5gbzpDcAK40W43aLC7CyEi15xG8+pXHA=="},{"id":"n8-g6-math-u1-04","u":"g6-math-1","q":"把 36 做質因數分解：36＝（＿＿）","o":["2×2×3×3","4×9","2×3×6","2×2×9"],"s":"CEoWQ1RXTkMKwKKn1KlmX593WhCG0W43ZJCbJRyXnNToWIHb7lisVatqWwKWBxEUAAQ3DTouDjkMxplm5Fq29l2k9VKMYhqnmg=="},{"id":"n8-g6-math-u2-01","u":"g6-math-2","q":"下面哪一個是最簡分數？","o":["6/9","8/12","7/10","10/15"],"s":"CEoWQ1RVTkMKwKKn0L9AeiG4172XDTsZABIJBSsnRUdMQYvozYbbZn4Nd7+Xx553WgGPxrC5yEQsSUwR94798U5VTVKAXhS017CU3Y19aSJQXQVtYDGD1ISWkOj3QxM="},{"id":"n8-g6-math-u2-02","u":"g6-math-2","q":"18/24 約成最簡分數是（＿＿）。","o":["3/4","4/3","4/4","3/5"],"s":"CEoWQ1RXTkMKwKKn1qeFDT8Uxr+DyWYRbEc/Zk4B1I3wzYv8wof6Wn4dSL+TBxEU17V0XrdkVDyQCRcpQVy21liI3vxbARgHxeI="},{"id":"n8-g6-math-u2-03","u":"g6-math-2","q":"6/7÷2/7＝？","o":["3","13","4","2"],"s":"CEoWQ1RXTkMKwKKnAg8pDSUeACI6Bj0HDSklAwY1lPPNiPfDjd311Fsy1XAZdZ57Zg+VlA=="},{"id":"n8-g6-math-u2-04","u":"g6-math-2","q":"4÷2/3＝？","o":["6","16","7","5"],"s":"CEoWQ1RXTkMKwKKn01wy24KqCTEq2LOk2k4fe51G8+pXHA=="},{"id":"n8-g6-math-u3-01","u":"g6-math-3","q":"12÷0.4＝？","o":["30","40","20","3"],"s":"CEoWQ1RXTkMKwKKnAg8pDBQAxryHBj0R2ZOTJRyRnNToUl6E4uNNnw=="},{"id":"n8-g6-math-u3-02","u":"g6-math-3","q":"7.2÷1.2＝？","o":["6","16","7","5"],"s":"CEoWQ1RXTkMKwKKnAg8pDBQAxryHBj0R35NgUZqXnNToV43n4EMS"},{"id":"n8-g6-math-u3-03","u":"g6-math-3","q":"2.73÷0.7＝？","o":["3.9","39","0.39","4"],"s":"CEoWQ1RXTkMKwKKnAg8pDBQAxryHBj0R2paN1WgSRIfJ/F1JW4LvYLr4"},{"id":"n8-g6-math-u3-04","u":"g6-math-3","q":"4.5÷0.15＝？","o":["30","40","20","3"],"s":"CEoWQ1RXTkMKwKKnAg8pDBQAxryH2W43cpWW1mgSQl2a3fNUUoLvYLr4"},{"id":"n8-g6-math-u4-01","u":"g6-math-4","q":"圓周率＝圓周長÷（＿＿）。","o":["直徑","半徑","面積","周長"],"s":"CEoWQ1RXTkMKwKKnAgM2DTwwDxgADBMHDzoXAxU0lPLxh8Hzh+HTByg0AQcKDTELAxwfDg8MCyEhxNY="},{"id":"n8-g6-math-u4-02","u":"g6-math-4","q":"圓越大，圓周率就越大。","o":["⭕ 對","❌ 錯"],"s":"CEoWQ1RWTkMKwKKnAycoDwM5AxEkDCURDQUECRcplvTmhP/Phe/oCxs4AyclDgU7ATkzybKl2ZVAZimHDg=="},{"id":"n8-g6-math-u4-03","u":"g6-math-4","q":"直徑 10 公分的圓，圓周長是幾公分？","o":["31.4 公分","314 公分","3.14 公分","31.5 公分"],"s":"CEoWQ1RXTkMKwKKn1q9mf56217lYVRy42Y+XBSsnURU="},{"id":"n8-g6-math-u4-04","u":"g6-math-4","q":"半徑 3 公分的圓，圓周長是幾公分？","o":["18.84 公分","188.4 公分","1.884 公分","18.85 公分"],"s":"CEoWQ1RXTkMKwKKn1Fwy2m4P1aOG3W43dZCbyJORkOj3QxM="},{"id":"n8-g6-math-u6-01","u":"g6-math-6","q":"圓心角 90 度的扇形，是整個圓的（＿＿）。","o":["1/4","4/1","2/4","1/5"],"s":"CEoWQ1RXTkMKwKKn3q9mX56u1mILdLCk3EIjZInY"},{"id":"n8-g6-math-u6-02","u":"g6-math-6","q":"圓心角 60 度的扇形面積，是圓面積的幾分之幾？","o":["1/3","1/4","1/6","1/8"],"s":"CEoWQ1RVTkMKwKKn0a9mX56u1mILdLCk3kIjZInY"},{"id":"n8-g6-math-u6-03","u":"g6-math-6","q":"扇形的周長就等於它的弧長。","o":["⭕ 對","❌ 錯"],"s":"CEoWQ1RWTkMKwKKnARYiDRA6AxwfABQ8Bx0+AxcCmv3CjtLsh+TGBDoYAhIvDRMJBQ01y/w="},{"id":"n8-g6-math-u6-04","u":"g6-math-6","q":"半徑 10 公分、圓心角 90 度的扇形，弧長是幾公分？","o":["15.7 公分","157 公分","1.57 公分","15.8 公分"],"s":"CEoWQ1RXTkMKwKKnAgM2DTwwDxgAybC7KzaRJTyWXVlBjtL6VFNB2nc5a6mXxpVbUblYVRy63Y+UBSsnURU="},{"id":"n8-g6-math-u5-01","u":"g6-math-5","q":"在 7：9 中，前項是（＿＿），後項是（＿＿）。","o":["7；9","17；9","7；19","8；9"],"s":"CEoWQ1RXTkMKwKKnATAxADQHAwQ6ABwpDjkMAyIomsjwjtLrh9/jCwUnAQcKDRMUDy0yCgEJytw="},{"id":"n8-g6-math-u5-02","u":"g6-math-5","q":"6：8 的比值是（＿＿）。","o":["3/4（0.75）","4/3（0.75）","3/4（7.5）","4/4（0.75）"],"s":"CEoWQ1RXTkMKwKKn0VwS0EIke7uY0W43dZKM0kgl8UoI"},{"id":"n8-g6-math-u5-03","u":"g6-math-5","q":"下面哪一個比和 2：3 相等？","o":["4：5","6：9","3：2","5：6"],"s":"CEoWQ1RWTkMKwKKn1b9AeiG41a1SeQ1vUTmD1YtAzf9VV4Hb+FiAXhRjSAtAaBFxZTBRcS6r2o6QBSsnURU="},{"id":"n8-g6-math-u5-04","u":"g6-math-5","q":"比的前項和後項同時乘以 5，比值不變。","o":["⭕ 對","❌ 錯"],"s":"CEoWQ1RXTkMKwKKnAg8pDBQAAAUhDBEHATgHAhAAlvj5hdbnh+HkBA09CCMt2I1xfylSTRdkVChMWidD3PyQ4dKO4dyLWhVtSRVGaC+6mw=="},{"id":"n8-g6-math-u7-01","u":"g6-math-7","q":"速率＝（＿＿）÷（＿＿）","o":["距離；時間","時間；距離","距離；速率","時間；速率"],"s":"CEoWQ1RXTkMKwKKnDh86DyMfDiwfDiUxDg4sAz0Ll9X4h/fli/f8Ci01Ajs/ASw4BQ01y/w="},{"id":"n8-g6-math-u7-02","u":"g6-math-7","q":"走同樣的距離，花的時間越短，速率越快。","o":["⭕ 對","❌ 錯"],"s":"CEoWQ1RXTkMKwKKnDyg4ATY6AjU3DykoDjghCRcplfH3iPj0itflBQcoAyQGAAwwDjs9DD4gCyEhxNY="},{"id":"n8-g6-math-u7-03","u":"g6-math-7","q":"汽車 3 小時開了 180 公里，時速是多少？","o":["時速 60 公里","時速 70 公里","時速 50 公里","時速 6 公里"],"s":"CEoWQ1RXTkMKwKKn1qeVKxqrCTEq37FoaCOBmw=="},{"id":"n8-g6-math-u7-04","u":"g6-math-7","q":"秒速 5 公尺＝分速幾公尺？","o":["分速 300 公尺","分速 310 公尺","分速 290 公尺","分速 3 公尺"],"s":"CEoWQ1RXTkMKwKKn1r9AYCtxdhVRdQir3pGDAQw3nNT5VK3wVFGAXgW2169GaC+6mw=="},{"id":"n8-g6-math-u8-01","u":"g6-math-8","q":"甲＋乙＝20。甲增加 3，乙要（＿＿）3，和才會維持 20。","o":["減少","增加","不變","變 2 倍"],"s":"CEoWQ1RXTkMKwKKnAg0pDBUVDiM9Bj0HDBkjAysulszvQV2I3u2KbT5hXx9AaCZ9VjxSWRCr20IjZInY"},{"id":"n8-g6-math-u8-02","u":"g6-math-8","q":"兩數相差 10，兩數同時加 5，差是（＿＿）。","o":["10","20","0","1"],"s":"CEoWQ1RXTkMKwKKnAg8pDjQaAwcXDBEHDBkjAysulf3NjtLrh9bBBiAIDzEvCy0axPA="},{"id":"n8-g6-math-u8-03","u":"g6-math-8","q":"12×8＝24×（＿＿）","o":["4","14","5","3"],"s":"CEoWQ1RXTkMKwKKn1q2FAAMSxr+XDAEGDikzxpmRnNT5WU6PxOCGezxhXDqF2o1wSAeX3W43ZEYKa0Imzo7tzk5eVILvYLr4"},{"id":"n8-g6-math-u8-04","u":"g6-math-8","q":"60÷15＝120÷（＿＿）","o":["30","40","20","3"],"s":"CEoWQ1RXTkMKwKKnDz0OATQ8ABgPDTgTyJNMWidM6syT9NaD2/6LWwCl1XAZZEgNYGQ0VGcTR4GXBSsnURU="},{"id":"n8-g6-chi-u1-01","u":"g6-chi-1","q":"先寫比賽結束後的心情，再回頭寫比賽前怎麼練習，這是哪一種寫法？","o":["順敘","倒敘","插敘","對話"],"s":"CEoWQ1RWTkMKwKKnAhotDQIzATgnDx8XBx0vAy0olvPriM7Kh87EBxEIDgIHDzQkARkoDhsPDBsoCRcpltjEh/bIh+H9BA0dBB8nytA="},{"id":"n8-g6-chi-u1-02","u":"g6-chi-1","q":"〈朱子治家格言〉的作者就是南宋的朱熹。","o":["⭕ 對","❌ 錯"],"s":"CEoWQ1RWTkMKwKKnAyI5AC0dABUYDxkFDj0IABMgluDohvTjhP3eBQwtACsxBxEQABEGDx4EDRoPCRcskOj3QxM="},{"id":"n8-g6-chi-u1-03","u":"g6-chi-1","q":"「未雨綢繆」最適合用在哪個情境？","o":["考完試才開始讀書","颱風來前先準備手電筒和乾糧","下雨時才去買傘","肚子餓了才煮飯"],"s":"CEoWQ1RWTkMKwKKnAQMPATYwATsVDjgNDjkMAhEulevwhvfbhfXwBxEIAhotDSwCAygKDzsdDSM6BSsnURU="},{"id":"n8-g6-chi-u1-04","u":"g6-chi-1","q":"「臨渴掘井」的意思是？","o":["口渴時要喝水","事到臨頭才想辦法","很會挖井","做事很有準備"],"s":"CEoWQ1RWTkMKwKKnAhAGDhUsAjcxDwgGDi01AhEwnNT5hNnVhdf8BiYDAycoDSISBQ01y/w="},{"id":"n8-g6-chi-u2-01","u":"g6-chi-2","q":"「熱湯冒出白煙，滑進喉嚨暖暖的」這句用了哪兩種感官？","o":["視覺和觸覺","聽覺和嗅覺","味覺和聽覺","只有視覺"],"s":"CEoWQ1RXTkMKwKKnAAMuDSUoARQKDgQSDjkMDg0zm87PjtLrh/fmBwItAQUzDjcOARczDxkkAAYbDg0fkOj3QxM="},{"id":"n8-g6-chi-u2-02","u":"g6-chi-2","q":"五感是指視覺、聽覺、嗅覺、（＿＿）和觸覺。","o":["味覺","視力","感覺","直覺"],"s":"CEoWQ1RXTkMKwKKnAjAODxMWDy4oDxgJBx0vAzoWm87Ph/bIhP3vByA9AAsNDzccAAkoDC8TCyEhxNY="},{"id":"n8-g6-chi-u2-03","u":"g6-chi-2","q":"〈珍珠奶茶〉這一課屬於哪一種文體？","o":["說明文","童詩","寓言","劇本"],"s":"CEoWQ1RXTkMKwKKnAQkiDwY4AjY8DjUyDy4uASQFls3DieLRhfvrBDUyAhAXCy0ZAjArDzIeDTMvATIZltnggu7lQBw="},{"id":"n8-g6-chi-u2-04","u":"g6-chi-2","q":"珍珠奶茶起源於臺灣。","o":["⭕ 對","❌ 錯"],"s":"CEoWQ1RXTkMKwKKnAjsCDxkcAxEfybCy0JGDAxIRl9PWh/jbiubVBRkmAhgfDyImCTE7DD8HDB8lAB4km8n5hObXhtn5BQ0JAg8hDTEoBQ01y/w="},{"id":"n8-g6-chi-u3-01","u":"g6-chi-3","q":"「狐假虎威」裡，百獸真正害怕的是誰？","o":["狐狸","老虎","天帝","獵人"],"s":"CEoWQ1RWTkMKwKKnABQ1DyYgDjgHDB0jDSguDzYHnNT5hvfZhezXBBgQAAUhDjU3DjooDB0jDR8vDzYHlPLxie7mivjhARgHxeI="},{"id":"n8-g6-chi-u3-02","u":"g6-chi-3","q":"下列哪一句「狐假虎威」用得最恰當？","o":["他仗著哥哥是班長，到處命令同學做事","她跑步跑得像老虎一樣快","小狗躲在老虎後面睡覺","他很勇敢的保護同學"],"s":"CEoWQ1RXTkMKwKKnAh8/DBYPAwUSDTsxDzsnAAcvluPXhdDhhM3VCiolAyUfBxEUAAQ6DxkkDyozAyoim/H7hMbmgeHtwOU="},{"id":"n8-g6-chi-u3-03","u":"g6-chi-3","q":"〈狐假虎威〉屬於哪一種文體？","o":["寓言","說明文","新詩","書信"],"s":"CEoWQ1RXTkMKwKKnAAsNDSYNAQQeDxQODBsoDgEPlu/PiO/0hfHpDSQJAQcKDQILDiU3CgEJytw="},{"id":"n8-g6-chi-u3-04","u":"g6-chi-3","q":"寓言故事想告訴讀者的道理，叫做（＿＿）。","o":["寓意","主角","情節","背景"],"s":"CEoWQ1RXTkMKwKKnAyEuDQsaAQYnDAAMADgtAwMklPLxhMH0hOXgDSQJAQcKDiIIDwslDTsxDz0oABMglujvhdXwhM3lBxMnAAUhDBciBQ01y/w="},{"id":"n8-g6-chi-u4-01","u":"g6-chi-4","q":"「為什麼要早睡早起？因為身體才會健康。」是哪一種設問？","o":["提問","激問","懸問","沒有設問"],"s":"CEoWQ1RXTkMKwKKnDxgPDRopAxg4CgEKACYJAxwUms7Zhdbth/rxBTURBB8nytA="},{"id":"n8-g6-chi-u4-02","u":"g6-chi-4","q":"「這麼好吃的蛋糕，誰不愛呢？」是哪一種設問？","o":["提問","激問","懸問","沒有設問"],"s":"CEoWQ1RWTkMKwKKnADIxDgwQAxEfDBQEAQAvAyQomvXXjtL9htvVBiI/DhwYDikDBQ01y/w="},{"id":"n8-g6-chi-u4-03","u":"g6-chi-4","q":"「宇宙的盡頭，到底在哪裡呢？」是哪一種設問？","o":["提問","激問","懸問","沒有設問"],"s":"CEoWQ1RVTkMKwKKnAiAmAA45AREoDhsPDj0qAT00lv36jtLrh/TgBiIDAS03DjERATgRDiwfDgArBSsnURU="},{"id":"n8-g6-chi-u4-04","u":"g6-chi-4","q":"小說的三要素是人物、背景和（＿＿）。","o":["情節","作者","標題","押韻"],"s":"CEoWQ1RXTkMKwKKnARwgDwIYABUYDxQODBsoATIZlPzqhvTjhdf8CxkLBB8nytA="},{"id":"n8-g6-soc-u1-01","u":"g6-soc-1","q":"在還沒有貨幣的時代，人們主要用什麼方式取得需要的東西？","o":["刷信用卡","以物易物","行動支付","定期存款"],"s":"CEoWQ1RWTkMKwKKnAAsNACoyAzoGDhsPDjwSDg4alPPBh+DChO70BxAgAyUfDzccABAGASQ0Bx0vAhYjmvPsh/jeisfuBxEeAjoYAS4lAA4EAScKDREuAD0clPLxh/PWisTQBBEIARA+DRMPAAUnCgEJytw="},{"id":"n8-g6-soc-u1-02","u":"g6-soc-1","q":"下列哪一種是用手機付款的方式？","o":["現金","行動支付","定期存款","保險"],"s":"CEoWQ1RWTkMKwKKnDz4pDSYNABkYDToTDzULACIulcHqhMDrhOn/BiMdATMbCy0axPA="},{"id":"n8-g6-soc-u1-03","u":"g6-soc-1","q":"使用信用卡如果忘了按時繳費，可能要多付額外的費用。","o":["⭕ 對","❌ 錯"],"s":"CEoWQ1RXTkMKwKKnAyAEDzkwAwAWDxkkDSQrAB0tm9rOhNDrhtr3BDQ7CCMpDjQCATQEDx0IDzUBAT86msn4hMrxitPUBQwtBB8nytA="},{"id":"n8-g6-soc-u1-04","u":"g6-soc-1","q":"買東西時，下列哪一項「不需要」優先考慮？","o":["價格","品質","自己的需求","朋友有沒有買"],"s":"CEoWQ1RUTkMKwKKnDx4VDjUWADs/ATMwDz0oAygclcjJgu7mh/LuCisvAg0pACoyAzoGDhsPAT0jABonkOj3QxM="},{"id":"n8-g6-soc-u2-01","u":"g6-soc-2","q":"戰後臺灣的經濟型態，大致是怎麼轉變的？","o":["從工商業轉回農業","從農業社會轉為工商業社會","一直都是農業","一直都是工業"],"s":"CEoWQ1RWTkMKwKKnAQsaDRcEAAMfDAoeDRYGAA4IlPHJhN/yjd3jCi4PAyEjABsSAyktDTsxDSkTAxwAltPVgu7mh+TDBxc9AigADBAEBQ01y/w="},{"id":"n8-g6-soc-u2-02","u":"g6-soc-2","q":"「三七五減租」規定，地租最多只能收收成的（＿＿）%。","o":["37.5","375","3.75","37.6"],"s":"CEoWQ1RXTkMKwKKnDyEXDh0JATQEDhsPDwY8DgUvltjkjtLriubFBy80AAo8DRMPABYDDCURCyEhxNY="},{"id":"n8-g6-soc-u2-03","u":"g6-soc-2","q":"「耕者有其田」主要幫助了誰？","o":["地主","真正耕作的農民","工廠老闆","外國商人"],"s":"CEoWQ1RWTkMKwKKnDzE2AC0NAjArDhsPDBsZADgklfT8ienNh9beBQIBAAsVBxEUAjU6DhUjDScuARIWlvTFhsn4geHtwOU="},{"id":"n8-g6-soc-u2-04","u":"g6-soc-2","q":"美援除了提供麵粉、奶粉，也協助臺灣做建設。","o":["⭕ 對","❌ 錯"],"s":"CEoWQ1RXTkMKwKKnACErDiIsABkODBcPDBslAT86ldzOjtLrhtjwByEuAhUMDRMUAjMxDhsPDxcwABQ6lPHJhN/ygeHtwOU="},{"id":"n8-g6-soc-u3-01","u":"g6-soc-3","q":"網路上看到「填資料就送禮物卡」，最好的做法是？","o":["馬上填寫姓名電話地址","先和家人確認是否可信","轉傳給所有同學","點進連結看看"],"s":"CEoWQ1RWTkMKwKKnDgUNDBMnAywcDAEADBsZDhgilf7shOHIiuLSBzwTASokBxEUDi8cDhUjDB8lDgI1msDsgu7lQBw="},{"id":"n8-g6-soc-u3-02","u":"g6-soc-3","q":"把網路上別人創作的音樂下載後隨意公開分享，可能侵犯著作權。","o":["⭕ 對","❌ 錯"],"s":"CEoWQ1RXTkMKwKKnAhYQDBAEDg0yDxIKDj0qAhY5lvv0hvTjhM3lBxAsCCMpDBAnARkfDAgGAAciAyQzltbihP7rhOXgBBATAD0fAAcVAAM/Dy0BCyEhxNY="},{"id":"n8-g6-soc-u3-03","u":"g6-soc-3","q":"下列哪一個是人工智慧在生活中的應用？","o":["汽車的自動駕駛功能","手搖杯","紙本字典","算盤"],"s":"CEoWQ1RXTkMKwKKnDxgPDSYNDyoiACYQCyEiDyskmszlh8f4h/jHBiI/DhwYDzkwAwUHDTsxDRYGADIfle3Sgu7lQBw="},{"id":"n8-g6-soc-u3-04","u":"g6-soc-3","q":"下列哪一種屬於再生能源？","o":["煤","天然氣","太陽能","石油"],"s":"CEoWQ1RVTkMKwKKnAjsPATQlDg4KDhUjDBkuAwUpkOj0h9/+hP78BygUCCM+Dyg8BQ02DCUiDyUVABsGkOj0hvHUhNPWBR8XAjEpDR0pAD8lDTsNCyEhxNY="},{"id":"n8-g6-soc-u4-01","u":"g6-soc-4","q":"下列哪一種規範具有強制力，違反會被處罰？","o":["習俗","道德","法律","個人喜好"],"s":"CEoWQ1RVTkMKwKKnASwwDRMTARkGDB0ADQ8VAyMTlsbvjtLrhP3mByQyAhcTDScDBQ01y/w="},{"id":"n8-g6-soc-u4-02","u":"g6-soc-4","q":"社會的規範可能隨著時代改變。","o":["⭕ 對","❌ 錯"],"s":"CEoWQ1RXTkMKwKKnAyEuDQsaAz06DAwRDiU4AxEClPLxhvLshNL6DSQJADsbDjEbAjU9DDE6Dj0qAhMolvj5hvTjisnhCjMTBB8nytA="},{"id":"n8-g6-soc-u4-03","u":"g6-soc-4","q":"國家最根本的法律是（＿＿）。","o":["憲法","財產權","公司","養寵物"],"s":"CEoWQ1RXTkMKwKKnAhoTDBYOAD4iDD8AASIeAhMom+vIhPzrhOfdBCsQABYRAAogBQ01y/w="},{"id":"n8-g6-soc-u4-04","u":"g6-soc-4","q":"《兒童及少年福利與權益保障法》保護的是幾歲以下的人？","o":["未滿 12 歲","未滿 15 歲","未滿 18 歲","未滿 20 歲"],"s":"CEoWQ1RVTkMKwKKnAho3DwY9AwI9DDEaDRgXACcilfTfh9XYQlBXwn4oVXg/bEkiXG43a6P2"},{"id":"n8-g6-soc-u5-01","u":"g6-soc-5","q":"四角辯論中，四個角落代表什麼？","o":["四個班級","四種不同的立場","四個組長","四種顏色"],"s":"CEoWQ1RWTkMKwKKnAyEuDQsaDxApDDkzDTEvAC8qkOj0hP7rhOXgARgEAycoDT0UAAk4CgEKATw9AxMdl9D4hP7rhOXgARgHxeI="},{"id":"n8-g6-soc-u5-02","u":"g6-soc-5","q":"蒐集資料時，只要找支持自己立場的資料就好。","o":["⭕ 對","❌ 錯"],"s":"CEoWQ1RWTkMKwKKnAhoMAS8SARczATIMDjc6DygYm870hvLsjd3jBBEIDxwYDBceDioUDC8HDjQXATEhlODYicPXgeHtwOU="},{"id":"n8-g6-soc-u5-03","u":"g6-soc-5","q":"下列哪一個是好的辯論問題？","o":["今天星期幾？","學校該不該全面使用再生能源？","一加一等於多少？","你叫什麼名字？"],"s":"CEoWQ1RWTkMKwKKnAjoYDzccDiAHACAHAAciDigYm8bmhdTdhP3mBiAIAg8pDwYTAy0DCgEKDTEnADcslPjzhvrWgeHtwOU="},{"id":"n8-g6-soc-u5-04","u":"g6-soc-5","q":"聽完別人的理由後改變立場、換到別的角落，是可以的。","o":["⭕ 對","❌ 錯"],"s":"CEoWQ1RXTkMKwKKnDx4YDioaABsHDhsPDzElAT8Um+j5icTYhPTbBBs2ASwwBxEUABUYDCQ2DzsnACs4m+j2ic/Phe7RARgHxeI="}]};
 
@@ -895,7 +1007,7 @@ function greetingText(){
 function noticeText(){
   const notes = Object.keys(S.notes).length;
   if(notes) return "你已經寫了 "+notes+" 張自己的筆記，想複習時可以到「我的筆記」翻翻看。";
-  return "這裡沒有計時、也沒有排名。先用自己的話寫下重點，再想想為什麼，奶油小站長會陪著你。";
+  return "這裡沒有計時、也沒有排名。先用自己的話寫下重點，再想想為什麼，奶油小站會陪著你。";
 }
 function flower(x, y, c){
   return '<g><path d="M'+x+' '+(y+4)+' V'+(y+22)+'" stroke="#4E3B31" stroke-width="2.2" stroke-linecap="round"/><path d="M'+x+' '+(y+15)+' q-8 -2 -9 -8 q7 0 9 8" fill="#B7D79A" stroke="#4E3B31" stroke-width="1.8" stroke-linejoin="round"/>'
@@ -989,8 +1101,337 @@ function mapDecor(){
     + '</g>';
 }
 
+
+/* ===== 奶油小站 v1.2.0：Q 版立體公仔、原創首頁、自訂頭像 ===== */
+const ASSET = "assets/";
+const LOOKS = [
+  {id:"look01", name:"奶油針織開襟衫＋格紋百褶裙＋貝雷帽", style:"korean", cost:0, from:["top-cardigan"]},
+  {id:"look02", name:"丹寧吊帶褲＋條紋 T＋帆布鞋", style:"korean", cost:0, from:["top-overall"]},
+  {id:"look03", name:"奶茶色長版風衣＋蝴蝶結髮夾＋小斜背包", style:"korean", cost:4, from:["outer-trench"]},
+  {id:"look04", name:"海軍領水手學院制服＋紅領結", style:"academy", cost:0, from:["top-sailor"]},
+  {id:"look05", name:"奶油 V 領針織背心＋格紋裙＋抱書本", style:"academy", cost:3, from:["top-vest"]},
+  {id:"look06", name:"英倫格紋小西裝＋金絲眼鏡＋學院貝雷帽", style:"academy", cost:4, from:[]},
+  {id:"look07", name:"櫻花齊胸漢服襦裙＋水墨披帛＋小團扇", style:"classic", cost:4, from:["top-ruqun","outer-shawl"]},
+  {id:"look08", name:"星月魔法斗篷＋魔女尖帽＋星星魔杖", style:"classic", cost:4, from:["outer-cape","acc-witch"]},
+  {id:"look09", name:"奶油白茶古風書生裙＋玉簪＋毛筆卷軸", style:"classic", cost:4, from:[]}
+];
+const HEAD = {
+  look01:{cx:.4995, cy:.2879, r:.1835}, look02:{cx:.4904, cy:.2526, r:.188}, look03:{cx:.4879, cy:.2496, r:.186},
+  look04:{cx:.4911, cy:.2512, r:.1895}, look05:{cx:.4906, cy:.2491, r:.186}, look06:{cx:.4987, cy:.2879, r:.1802},
+  look07:{cx:.4716, cy:.2295, r:.1603}, look08:{cx:.5198, cy:.3341, r:.1628}, look09:{cx:.4914, cy:.2804, r:.1747}
+};
+const BGS = [
+  {id:"bg-cream", name:"奶油點點背景", cost:0, file:null},
+  {id:"bg-study", name:"奶油書房", cost:3, file:"bg_study.webp"},
+  {id:"bg-cafe", name:"韓系咖啡廳", cost:3, file:"bg_cafe.webp"},
+  {id:"bg-sakura", name:"櫻花校園", cost:3, file:"bg_sakura.webp"},
+  {id:"bg-library", name:"韓系咖啡廳（舊圖書館）", cost:3, file:"bg_cafe.webp", hidden:true},
+  {id:"bg-bamboo", name:"竹林書齋", cost:3, file:"bg_bamboo.webp"},
+  {id:"bg-tower", name:"星空魔法塔", cost:4, file:"bg_tower.webp"}
+];
+const STICKERS = [
+  {id:"st-star", name:"漂浮星星", cost:0, file:"st_star.webp", pos:{x:78, y:16, w:20}},
+  {id:"st-heart", name:"粉紅愛心", cost:0, file:"st_heart.webp", pos:{x:6, y:30, w:18}},
+  {id:"st-bow", name:"緞面粉蝴蝶結", cost:1, file:"st_bow.webp", pos:{x:4, y:8, w:24}},
+  {id:"st-bunny", name:"奶油小兔", cost:2, file:"st_bunny.webp", pos:{x:2, y:70, w:26}},
+  {id:"st-kitten", name:"白色小貓", cost:2, file:"st_kitten.webp", pos:{x:72, y:72, w:26}},
+  {id:"st-crown", name:"金色小皇冠", cost:2, file:"st_crown.webp", pos:{x:70, y:4, w:22}}
+];
+const LOOK_STYLE = {korean:"韓系日常", academy:"可愛學院", classic:"古風／奇幻魔法"};
+let closetTab = "look";
+let lookFilter = "all";
+
+function lookById(id){ return LOOKS.find(l => l.id===id) || LOOKS[0]; }
+function bgById(id){ return BGS.find(b => b.id===id) || BGS[0]; }
+function lookFromOutfit(o){
+  if(!o) return "look01";
+  if(o.outer==="outer-cape" || o.acc==="acc-witch") return "look08";
+  if(o.outer==="outer-trench") return "look03";
+  if(o.top==="top-ruqun" || o.outer==="outer-shawl") return "look07";
+  if(o.top==="top-vest") return "look05";
+  if(o.top==="top-sailor") return "look04";
+  if(o.top==="top-overall") return "look02";
+  return "look01";
+}
+function normalizeSave(){
+  LOOKS.forEach(l => { if(l.cost===0 && !S.owned.includes(l.id)) S.owned.push(l.id); });
+  STICKERS.forEach(s => { if(s.cost===0 && !S.owned.includes(s.id)) S.owned.push(s.id); });
+  LOOKS.forEach(l => { if(l.from.some(f => S.owned.includes(f)) && !S.owned.includes(l.id)) S.owned.push(l.id); });
+  if(!S.lookId) S.lookId = lookFromOutfit(S.outfit);
+  if(!LOOKS.some(l => l.id===S.lookId)) S.lookId = "look01";
+  if(!S.owned.includes(S.lookId)) S.owned.push(S.lookId);
+  if(!Array.isArray(S.stickers)) S.stickers = [];
+  S.stickers = S.stickers.filter(id => STICKERS.some(s => s.id===id));
+  if(S.photo && typeof S.photo.src !== "string") S.photo = null;
+  if(S.photo){
+    S.photo.scale = +S.photo.scale || 1;
+    S.photo.x = +S.photo.x || 0;
+    S.photo.y = +S.photo.y || 0;
+  }
+}
+normalizeSave();
+
+function currentLookState(){
+  if(S.avatar && S.avatar.lookId) return {lookId:S.avatar.lookId, bg:(S.avatar.outfit && S.avatar.outfit.bg) || S.outfit.bg, stickers:S.avatar.stickers || [], photo:S.avatar.photo || null};
+  return {lookId:S.lookId, bg:S.outfit.bg, stickers:S.stickers, photo:S.photo};
+}
+function figHTML(state, cls){
+  state = state || {lookId:S.lookId, bg:S.outfit.bg, stickers:S.stickers, photo:S.photo};
+  const look = lookById(state.lookId);
+  const bg = bgById(state.bg);
+  const head = HEAD[look.id];
+  let html = '<div class="fig '+(cls||"")+'" data-look="'+look.id+'">';
+  if(bg.file) html += '<img class="figbg" src="'+ASSET+bg.file+'" alt="" draggable="false">';
+  html += '<img class="figdoll" src="'+ASSET+look.id+'.webp" alt="'+esc(look.name)+'" draggable="false">';
+  const p = state.photo;
+  if(p && p.src){
+    const r = head.r * (p.scale || 1);
+    const cx = head.cx*100 + (+p.x || 0);
+    const cy = head.cy*100 + (+p.y || 0);
+    html += '<div class="figphoto'+(p.glow?" glow":"")+'" data-photo="1" style="left:'+cx.toFixed(2)+'%;top:'+cy.toFixed(2)+'%;width:'+(r*200).toFixed(2)+'%"><img src="'+p.src+'" alt="自訂頭像" draggable="false">'
+      + (p.blush ? '<i class="blush bl"></i><i class="blush br"></i>' : "") + '</div>';
+  }
+  (state.stickers||[]).forEach(id => {
+    const st = STICKERS.find(s => s.id===id);
+    if(st) html += '<img class="figst" data-st="'+st.id+'" src="'+ASSET+st.file+'" alt="'+st.name+'" style="left:'+st.pos.x+'%;top:'+st.pos.y+'%;width:'+st.pos.w+'%" draggable="false">';
+  });
+  return html + '</div>';
+}
+function faceHTML(state){
+  state = state || currentLookState();
+  const look = lookById(state.lookId);
+  const head = HEAD[look.id];
+  const p = state.photo;
+  if(p && p.src) return '<img class="faceimg" src="'+p.src+'" alt="">';
+  // crop the doll head: show a square around the face
+  const size = head.r * 2.9; // fraction of width
+  const imgW = 100 / size; // image width as % of face box
+  const left = 50 - head.cx * imgW;
+  const top = 50 - head.cy * imgW * (760/480);
+  return '<span class="facecrop"><img src="'+ASSET+look.id+'.webp" alt="" style="width:'+imgW.toFixed(1)+'%;left:'+left.toFixed(1)+'%;top:'+top.toFixed(1)+'%"></span>';
+}
+function paintHead(){
+  $("#ticketChip").textContent = "🎟️ " + S.tickets;
+  $("#progChip").textContent = "通車 " + litCount() + "/21";
+  $("#avatarFace").innerHTML = faceHTML(currentLookState());
+}
+
+function lineProgress(){
+  return DATA.lines.map(l => {
+    const sts = DATA.stations.filter(s => s.line===l.id);
+    const lit = sts.filter(s => stState(s.id).lit).length;
+    return {id:l.id, name:l.name, emoji:l.emoji, lit, total:sts.length};
+  });
+}
+function renderHome(){
+  const n = litCount();
+  const notes = Object.keys(S.notes).length;
+  const ownedLooks = LOOKS.filter(l => S.owned.includes(l.id)).length;
+  const bars = lineProgress().map(l => '<button class="linebar" data-line="'+l.id+'"><span class="lb-name">'+l.emoji+' '+esc(l.name)+'</span><span class="lb-track"><i style="width:'+(l.total? l.lit/l.total*100 : 0)+'%"></i></span><span class="lb-num">'+l.lit+'/'+l.total+'</span><span class="lb-go">›</span></button>').join("");
+  app.innerHTML = '<section class="heroCard">'
+    + '<div class="heroDoll">'+figHTML({lookId:S.lookId, bg:S.outfit.bg, stickers:S.stickers, photo:S.photo})+'</div>'
+    + '<div class="heroSide"><div class="bubble"><p class="hi">奶油小站・姊姊的學習穿搭手帳</p><p class="say" id="greetSay">'+greetingText()+'</p></div>'
+    + '<div class="heroBtns"><button class="hbtn rose" data-go="map">🚇 逛知識捷運圖</button><button class="hbtn apricot" data-go="closet">👗 幫公仔換衣服</button></div>'
+    + '<p class="heroNote">'+noticeText()+'</p></div></section>'
+    + '<section class="stats3">'
+    + '<button class="statc rose" data-go="map"><b>'+n+'<small>/21</small></b><span>已點亮車站</span></button>'
+    + '<button class="statc sage" data-go="book"><b>'+notes+'</b><span>我的筆記本</span></button>'
+    + '<button class="statc sky" data-go="looks"><b>'+S.looks.length+'</b><span>衣櫥收藏・造型卡</span></button>'
+    + '</section>'
+    + '<section class="progCard"><div class="progHead"><b>🚃 四科捷運通車進度</b><span class="muted">點一科直接進那條線</span></div>'+bars
+    + '<p class="muted" style="margin:8px 0 0">已收集 '+ownedLooks+'/9 套 Q 版穿搭</p></section>';
+  app.querySelectorAll("[data-go]").forEach(g => g.addEventListener("click", () => go(g.getAttribute("data-go"))));
+  app.querySelectorAll("[data-line]").forEach(b => b.addEventListener("click", () => { filter = b.dataset.line; view = "map"; stationId = null; render(); window.scrollTo(0,0); }));
+}
+
+function closetPanelHTML(){
+  const tabs = [["look","👗 整套穿搭"],["bg","🖼️ 場景背景"],["sticker","✨ 貼紙小物"],["photo","📸 自訂頭像"]];
+  let body = "";
+  if(closetTab==="look"){
+    const list = LOOKS.filter(l => lookFilter==="all" || l.style===lookFilter);
+    body = '<div class="filters"><button data-lf="korean" class="'+(lookFilter==="korean"?"on":"")+'">韓系日常</button><button data-lf="academy" class="'+(lookFilter==="academy"?"on":"")+'">可愛學院</button><button data-lf="classic" class="'+(lookFilter==="classic"?"on":"")+'">古風／奇幻魔法</button><button data-lf="all" class="'+(lookFilter==="all"?"on":"")+'">全部</button></div>'
+      + '<div class="lookgrid">'+list.map(l => {
+        const owned = S.owned.includes(l.id);
+        return '<button class="lookpick '+(S.lookId===l.id?"on":"")+'" data-lookpick="'+l.id+'"><img src="'+ASSET+l.id+'.webp" alt="'+esc(l.name)+'" loading="lazy"><b>'+esc(l.name)+'</b><small>'+LOOK_STYLE[l.style]+'・'+(owned ? (l.cost===0?"免費款・已擁有":"已擁有") : "🎟️ "+l.cost)+'</small></button>';
+      }).join("")+'</div>';
+  } else if(closetTab==="bg"){
+    body = '<div class="lookgrid bgs">'+BGS.filter(b => !b.hidden || S.outfit.bg===b.id).map(b => {
+      const owned = b.cost===0 || S.owned.includes(b.id);
+      return '<button class="lookpick bgpick '+(S.outfit.bg===b.id?"on":"")+'" data-bgpick="'+b.id+'">'+(b.file ? '<img src="'+ASSET+b.file+'" alt="'+esc(b.name)+'" loading="lazy">' : '<span class="creamdot"></span>')+'<b>'+esc(b.name)+'</b><small>'+(owned?"已擁有":"🎟️ "+b.cost)+'</small></button>';
+    }).join("")+'</div>';
+  } else if(closetTab==="sticker"){
+    body = '<p class="muted">貼紙可以疊加，再點一次就拿下來。</p><div class="lookgrid sts">'+STICKERS.map(s => {
+      const owned = S.owned.includes(s.id);
+      const on = S.stickers.includes(s.id);
+      return '<button class="lookpick stpick '+(on?"on":"")+'" data-stpick="'+s.id+'"><img src="'+ASSET+s.file+'" alt="'+s.name+'"><b>'+s.name+'</b><small>'+(owned?"已擁有":"🎟️ "+s.cost)+(on?"・貼上了":"")+'</small></button>';
+    }).join("")+'</div>';
+  } else {
+    const p = S.photo || {scale:1, x:0, y:0, glow:true, blush:false};
+    body = '<div class="photoBox">'
+      + '<p class="muted">從相簿挑一張自己或喜歡的照片，疊在公仔的臉部位置。照片只存在這台裝置的瀏覽器裡，不會上傳。</p>'
+      + '<label class="btn pri filebtn">📸 換成自己的照片／明星頭像<input id="photoFile" type="file" accept="image/*" hidden></label>'
+      + (S.photo ? '<div class="sliders">'
+        + '<label>縮放大小 <input type="range" id="phScale" min="0.6" max="1.8" step="0.02" value="'+(p.scale||1)+'"></label>'
+        + '<label>上下位置 <input type="range" id="phY" min="-12" max="12" step="0.5" value="'+(p.y||0)+'"></label>'
+        + '<label>左右位置 <input type="range" id="phX" min="-12" max="12" step="0.5" value="'+(p.x||0)+'"></label>'
+        + '<label class="chk"><input type="checkbox" id="phGlow" '+(p.glow?"checked":"")+'> ✨ 柔光可愛邊框</label>'
+        + '<label class="chk"><input type="checkbox" id="phBlush" '+(p.blush?"checked":"")+'> 🌸 粉嫩腮紅濾鏡</label>'
+        + '</div><button class="btn" id="phReset">🧸 切換回原本可愛 Q 版娃娃頭</button>' : '<p class="muted">目前使用原本的 Q 版娃娃頭。</p>')
+      + '</div>';
+  }
+  return '<div class="filters tabs2">'+tabs.map(t => '<button data-ctab="'+t[0]+'" class="'+(closetTab===t[0]?"on":"")+'">'+t[1]+'</button>').join("")+'</div>' + body;
+}
+function renderCloset(){
+  app.innerHTML = '<div class="hero"><div><h1>👗 奶油小站・姊姊的換裝衣櫥</h1><p class="sub">挑一套 Q 版立體公仔穿搭，再配場景和貼紙。漂亮的衣服用學習得到的設計券解鎖。</p></div></div>'
+    + '<div class="wardrobe"><div class="dollbox" id="doll">'+figHTML()+'<p class="dollcap">'+esc(lookById(S.lookId).name)+'</p></div><div class="panel">'
+    + closetPanelHTML()
+    + '<h3>穿搭學習手帳</h3><input id="lookName" type="text" placeholder="幫這套造型取名字" maxlength="20"><input id="lookMood" type="text" placeholder="寫一句今日心情" maxlength="40" style="margin-top:6px">'
+    + '<div class="row" style="margin-top:8px"><button class="btn pri" id="saveLook">存成穿搭卡</button><button class="btn" id="dlDoll">下載 PNG 角色卡片</button></div>'
+    + '<div class="looks" id="looks"></div></div></div>';
+  app.querySelectorAll("[data-ctab]").forEach(b => b.onclick = () => { closetTab = b.dataset.ctab; renderCloset(); });
+  app.querySelectorAll("[data-lf]").forEach(b => b.onclick = () => { lookFilter = b.dataset.lf; renderCloset(); });
+  app.querySelectorAll("[data-lookpick]").forEach(b => b.onclick = () => pickLook(b.dataset.lookpick));
+  app.querySelectorAll("[data-bgpick]").forEach(b => b.onclick = () => pickBg(b.dataset.bgpick));
+  app.querySelectorAll("[data-stpick]").forEach(b => b.onclick = () => pickSticker(b.dataset.stpick));
+  const file = $("#photoFile");
+  if(file) file.onchange = () => { if(file.files && file.files[0]) loadPhoto(file.files[0]); };
+  const bind = (id, fn) => { const el = $(id); if(el) el.oninput = fn; };
+  bind("#phScale", e => { S.photo.scale = +e.target.value; save(); refreshDoll(); });
+  bind("#phX", e => { S.photo.x = +e.target.value; save(); refreshDoll(); });
+  bind("#phY", e => { S.photo.y = +e.target.value; save(); refreshDoll(); });
+  const glow = $("#phGlow"); if(glow) glow.onchange = () => { S.photo.glow = glow.checked; save(); refreshDoll(); };
+  const blush = $("#phBlush"); if(blush) blush.onchange = () => { S.photo.blush = blush.checked; save(); refreshDoll(); };
+  const reset = $("#phReset"); if(reset) reset.onclick = () => { S.photo = null; if(S.avatar) S.avatar.photo = null; save(); renderCloset(); toast("已換回 Q 版娃娃頭"); };
+  $("#saveLook").onclick = saveLook;
+  $("#dlDoll").onclick = downloadFigPNG;
+  paintLooks();
+}
+function refreshDoll(){
+  const box = $("#doll");
+  if(box) box.innerHTML = figHTML() + '<p class="dollcap">'+esc(lookById(S.lookId).name)+'</p>';
+  paintHead();
+}
+function pickLook(id){
+  const l = lookById(id);
+  if(!S.owned.includes(l.id)){
+    if(S.tickets < l.cost){ toast("設計券不夠，先去車站學習賺券吧"); return; }
+    S.tickets -= l.cost; S.owned.push(l.id); toast("解鎖「"+l.name+"」");
+  }
+  S.lookId = l.id;
+  if(S.avatar) S.avatar = null;
+  save(); renderCloset();
+}
+function pickBg(id){
+  const b = bgById(id);
+  if(b.cost>0 && !S.owned.includes(b.id)){
+    if(S.tickets < b.cost){ toast("設計券不夠，先去車站學習賺券吧"); return; }
+    S.tickets -= b.cost; S.owned.push(b.id); toast("解鎖「"+b.name+"」");
+  }
+  S.outfit.bg = b.id;
+  save(); renderCloset();
+}
+function pickSticker(id){
+  const s = STICKERS.find(x => x.id===id);
+  if(!s) return;
+  if(!S.owned.includes(s.id)){
+    if(S.tickets < s.cost){ toast("設計券不夠，先去車站學習賺券吧"); return; }
+    S.tickets -= s.cost; S.owned.push(s.id); toast("解鎖「"+s.name+"」");
+  }
+  if(S.stickers.includes(s.id)) S.stickers = S.stickers.filter(x => x!==s.id);
+  else S.stickers.push(s.id);
+  save(); renderCloset();
+}
+function loadPhoto(file){
+  const url = URL.createObjectURL(file);
+  const img = new Image();
+  img.onload = () => {
+    const side = Math.min(img.width, img.height);
+    const c = document.createElement("canvas");
+    c.width = 320; c.height = 320;
+    const ctx = c.getContext("2d");
+    ctx.drawImage(img, (img.width-side)/2, (img.height-side)/2, side, side, 0, 0, 320, 320);
+    URL.revokeObjectURL(url);
+    const prev = S.photo || {};
+    S.photo = {src:c.toDataURL("image/jpeg", 0.86), scale:prev.scale||1, x:prev.x||0, y:prev.y||0, glow:prev.glow!==false, blush:!!prev.blush};
+    closetTab = "photo";
+    save(); renderCloset(); toast("頭像換好了，可以拉滑桿微調");
+  };
+  img.onerror = () => { URL.revokeObjectURL(url); toast("這張照片讀不到，換一張試試"); };
+  img.src = url;
+}
+function saveLook(){
+  const name = $("#lookName").value.trim() || "我的穿搭";
+  const mood = $("#lookMood").value.trim();
+  S.looks.unshift({id:"look-"+Date.now(), name, mood, outfit:Object.assign({}, S.outfit), lookId:S.lookId, stickers:S.stickers.slice(), photo:S.photo ? Object.assign({}, S.photo) : null});
+  save(); paintLooks(); toast("已存進穿搭手帳");
+}
+function lookStateOf(l){
+  return {lookId: l.lookId || lookFromOutfit(l.outfit), bg: (l.outfit && l.outfit.bg) || "bg-cream", stickers: l.stickers || [], photo: l.photo || null};
+}
+function paintLooks(){
+  const box = $("#looks");
+  if(!box) return;
+  box.innerHTML = S.looks.map(l => '<div class="look">'+figHTML(lookStateOf(l))+'<b>'+esc(l.name)+'</b><p class="muted">'+esc(l.mood)+'</p><button class="btn soft" data-avatar="'+l.id+'">設成主畫面頭像</button></div>').join("") || '<p class="muted">還沒有穿搭卡。</p>';
+  box.querySelectorAll("[data-avatar]").forEach(b => b.onclick = () => {
+    const l = S.looks.find(x => x.id===b.dataset.avatar);
+    const st = lookStateOf(l);
+    S.avatar = {id:l.id, outfit:Object.assign({}, l.outfit || S.outfit), lookId:st.lookId, stickers:st.stickers.slice(), photo:st.photo ? Object.assign({}, st.photo) : null};
+    S.lookId = st.lookId;
+    S.outfit.bg = st.bg;
+    S.stickers = st.stickers.slice();
+    S.photo = st.photo ? Object.assign({}, st.photo) : null;
+    save(); render();
+    toast("主畫面頭像已換成這套造型");
+  });
+}
+function renderLooks(){
+  app.innerHTML = '<div class="hero"><div><h1>📔 奶油小站・穿搭手帳</h1><p class="sub">存下來的造型都在這裡。可以把最喜歡的一套設成主畫面頭像。</p></div><button class="btn pri" data-go="closet">👗 去衣櫥搭配新造型</button></div>'
+    + '<div class="panel"><div class="row"><b>目前的造型</b></div><div class="looks"><div class="look">'+figHTML()+'<b>現在身上的穿搭</b></div></div></div>'
+    + '<h3>收藏的穿搭卡（'+S.looks.length+'）</h3><div class="looks" id="looks"></div>';
+  app.querySelectorAll("[data-go]").forEach(g => g.addEventListener("click", () => go(g.getAttribute("data-go"))));
+  paintLooks();
+}
+function loadImg(src){
+  return new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = src; });
+}
+async function downloadFigPNG(){
+  const W = 640, H = 1013;
+  const c = document.createElement("canvas");
+  c.width = W; c.height = H + 90;
+  const ctx = c.getContext("2d");
+  ctx.fillStyle = "#FDF9F6"; ctx.fillRect(0, 0, c.width, c.height);
+  const bg = bgById(S.outfit.bg);
+  try{
+    if(bg.file){ const im = await loadImg(ASSET+bg.file); const s = Math.max(W/im.width, H/im.height); const dw = im.width*s, dh = im.height*s; ctx.save(); ctx.beginPath(); ctx.rect(0,0,W,H); ctx.clip(); ctx.drawImage(im, (W-dw)/2, (H-dh)/2, dw, dh); ctx.restore(); }
+    else { ctx.fillStyle = "#FFF6F1"; ctx.fillRect(0,0,W,H); }
+    const doll = await loadImg(ASSET+lookById(S.lookId).id+".webp");
+    ctx.drawImage(doll, 0, 0, W, H);
+    if(S.photo && S.photo.src){
+      const head = HEAD[lookById(S.lookId).id];
+      const ph = await loadImg(S.photo.src);
+      const r = head.r * (S.photo.scale||1) * W;
+      const cx = (head.cx*100 + (+S.photo.x||0))/100 * W;
+      const cy = (head.cy*100 + (+S.photo.y||0))/100 * H;
+      ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI*2); ctx.clip();
+      ctx.drawImage(ph, cx-r, cy-r, r*2, r*2); ctx.restore();
+      if(S.photo.glow){ ctx.lineWidth = 8; ctx.strokeStyle = "#fff"; ctx.beginPath(); ctx.arc(cx, cy, r+4, 0, Math.PI*2); ctx.stroke(); ctx.lineWidth = 5; ctx.strokeStyle = "#F4C7D0"; ctx.beginPath(); ctx.arc(cx, cy, r+10, 0, Math.PI*2); ctx.stroke(); }
+      if(S.photo.blush){ ctx.fillStyle = "rgba(244,150,165,.45)"; [[-0.48,0.22],[0.48,0.22]].forEach(o => { ctx.beginPath(); ctx.ellipse(cx+o[0]*r, cy+o[1]*r, r*0.22, r*0.13, 0, 0, Math.PI*2); ctx.fill(); }); }
+    }
+    for(const id of S.stickers){
+      const st = STICKERS.find(s => s.id===id); if(!st) continue;
+      const im = await loadImg(ASSET+st.file);
+      const w = st.pos.w/100*W, h = w*im.height/im.width;
+      ctx.drawImage(im, st.pos.x/100*W, st.pos.y/100*H, w, h);
+    }
+  }catch(e){ toast("圖片還在載入，請再按一次"); return; }
+  ctx.fillStyle = "#6B4F55"; ctx.font = "bold 34px sans-serif"; ctx.textAlign = "center";
+  ctx.fillText("奶油小站・姊姊的穿搭", W/2, H+58);
+  const a = document.createElement("a");
+  a.href = c.toDataURL("image/png"); a.download = "姊姊的穿搭.png"; a.click();
+}
+
 render();
-window.METRO = { get save(){ return S; }, version: METRO_VERSION, dec, items: ITEMS };
+window.METRO = { get save(){ return S; }, version: METRO_VERSION, dec, items: ITEMS, looks: LOOKS };
 
 
 </script>
