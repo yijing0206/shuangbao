@@ -916,7 +916,7 @@ window.SB_STUDY = {init(h){ H = h; }, open, close, semWeek, unitOpen, clockSVG, 
 /* 雙寶知識花園保衛戰（塔防＋答題複習）
    題庫與「雙寶複習冒險隊」同一份；答案、提示、解說都加密，作答後才解開
    存檔：localStorage「shuangbao-garden-save」（和寵物遊戲的存檔完全分開） */
-const GARDEN_VERSION = "4.0.1";
+const GARDEN_VERSION = "4.1.0";
 // v3：兩個家庭（家庭密碼登入，和冒險隊共用登入）。咪萌家沿用原本的花園存檔；奶哥家用自己的存檔
 const FAM = (window.SB_FAMILY && SB_FAMILY.current()) || null, FAMID = FAM ? FAM.id : "mimeng", NAIGE = FAMID === "naige";
 const SAVE_KEY = NAIGE ? "shuangbao-garden-save-naige" : "shuangbao-garden-save";
@@ -1044,7 +1044,7 @@ try{ if(SV.fromMimeng && !localStorage.getItem(SAVE_KEY)) save(); }catch(e){}
 const kid = () => SV.kids[SV.cur];
 function kidName(g){ const n = oldNames()[g], base = GLBL[g] || g; return n && n !== base ? `${base}・${n}` : base; }
 const clears = k => Object.values(k.wins || {}).reduce((a, b) => a + (b || 0), 0);
-const defOwnedBy = (k, d) => !DEF[d] ? false : DEF[d].rare ? !!(k.rare && k.rare[d]) : DEF[d].need ? clears(k) >= DEF[d].need : (DEF[d].price === 0 || !!k.unlock[d]);
+var defOwnedBy = (k, d) => !DEF[d] ? false : DEF[d].rare ? !!(k.rare && k.rare[d]) : DEF[d].need ? clears(k) >= DEF[d].need : (DEF[d].price === 0 || !!k.unlock[d]);
 const defOwned = d => G && G.team && !G.net ? G.team.owned.includes(d) : defOwnedBy(kid(), d);
 
 let AC = null;
@@ -1366,7 +1366,7 @@ function banner(html, ms, boss, local){ if(!local && G && G.net && G.net.host) n
 function puff(x, y, col, n){ if(!G) return; for(let i = 0; i < (n || 8); i++) G.fx.push({x, y, vx:(Math.random() - .5) * 70, vy:(Math.random() - .8) * 70, life:.45 + Math.random() * .3, col, s:2}); }
 const isLongQ = q => !!(q && (q.mm || q.p || q.tb));
 const slowFactor = () => 1;
-const hitOK = (m, air) => !m.dead && m.x < TARGET_X && !m.under && (!m.fly || !!air);   // v3.3：飛在天上的只有對空植物打得到；地底下的打不到
+var hitOK = (m, air) => !m.dead && m.x < TARGET_X && !m.under && (!m.fly || !!air);   // v3.3：飛在天上的只有對空植物打得到；地底下的打不到
 const targetable = m => hitOK(m, false);   // 走上草地才會被打（一定看得到）
 /* 團隊技能（戰備籌碼） */
 const SKILLS = [
@@ -4655,6 +4655,428 @@ if(resting40()) showRest40();
 try{ renderTitle(); }catch(e){}   // 啟動時圖案還沒建立，g4 啟動時會再畫一次
 window.__g40 = {get PASS(){ return PASS40; }, get EX(){ return EX40; }, get TK(){ return TK40; }, V40_GRADES, SPECIAL40, BUFFS40, gradeOf40, resting40, restLeft40, timeUp40, unlockRank40, specialOpen40, noteSVG40, blogMD40, blogHTML40, followups40, openExam40, v40kid, v40root,
   setLeft(ms){ if(G && G.v40) G.v40.left = ms; }, expireRest(){ v40root().restUntil = Date.now() - 1; save(); }};
+/* ===================== 花園保衛戰 v4.1.0：過關送植物、10 種新植物、迷霧、水中、魅惑、機甲大魔王 =====================
+   舊存檔相容：只新增 k.gift41（過關送植物紀錄），不刪金幣、星星、植物。家長解鎖密碼不動。 */
+
+
+const NEW41 = ["lily", "plantern", "blover", "hypno", "tallnut", "kelp", "magsh", "splitpea", "pumpkin", "starfruit"];
+Object.assign(DEF, {
+  lily:     {n:"睡蓮",         el:"🪷", cost:25,  cd:4,  hp:300,  kind:"lily",     gift41:1, price:0, d:"水生基底：只能種在水面格。種了睡蓮，就能在上面疊種一般陸地植物（殭屍先咬上面的植物，再咬睡蓮）。"},
+  plantern: {n:"路燈花",       el:"💡", cost:25,  cd:12, hp:350,  kind:"plantern", gift41:1, price:0, d:"迷霧關必備！周圍約 4×4 格發出溫暖金光，持續驅散迷霧，讓殭屍現形。"},
+  blover:   {n:"吹霧三葉草",   el:"🍃", cost:100, cd:25, hp:300,  kind:"blover",   gift41:1, price:0, d:"種下捲起旋風：全場迷霧吹走 18 秒，並把氣球、空中和輕型殭屍往後吹退或吹飛！"},
+  hypno:    {n:"魅惑蘑菇",     el:"🍄", cost:75,  cd:20, hp:300,  kind:"hypno",    gift41:1, price:0, d:"殭屍咬到它就會被魅惑：冒出紫色愛心，轉身往右走，反過來啃咬其他殭屍！"},
+  tallnut:  {n:"高堅果",       el:"🌰", cost:125, cd:20, hp:4000, kind:"wall", tall:1, gift41:1, price:0, d:"超厚的防線，血量超高；完全擋住撐竿跳、跳躍和衝浪板殭屍，不讓牠們越過防線。"},
+  kelp:     {n:"纏繞水草",     el:"🌿", cost:25,  cd:10, hp:300,  kind:"kelp",     gift41:1, price:0, d:"只能種在水面格。第一個游過來的水中殭屍會被觸手拉進水底秒殺！對大魔王造成巨額傷害並減速。"},
+  magsh:    {n:"磁力菇",       el:"🧲", cost:100, cd:12, hp:300,  kind:"magsh",    gift41:1, price:0, d:"每 6 秒吸走附近殭屍的鐵桶、鐵門、金屬防具，還能吸掉機甲大魔王的護甲零件！"},
+  splitpea: {n:"裂莢雙向射手", el:"🫛", cost:125, cd:8,  hp:300,  kind:"splitpea", gift41:1, price:0, d:"往前射 1 顆、往後射 2 顆豌豆，專門克制繞背或掘地的殭屍！"},
+  pumpkin:  {n:"南瓜保護罩",   el:"🎃", cost:125, cd:16, hp:2400, kind:"pumpkin",  gift41:1, price:0, d:"直接套在已種好的植物外層，多一層超高血量護盾；殭屍要先咬破南瓜才咬得到裡面的植物。"},
+  starfruit:{n:"楊桃五向射手", el:"🌟", cost:150, cd:9,  hp:300,  kind:"starfruit",gift41:1, price:0, d:"一次朝 5 個方向發射星星：前、上、下，還有左上、左下斜後方，清場超爽快！"}
+});
+DEF_ORDER.push(...NEW41);
+for(const d of NEW41) if(!DEX_ORDER.includes(d)) DEX_ORDER.push(d);
+Object.assign(KIND_TXT, {lily:"🪷 水上基底", plantern:"💡 照亮迷霧", blover:"🍃 吹霧", hypno:"🍄 魅惑", kelp:"🌿 水中秒殺", magsh:"🧲 吸金屬", splitpea:"🫛 前後射", pumpkin:"🎃 保護罩", starfruit:"🌟 五方向"});
+
+Object.assign(MON, {
+  zduck: {n:"鴨子泳圈殭屍", hp:260, sp:0.13, dps:40, coin:2, e:"🛟", water41:1, z33:1, d:"套著黃色小鴨泳圈，漂在水面上前進", tip:"🪷睡蓮上種射手；🌿纏繞水草直接拉走"},
+  zdiver:{n:"潛水蛙鏡殭屍", hp:230, sp:0.12, dps:40, coin:2, e:"🤿", water41:1, dive:1, z33:1, d:"戴蛙鏡與呼吸管，潛在水面下躲過直線豌豆，遇到植物才浮上來咬", tip:"🌿纏繞水草、🥥椰子、🍉投手打得到"},
+  zsurf: {n:"衝浪板殭屍",   hp:300, sp:0.30, dps:45, coin:3, e:"🏄", water41:1, surf:1, z33:1, d:"踩衝浪板高速衝過來，遇到第一株非高堅果植物就把衝浪板砸下去壓扁它", tip:"🌰高堅果擋得住！"},
+  zraft: {n:"橡皮艇重裝殭屍", hp:1300, sp:0.07, dps:70, coin:5, e:"🚤", water41:1, raft:1, big:1, z33:1, d:"開充氣橡皮艇，血超厚，靠岸時會放下小殭屍", tip:"🧲磁力菇、🥥椰子大砲、💣炸彈"},
+  m10:{n:"鐵拳機甲領主", king:1, mech:1, hp:3600, armor:900,  sp:0.05, dps:170, coin:20, e:"⚙️", d:"鋼鐵機甲、發光護目鏡。技能：重拳震退、召喚小機甲兵", tip:"🧲磁力菇吸掉護甲"},
+  m20:{n:"潛艦機甲海王", king:1, mech:1, hp:4200, armor:1100, sp:0.05, dps:180, coin:22, e:"🌊", d:"水陸兩棲巨型機甲。技能：水雷轟炸、召喚橡皮艇小隊", tip:"🪷睡蓮＋🌿纏繞水草"},
+  m30:{n:"幽霧雷射機甲王", king:1, mech:1, hp:4800, armor:1300, sp:0.05, dps:190, coin:24, e:"🌫️", d:"暗紫雷射機甲。技能：釋放濃霧、雷射掃射一整排", tip:"💡路燈花、🍃吹霧三葉草、🧲磁力菇"},
+  m40:{n:"終極黃金毀滅機甲帝", king:1, mech:1, hp:6000, armor:1800, sp:0.045, dps:210, coin:40, e:"👑", d:"最終大魔王：裝甲、召喚、護盾與大招全部都有", tip:"磁力菇＋高堅果＋南瓜保護罩"}
+});
+const WATERZ41 = ["zduck", "zdiver", "zsurf", "zraft"];
+MON_ORDER.push(...WATERZ41, "m10", "m20", "m30", "m40");
+
+(function buildSprites41(){
+  const face = (P, x, y) => { P(x, y, "#1b1b2a"); P(x + 3, y, "#1b1b2a"); P(x + 1, y + 2, "#1b1b2a"); P(x + 2, y + 2, "#1b1b2a"); };
+  SPR.lily = mk(20, 12, (P, R, C) => { C(10, 7, 8, "#2e9e4f"); C(10, 7, 6.5, "#4cc96a"); R(10, 6, 8, 2, "#1f7a3a"); C(8, 5, 2.2, "#ff8fc7"); C(11, 4, 2.2, "#ffb3da"); C(9.5, 3, 1.6, "#ffe066"); });
+  SPR.plantern = mk(16, 20, (P, R, C) => { R(7, 16, 2, 4, "#2f8f3a"); R(3, 18, 10, 2, "#3fae4a"); R(7, 0, 2, 2, "#5d3a1a"); R(3, 2, 10, 2, "#8d5a2b"); R(2, 4, 12, 11, "#5d3a1a"); R(3, 5, 10, 9, "#ffd23f"); R(5, 6, 6, 7, "#fff3a0"); face(P, 6, 8); });
+  SPR.blover = mk(18, 18, (P, R, C) => { R(8, 11, 2, 7, "#2f8f3a"); C(5, 7, 3.6, "#5fd068"); C(12, 6, 3.6, "#5fd068"); C(8.5, 3.5, 3.4, "#7ee27e"); C(9, 10, 3, "#4cc35a"); face(P, 7, 6); R(14, 10, 4, 1, "#dff7ff"); R(15, 13, 3, 1, "#dff7ff"); });
+  SPR.hypno = mk(16, 18, (P, R, C) => { R(6, 10, 4, 8, "#f3e5d0"); C(8, 8, 7, "#8e44c9"); C(8, 7, 5.5, "#b06be0"); C(5, 5, 1.6, "#f3d9ff"); C(11, 6, 1.4, "#f3d9ff"); C(8, 3.5, 1.3, "#f3d9ff"); P(6, 8, "#1b1b2a"); P(10, 8, "#1b1b2a"); R(7, 10, 3, 1, "#4a1d6b"); });
+  SPR.tallnut = mk(16, 24, (P, R, C) => { R(3, 1, 10, 22, "#8d5a2b"); R(4, 2, 8, 20, "#b5793f"); R(5, 3, 2, 18, "#d39a5c"); face(P, 6, 8); R(6, 12, 4, 1, "#5d3a1a"); R(2, 22, 12, 2, "#5d3a1a"); });
+  SPR.kelp = mk(18, 16, (P, R, C) => { for(let i = 0; i < 12; i++){ R(4 + Math.round(Math.sin(i) * 2), 15 - i, 3, 1, "#1f8f4a"); R(11 + Math.round(Math.cos(i) * 2), 15 - i, 3, 1, "#2fb35a"); } C(9, 4, 2.5, "#7ee27e"); face(P, 7, 3); });
+  SPR.magsh = mk(16, 18, (P, R, C) => { R(6, 10, 4, 8, "#f3e5d0"); C(8, 8, 7, "#5c6bc0"); R(3, 3, 3, 7, "#e53935"); R(10, 3, 3, 7, "#3f51b5"); R(3, 9, 10, 3, "#cfd8dc"); R(3, 2, 3, 2, "#eceff1"); R(10, 2, 3, 2, "#eceff1"); face(P, 6, 12); });
+  SPR.splitpea = mk(22, 17, (P, R, C) => { stem(R, P); C(11, 6.5, 5, "#4cc35a"); C(11, 6.5, 3.8, "#8be38b"); R(16, 5, 6, 3, "#2f8f3a"); C(4, 4, 3.2, "#66d06f"); C(4, 10, 3.2, "#66d06f"); R(0, 3, 3, 2, "#2f8f3a"); R(0, 9, 3, 2, "#2f8f3a"); eyes(P, 9, 5); });
+  SPR.pumpkin = mk(22, 18, (P, R, C) => { C(11, 10, 9, "#e8741a"); C(7, 10, 5, "#f28c28"); C(15, 10, 5, "#f28c28"); R(10, 0, 2, 3, "#5d7a2a"); });
+  SPR.starfruit = mk(18, 18, (P, R, C) => { const cx = 9, cy = 9; for(let i = 0; i < 5; i++){ const a = -Math.PI / 2 + i * Math.PI * 2 / 5; for(let t = 0; t < 7; t++) C(cx + Math.cos(a) * t, cy + Math.sin(a) * t, 2.2, "#ffd23f"); } C(cx, cy, 3.5, "#ffe98a"); face(P, 7, 8); });
+  for(const d of NEW41){ SPR[d + "_hit"] = tint(SPR[d], "#ffffff", .6); SPR[d + "_sil"] = tint(SPR[d], "#2a2a3a", 1); }
+  const skin = "#9ccc65";
+  SPR.zduck = zomb33(skin, "#ef6c4d", "#3c4a8a", (P, R, C) => { R(0, 14, 16, 4, "#ffca28"); R(1, 18, 14, 2, "#f5a623"); C(14, 12, 2.4, "#ffd23f"); P(15, 12, "#e65100"); P(14, 12, "#1b1b2a"); });
+  SPR.zdiver = zomb33("#80cbc4", "#1565c0", "#263238", (P, R, C) => { R(3, 3, 4, 4, "#4fc3f7"); R(9, 3, 4, 4, "#4fc3f7"); R(7, 4, 2, 1, "#0d47a1"); R(13, 0, 1, 6, "#ff7043"); R(11, 0, 3, 1, "#ff7043"); });
+  SPR.zsurf = zomb33(skin, "#ff4081", "#fdd835", (P, R, C) => { R(0, 20, 16, 2, "#29b6f6"); R(1, 21, 14, 1, "#0288d1"); R(13, 8, 3, 2, skin); });
+  SPR.zraft = [0, 1].map(fr => mk(26, 24, (P, R, C) => { zBody33(P, R, C, fr, "#8bc34a", "#455a64", "#263238", 0); R(2, 2, 12, 3, "#37474f"); R(0, 17, 26, 6, "#ff7043"); R(1, 18, 24, 2, "#ffab91"); R(0, 22, 26, 2, "#d84315"); R(18, 12, 6, 5, "#9ccc65"); P(19, 14, "#c0102a"); P(22, 14, "#c0102a"); }));
+  const mech = (body, trim, eye) => [0, 1].map(fr => mk(30, 32, (P, R, C) => {
+    R(6, 2, 18, 10, body); R(8, 4, 14, 5, "#1b1b2a"); R(9, 5, 5, 3, eye); R(16, 5, 5, 3, eye); R(12, 0, 6, 2, trim);
+    R(4, 12, 22, 13, body); R(7, 14, 16, 8, trim); R(10, 16, 10, 4, "#263238");
+    R(0, 13, 4, 10, body); R(26, 13, 4, 10, body); R(0, 22, 5, 4, trim); R(25, 22, 5, 4, trim);
+    if(fr === 0){ R(7, 25, 6, 6, body); R(17, 25, 6, 6, body); } else { R(8, 25, 6, 6, body); R(16, 25, 6, 6, body); }
+    R(6, 30, 8, 2, "#212121"); R(16, 30, 8, 2, "#212121");
+  }));
+  SPR.m10 = mech("#78909c", "#455a64", "#76ff03");
+  SPR.m20 = mech("#0277bd", "#01579b", "#ffeb3b");
+  SPR.m30 = mech("#4a148c", "#311b92", "#ff1744");
+  SPR.m40 = mech("#f9a825", "#ff6f00", "#ff1744");
+  for(const k of WATERZ41.concat(["m10", "m20", "m30", "m40"])){ SPR[k + "0"] = SPR[k][0]; SPR[k + "_hit"] = SPR[k].map(s => tint(s, "#ffffff", .7)); SPR[k + "_ice"] = SPR[k].map(s => tint(s, "#5ec8ff", .45)); }
+})();
+
+const STAGE_GIFT41 = ["lily", "plantern", "blover", "hypno", "tallnut", "kelp", "magsh", "splitpea", "pumpkin", "starfruit",
+  "sun", "shield", "heal", "cactus", "tall", "mine", "cloud", "laser", "frost", "cherry",
+  "anchor", "melon", "garlic", "spike", "chomp", "magnet", "torch", "star", "twin", "wmelon",
+  "gat", "fan", "dandel", "backpea", "coconut", "fume", "corn", "vortex", "lantern", "rocket"];
+const MECH_STAGE41 = {9:"m10", 19:"m20", 29:"m30", 39:"m40"};
+const WATER_STAGES41 = new Set([2, 10, 11, 12, 13, 14, 19, 26, 27, 28]);
+const FOG_STAGES41 = new Set([3, 15, 16, 17, 18, 22, 29, 32]);
+const WATER_ROWS41 = [1, 2];
+
+function migrate41(K){
+  if(!K || typeof K !== "object") return;
+  if(!K.gift41 || typeof K.gift41 !== "object" || Array.isArray(K.gift41)) K.gift41 = {};
+  const g = K.gift41;
+  for(const f of ["own", "stages", "units"]) if(!g[f] || typeof g[f] !== "object" || Array.isArray(g[f])) g[f] = {};
+  if(!g.mig){
+    for(let i = 0; i < MAP_N33; i++) if(mapCleared33(K, i)){ g.stages[i] = 1; const d = STAGE_GIFT41[i]; if(NEW41.includes(d)) g.own[d] = 1; }
+    g.mig = 1;
+  }
+  const front = mapFrontier33(K);
+  if(front >= 2) g.own.lily = 1;
+  if(front >= 3){ g.own.plantern = 1; g.own.blover = 1; }
+  for(let i = 0; i < MAP_N33; i++) if(mapCleared33(K, i)){ if(i >= 2) g.own.lily = 1; if(i >= 3){ g.own.plantern = 1; g.own.blover = 1; } }
+}
+for(const k of Object.keys(SV.kids)) migrate41(SV.kids[k]);
+save();
+const __loadSave41 = loadSave;
+loadSave = function(){ const s = __loadSave41(); for(const k of Object.keys(s.kids || {})) migrate41(s.kids[k]); return s; };
+
+const __ownedBy41 = defOwnedBy;
+defOwnedBy = function(k, d){ if(DEF[d] && DEF[d].gift41){ migrate41(k); return !!(k.gift41 && k.gift41.own && k.gift41.own[d]); } return __ownedBy41(k, d) || !!(k && k.gift41 && k.gift41.own && k.gift41.own[d]); };
+const __howGet41 = howGet;
+howGet = function(d, k){ const D = DEF[d];
+  if(D.gift41){ const i = STAGE_GIFT41.indexOf(d); return "🎁 冒險地圖第 " + (i + 1) + " 關首次過關獲得" + (defOwnedBy(k, d) ? "（✅ 已擁有）" : ""); }
+  const i = STAGE_GIFT41.indexOf(d); const base = __howGet41(d, k);
+  return i >= 0 ? base + "<br>🎁 也可由冒險地圖第 " + (i + 1) + " 關首次過關獲得" : base; };
+
+const __seedList41 = seedList;
+seedList = function(){ const out = __seedList41().slice(); const k = kid(); if(!G || (G.team && !G.net)) return out;
+  for(const d of NEW41) if(defOwnedBy(k, d) && !out.includes(d)) out.push(d); return out; };
+
+function grantGift41(K, key, d, store){
+  migrate41(K);
+  if(store[key]) return null;
+  store[key] = 1;
+  const had = defOwnedBy(K, d);
+  if(had){ const bonus = 60; K.coins += bonus; let up = "";
+    if(K.plv && (+K.plv[d] || 0) < PLV_MAX){ K.plv[d] = (+K.plv[d] || 0) + 1; up = "，" + DEF[d].n + " 升級到 Lv." + (K.plv[d] + 1); try{ applyUpg33(K); }catch(e){} }
+    save(); return {d, dup:true, bonus, up}; }
+  K.gift41.own[d] = 1;
+  if(Array.isArray(K.deck) && K.deck.length && !K.deck.includes(d)) K.deck.push(d);
+  save(); return {d, dup:false};
+}
+
+function stageIdx41(){ return G && G.map33 ? G.map33.i : -1; }
+function isWater41(){ const i = stageIdx41(); return i >= 0 && (WATER_STAGES41.has(i) || G.map33.rule === "pool"); }
+function isFog41(){ const i = stageIdx41(); return i >= 0 && (FOG_STAGES41.has(i) || G.map33.rule === "fog" || !!(G.fog41 && G.fog41.boss)); }
+function isWaterCell41(r){ return isWater41() && WATER_ROWS41.includes(r); }
+
+const __sl41 = startLevel;
+startLevel = function(cid){
+  __sl41(cid);
+  if(!G || G.cid !== cid || !G.map33) return;
+  const i = G.map33.i, K = kid(); migrate41(K);
+  G.pads41 = Array.from({length:ROWS}, () => Array(COLS).fill(null));
+  G.fog41 = {clearUntil:0, boss:false};
+  if(G.map33.rule === "fog") G.map33.rule = "fog41";
+  if(isWater41() && !K.gift41.own.lily){ K.gift41.own.lily = 1; save(); setTimeout(() => toast("🪷 送你「睡蓮」！水面上要先種睡蓮才能種其他植物"), 900); }
+  if(isFog41() && (!K.gift41.own.plantern || !K.gift41.own.blover)){ K.gift41.own.plantern = 1; K.gift41.own.blover = 1; save(); setTimeout(() => toast("💡 送你「路燈花」和 🍃「吹霧三葉草」！可以照亮或吹散迷霧"), 900); }
+  if(MECH_STAGE41[i]){ G.kingType = MECH_STAGE41[i]; G.bossName = MON[G.kingType].n; G.mech41 = MECH_STAGE41[i]; }
+  const wi = Math.floor(i / STAGES_PER33);
+  if(wi >= 2) G.mult *= 1 + 0.05 * (wi - 1);
+  if(i >= 6){ const extra = i >= 20 ? ["tank", "armor"] : ["armor"]; for(const z of extra){ const w = G.waves[Math.max(0, G.waves.length - 2)]; if(w && !w.includes(z)) w.push(z); } }
+  renderSeeds(); renderSide();
+  const tags = [isWater41() ? "🌊 水中關卡" : "", isFog41() ? "🌫️ 迷霧關卡" : "", MECH_STAGE41[i] ? "🤖 機甲大魔王關" : ""].filter(Boolean).join("・");
+  if(tags) setTimeout(() => { if(G && G.map33 && G.map33.i === i && !G.done) toast(tags + "<br><small>" + (isWater41() ? "🪷 中間兩排是水道，先種睡蓮再疊種植物。" : "") + (isFog41() ? "💡 右邊有濃霧，種路燈花或吹霧三葉草。" : "") + "</small>", 4200); }, 1300);
+};
+
+function mkPlant41(k){ const D = DEF[k]; const hp = D.hp * (D.kind === "wall" ? homeBonus(k) : 1); return {type:k, hp, max:hp, t:0.5, hit:0, bob:Math.random() * 6, arm:D.arm || 0, own:G.team ? G.team.planter : -1}; }
+function canPay41(k){ const D = DEF[k]; if(sunOf() < D.cost){ needSun35(k); return false; } if((G.seedCd[k] || 0) > 0){ toast("種子還在充能中⋯"); return false; } return true; }
+function pay41(k){ spendSun(DEF[k].cost); G.seedCd[k] = DEF[k].cd; G.sel = null; sfx.plant(); hud(); renderSeedsLight(); }
+const __pp41 = placePlant;
+placePlant = function(r, c){
+  if(!G || G.done) return;
+  const k = G.sel; if(!k) return;
+  if(G.net && G.net.guest){ __pp41(r, c); return; }
+  if(G.team && (G.team.split || G.net) && !planter().rows.includes(r)){ __pp41(r, c); return; }
+  G.pads41 = G.pads41 || Array.from({length:ROWS}, () => Array(COLS).fill(null));
+  const water = isWaterCell41(r), p = G.plants[r][c], pad = G.pads41[r][c];
+  if(k === "shovel"){
+    if(p && p.pump){ p.pump = null; puff(colX(c) + 24, rowY(r) + 24, "#e8741a"); G.sel = null; hud(); renderSeedsLight(); return; }
+    if(p){ const base = p.pad41; G.plants[r][c] = null; if(pad){ /* lily stays in pads */ } addSun(Math.floor(DEF[p.type].cost / 2), planter()); puff(colX(c) + 24, rowY(r) + 24, "#c8a070"); G.sel = null; hud(); renderSeedsLight(); return; }
+    if(pad){ G.pads41[r][c] = null; addSun(Math.floor(DEF.lily.cost / 2), planter()); G.sel = null; hud(); renderSeedsLight(); return; }
+    G.sel = null; hud(); renderSeedsLight(); return;
+  }
+  const D = DEF[k]; if(!D) return;
+  if(k === "pumpkin"){
+    if(!p){ toast("🎃 南瓜保護罩要套在已經種好的植物外面喔！"); return; }
+    if(p.pump){ toast("這株植物已經有南瓜保護罩了"); return; }
+    if(!canPay41(k)) return;
+    p.pump = {hp:D.hp, max:D.hp}; pay41(k); puff(colX(c) + 24, rowY(r) + 24, "#e8741a", 12); return;
+  }
+  if(k === "lily"){
+    if(!water){ toast("🪷 睡蓮只能種在藍色的水面格喔！"); return; }
+    if(pad){ toast("這裡已經有睡蓮了"); return; }
+    if(p){ toast("這格已經有植物了"); return; }
+    if(!canPay41(k)) return;
+    G.pads41[r][c] = {hp:D.hp, max:D.hp}; pay41(k); puff(colX(c) + 24, rowY(r) + 34, "#ff8fc7"); return;
+  }
+  if(k === "kelp"){
+    if(!water){ toast("🌿 纏繞水草只能種在藍色的水面格喔！"); return; }
+    if(p || pad){ toast("這格已經有植物了"); return; }
+    if(!canPay41(k)) return;
+    G.plants[r][c] = mkPlant41(k); pay41(k); return;
+  }
+  if(water && !p){
+    if(!pad){ toast("🌊 水面上要先種 🪷 睡蓮才能種其他植物喔！", 2600); return; }
+    if(!canPay41(k)) return;
+    G.plants[r][c] = mkPlant41(k); pay41(k); puff(colX(c) + 24, rowY(r) + 30, "#7ee27e"); onPlanted(r, c); return;
+  }
+  __pp41(r, c);
+};
+
+function hypnotize41(m, r, c){
+  G.plants[r][c] = null; m.hyp = true; m.eat = false; m.under = false; m.ranged = false;
+  m.hp = Math.round(m.hp * 1.5 + 200); m.max = Math.max(m.max, m.hp); m.armor = 0; m.dps = Math.max(60, m.dps * 1.5);
+  for(let i = 0; i < 10; i++) G.fx.push({x:m.x + 10, y:rowY(m.row) + 6, vx:(Math.random() - .5) * 40, vy:-30 - Math.random() * 20, life:1.2, col:i % 2 ? "#ce93d8" : "#f48fb1", s:4});
+  banner("🍄 殭屍被魅惑了！轉身去攻擊其他殭屍！", 1800);
+}
+const __ph41 = plantHurt;
+plantHurt = function(r, c, dmg){
+  const p = G.plants[r] && G.plants[r][c]; if(!p || dmg <= 0) return false;
+  if(p.pump){ p.pump.hp -= dmg; p.hit = .15; if(p.pump.hp <= 0){ p.pump = null; puff(colX(c) + 24, rowY(r) + 24, "#e8741a", 12); } return false; }
+  if(p.type === "hypno"){ const px = colX(c) + 24; const who = G.mons.find(m => !m.dead && !m.hyp && m.row === r && Math.abs(m.x + 6 - px) < CELL); if(who){ hypnotize41(who, r, c); return true; } }
+  return __ph41(r, c, dmg);
+};
+
+const __hitOK41 = hitOK;
+hitOK = function(m, air){ if(m && m.hyp) return false; return __hitOK41(m, air); };
+
+const __ms41 = monSpecial;
+monSpecial = function(m, dt, p, c){
+  if(m.hyp){
+    m.eat = false;
+    const foes = G.mons.filter(o => o !== m && !o.dead && !o.hyp && o.row === m.row && o.x + 20 >= m.x && o.x <= m.x + 32).sort((a, b) => a.x - b.x);
+    if(foes.length){ m.eat = true; hurt(foes[0], m.dps * dt, false); }
+    else m.x += m.sp * CELL * dt * 1.2;
+    if(m.x > W + 10) m.dead = true;
+    return true;
+  }
+  const reb = G.mons.find(o => o.hyp && !o.dead && o.row === m.row && o.x < m.x + 6 && o.x > m.x - 32);
+  if(reb && !m.fly && !m.under){ m.eat = true; reb.hp -= m.dps * dt; reb.hit = .08; if(reb.hp <= 0){ reb.dead = true; puff(reb.x + 10, rowY(reb.row) + 20, "#ce93d8", 10); } return true; }
+  if(MON[m.type] && MON[m.type].mech) mechAI41(m, dt);
+  if(m.type === "zsurf" && p && !m.smashed){
+    m.smashed = 1;
+    if(DEF[p.type].tall){ puff(m.x + 6, rowY(m.row) + 10, "#29b6f6", 10); return false; }
+    if(p.pump){ p.pump = null; m.sp *= .5; return true; }
+    plantHurt(m.row, c, 99999); puff(colX(c) + 24, rowY(m.row) + 24, "#29b6f6", 16); m.sp *= .5; return true;
+  }
+  if(p && p.type === "hypno" && !p.pump){ hypnotize41(m, m.row, c); return true; }
+  return __ms41(m, dt, p, c);
+};
+
+const __spawn41 = spawnMon;
+spawnMon = function(type, row){
+  if(!G || !G.map33){ __spawn41(type, row); return; }
+  const i = G.map33.i;
+  if(type === "boss" && MECH_STAGE41[i]){
+    __spawn41(type, 2);
+    const m = G.mons[G.mons.length - 1];
+    if(m && MON[m.type] && MON[m.type].mech){ m.mechT = 6; banner("⚠️ 機甲大魔王來襲！<br>" + MON[m.type].e + " " + esc(MON[m.type].n) + "<br><span style=\"font-size:17px\">" + esc(MON[m.type].d) + "</span>", 3200, true); }
+    return;
+  }
+  if(isWater41()){
+    const n = G.mons.length;
+    __spawn41(type, row);
+    const m = G.mons[G.mons.length - 1]; if(!m || G.mons.length === n) return;
+    if(MON[m.type] && MON[m.type].king) return;
+    if(WATER_ROWS41.includes(m.row) && !(MON[m.type] && MON[m.type].water41) && !m.fly){
+      const pool = i < 10 ? ["zduck", "zdiver"] : i < 19 ? ["zduck", "zdiver", "zsurf"] : WATERZ41;
+      const t = pool[rnd(pool.length)]; const nm = newMon(t, m.row, m.x);
+      G.mons[G.mons.length - 1] = nm;
+    } else if(!WATER_ROWS41.includes(m.row) && MON[m.type] && MON[m.type].water41){ m.row = WATER_ROWS41[rnd(2)]; }
+    return;
+  }
+  __spawn41(type, row);
+};
+const __nm41 = newMon;
+newMon = function(type, row, x){ const m = __nm41(type, row, x); if(MON[type] && MON[type].dive) m.under = true; return m; };
+
+function mechAI41(m, dt){
+  m.mechT = (m.mechT == null ? 6 : m.mechT) - dt;
+  if(m.mechT > 0) return;
+  m.mechT = m.type === "m40" ? 7 : 9;
+  const skill = (m.skillN = (m.skillN || 0) + 1);
+  const summon = (t, rr) => { const z = newMon(t, rr, Math.min(W + 4, m.x + 20)); G.mons.push(z); puff(z.x, rowY(rr) + 20, "#b0bec5", 10); };
+  if(m.type === "m10" || (m.type === "m40" && skill % 3 === 1)){
+    if(skill % 2 === 1){ for(let rr = 0; rr < ROWS; rr++) for(let cc = 0; cc < COLS; cc++){ const q = G.plants[rr][cc]; if(q && Math.abs(colX(cc) + 24 - m.x) < CELL * 1.6){ q.stun = Math.max(q.stun || 0, 3); } } G.shake = .4; banner("⚙️ 鐵拳重擊！附近植物被震得暈眩 3 秒", 1500); }
+    else { summon("armor", Math.max(0, m.row - 1)); summon("armor", Math.min(ROWS - 1, m.row + 1)); banner("⚙️ 召喚小機甲兵！", 1400); }
+  } else if(m.type === "m20" || (m.type === "m40" && skill % 3 === 2)){
+    for(let k = 0; k < 3; k++){ const rr = rnd(ROWS), cc = 2 + rnd(COLS - 3); const q = G.plants[rr][cc]; if(q) plantHurt(rr, cc, 220); puff(colX(cc) + 24, rowY(rr) + 24, "#29b6f6", 18); }
+    G.shake = .4; banner("🌊 水雷轟炸！", 1400);
+    if(skill % 2 === 0 && isWater41()){ for(const rr of WATER_ROWS41){ G.mons.push(newMon("zraft", rr, W + 4)); } banner("🚤 橡皮艇小隊出動！", 1400); }
+  } else {
+    if(skill % 2 === 1){ G.fog41 = G.fog41 || {}; G.fog41.boss = true; G.fog41.clearUntil = 0; banner("🌫️ 機甲王釋放濃霧！快用路燈花或吹霧三葉草", 1800); }
+    else { const rr = m.row; for(let cc = 0; cc < COLS; cc++){ const q = G.plants[rr][cc]; if(q) plantHurt(rr, cc, 260); } G.laser41 = {row:rr, life:.8}; banner("🔴 雷射掃射第 " + (rr + 1) + " 排！", 1400); m.row = rnd(ROWS); }
+    if(m.type === "m40" && m.armor < m.armorMax * .5 && !m.reshield){ m.reshield = 1; m.armor = m.armorMax; banner("👑 黃金機甲帝重新展開護盾！用磁力菇吸掉它", 1800); }
+  }
+}
+
+const __update41 = update;
+update = function(dt){
+  const active = G && !G.paused && !G.asking && !G.done && !(G.net && netFrozen35()) && !["won", "lost", "quiz", "prep"].includes(G.phase);
+  __update41(dt);
+  if(!G || !active || G.done) return;
+  for(let r = 0; r < ROWS; r++) for(let c = 0; c < COLS; c++){
+    const p = G.plants[r][c]; if(!p) continue; const px = colX(c) + 24;
+    if(p.type === "kelp"){
+      const m = G.mons.find(m => !m.dead && !m.hyp && m.row === r && m.x < px + 30 && m.x > px - 30);
+      if(m){ if(m.boss || MON[m.type].king || m.big){ hurt(m, 900, true); m.slow = 6; } else hurt(m, 99999, true);
+        for(let k = 0; k < 14; k++) G.fx.push({x:m.x + 10, y:rowY(r) + 20, vx:(Math.random() - .5) * 30, vy:30, life:.6, col:"#2fb35a", s:3});
+        G.plants[r][c] = null; }
+    } else if(p.type === "magsh"){
+      p.t -= dt; if(p.t <= 0){ const m = G.mons.filter(m => !m.dead && !m.hyp && (m.armor > 0 || ["armor", "door", "tank"].includes(m.type)) && Math.abs(m.row - r) <= 2 && Math.abs(m.x - px) < CELL * 4.5).sort((a, b) => b.armor - a.armor)[0];
+        if(m){ p.t = 6; const had = m.armor; if(MON[m.type].mech) m.armor = Math.max(0, m.armor - Math.round(m.armorMax * .35)); else m.armor = 0;
+          if(["armor", "door", "tank"].includes(m.type) && !m.demetal41){ m.demetal41 = 1; m.hp = Math.round(m.hp * .7); }
+          if(MON[m.type].mech && had > m.armor) m.spark41 = .6;
+          for(let k = 0; k < 8; k++) G.fx.push({x:m.x + 10, y:rowY(m.row) + 4, vx:(px - m.x) * 1.4, vy:(rowY(r) - rowY(m.row)) * 1.4, life:.5, col:"#cfd8dc", s:3}); }
+        else p.t = 0.5; }
+    } else if(p.type === "splitpea"){
+      p.t -= dt; const f = G.mons.some(m => !m.dead && !m.hyp && m.row === r && m.x > px - 16 && targetable(m)); const b = G.mons.some(m => !m.dead && !m.hyp && m.row === r && m.x < px - 10 && m.x < TARGET_X);
+      if((f || b) && p.t <= 0){ p.t = 1.4; const dmg = 22 * boostAt(r, c), y = rowY(r) + 14;
+        if(f) G.shots.push({k:"splitpea", x:px + 12, y, row:r, dmg, col:"#8be38b"});
+        if(b || f){ G.shots.push({k:"splitpea", x:px - 14, y:y - 2, row:r, dmg, dir:-1, col:"#b9f6ca"}); G.shots.push({k:"splitpea", x:px - 26, y:y + 3, row:r, dmg, dir:-1, col:"#b9f6ca"}); } }
+    } else if(p.type === "starfruit"){
+      p.t -= dt; const any = G.mons.some(m => !m.dead && !m.hyp && hitOK(m, true));
+      if(any && p.t <= 0){ p.t = 1.6; const dmg = 20 * boostAt(r, c), y = rowY(r) + 14;
+        G.shots.push({k:"star", x:px + 10, y, row:r, dmg, air:true});
+        for(const vy of [-120, 120]){ G.shots.push({k:"star", x:px, y, row:r, dmg, air:true, vy, vx:0, free41:1}); G.shots.push({k:"star", x:px - 6, y, row:r, dmg, air:true, vy, vx:-110, free41:1}); } }
+    }
+  }
+  for(const s of G.shots) if(s.free41 && !s.dead){ s.y += s.vy * dt; s.x += (s.vx || 0) * dt - 170 * dt;
+    const m = G.mons.find(m => !m.dead && !m.hyp && Math.abs(rowY(m.row) + 20 - s.y) < 22 && Math.abs(m.x + 10 - s.x) < 18);
+    if(m){ s.dead = true; hurt(m, s.dmg); } if(s.y < OY - 10 || s.y > OY + ROWS * CELL + 10) s.dead = true; }
+  G.shots = G.shots.filter(s => !s.dead);
+  for(const m of G.mons){ if(m.type !== "zdiver" || m.dead) continue; const near = G.plants[m.row] && G.plants[m.row].some((q, cc) => q && Math.abs(colX(cc) + 24 - (m.x + 6)) < 30); m.under = !near && !m.eat; }
+  for(const m of G.mons){ if(m.type === "zraft" && !m.dead && !m.dropped41 && m.x < OX + CELL * 2.2){ m.dropped41 = 1; const rr = m.row === 1 ? 0 : 3; G.mons.push(newMon("mini", rr, m.x)); puff(m.x, rowY(rr) + 20, "#ff7043", 10); toast("🚤 橡皮艇放下了一隻小殭屍上岸！", 1800); } }
+  if(G.pads41) for(const r of WATER_ROWS41) for(let c = 0; c < COLS; c++){ const pad = G.pads41[r][c]; if(!pad || G.plants[r][c]) continue; const px = colX(c) + 24;
+    for(const m of G.mons) if(!m.dead && !m.hyp && m.row === r && Math.abs(m.x + 6 - px) < 22){ pad.hp -= m.dps * dt; if(pad.hp <= 0){ G.pads41[r][c] = null; puff(px, rowY(r) + 30, "#2e9e4f"); } } }
+  for(const m of G.mons){ if(m.spark41 > 0) m.spark41 -= dt; }
+  if(G.laser41){ G.laser41.life -= dt; if(G.laser41.life <= 0) G.laser41 = null; }
+  G.mons = G.mons.filter(m => !m.dead);
+};
+
+const __onp41 = onPlanted;
+onPlanted = function(r, c){
+  __onp41(r, c); const p = G.plants[r][c]; if(!p) return;
+  if(p.type === "blover"){
+    G.fog41 = G.fog41 || {}; G.fog41.clearUntil = G.t + 18; G.fog41.boss = false; G.wind41 = {t:1.6, x:colX(c)};
+    for(const m of G.mons){ if(m.dead || m.hyp || MON[m.type].king) continue;
+      if(m.fly || m.type === "balloon"){ m.dead = true; puff(m.x + 10, rowY(m.row) + 10, "#dff7ff", 12); }
+      else if(["basic", "fast", "mini", "runner", "zduck", "zdiver"].includes(m.type)) m.x = Math.min(W + 4, m.x + CELL * 2.2); }
+    banner("🍃 吹霧三葉草！旋風把迷霧吹走 18 秒", 1800);
+    p.gone41 = G.t + 1.6;
+  }
+};
+const __updB41 = update;
+update = function(dt){ __updB41(dt); if(!G) return; for(let r = 0; r < ROWS; r++) for(let c = 0; c < COLS; c++){ const p = G.plants[r][c]; if(p && p.gone41 && G.t >= p.gone41) G.plants[r][c] = null; } };
+
+const __gt41 = gTheme;
+gTheme = function(){ const T = __gt41(); if(!G || !isWater41() || !T) return T;
+  return Object.assign({}, T, {cell:(r, c) => WATER_ROWS41.includes(r) ? ((c + r) % 2 ? "#3fb4ea" : "#34a6df") : ((r + c) % 2 ? T.a : T.b)}); };
+
+function fogAmount41(){
+  if(!G || !isFog41()) return 0;
+  const f = G.fog41 || {}; const left = (f.clearUntil || 0) - G.t;
+  if(left > 0) return 0;
+  if(left > -3) return (left + 3) / 3;
+  return 1;
+}
+function drawFog41(visT){
+  const a = fogAmount41(); if(a <= 0) return;
+  const x0 = colX(4), top = OY, hgt = ROWS * CELL;
+  const off = document.createElement("canvas"); off.width = W; off.height = H; const o = off.getContext("2d");
+  o.fillStyle = "rgba(205,212,224," + (0.9 * a) + ")"; o.fillRect(x0, top, W - x0, hgt);
+  o.fillStyle = "rgba(235,238,245," + (0.55 * a) + ")";
+  for(let i = 0; i < 16; i++){ const x = x0 + ((i * 47 + visT * 14) % (W - x0 + 40)) - 20, y = top + (i * 31) % hgt; o.beginPath(); o.ellipse(x, y, 26, 9, 0, 0, Math.PI * 2); o.fill(); }
+  o.globalCompositeOperation = "destination-out";
+  for(let r = 0; r < ROWS; r++) for(let c = 0; c < COLS; c++){ const p = G.plants[r][c]; if(!p) continue;
+    if(p.type === "plantern" || p.type === "lantern"){ const cx = colX(c) + 24, cy = rowY(r) + 24, rad = p.type === "plantern" ? CELL * 2.1 : CELL * 1.6;
+      const g = o.createRadialGradient(cx, cy, rad * .55, cx, cy, rad); g.addColorStop(0, "rgba(0,0,0,1)"); g.addColorStop(1, "rgba(0,0,0,0)"); o.fillStyle = g; o.beginPath(); o.arc(cx, cy, rad, 0, Math.PI * 2); o.fill(); } }
+  ctx.drawImage(off, 0, 0);
+  for(let r = 0; r < ROWS; r++) for(let c = 0; c < COLS; c++){ const p = G.plants[r][c]; if(p && p.type === "plantern"){ const cx = colX(c) + 24, cy = rowY(r) + 24;
+    const g = ctx.createRadialGradient(cx, cy, 4, cx, cy, CELL * 2); g.addColorStop(0, "rgba(255,224,120,.38)"); g.addColorStop(1, "rgba(255,224,120,0)"); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, CELL * 2, 0, Math.PI * 2); ctx.fill(); } }
+}
+const __draw41 = draw;
+draw = function(){
+  __draw41(); if(!G) return;
+  const calm = !!(G.asking || G.paused); const visT = calm && G.calmT != null ? G.calmT : G.t;
+  if(G.pads41) for(let r = 0; r < ROWS; r++) for(let c = 0; c < COLS; c++) if(G.pads41[r][c]){ const s = SPR.lily; ctx.drawImage(s, colX(c) + 4, rowY(r) + CELL - 14, 40, 22);
+    const q = G.plants[r][c]; if(q){ /* plant drawn above earlier; redraw plant on top */ const sp = SPR[q.type]; if(sp) ctx.drawImage(sp, Math.round(colX(c) + 24 - sp.width), Math.round(rowY(r) + CELL - sp.height * 2 - 2), sp.width * 2, sp.height * 2); } }
+  if(isWater41()){ ctx.fillStyle = "rgba(255,255,255,.55)"; for(const r of WATER_ROWS41) for(let k = 0; k < 7; k++){ const x = OX + ((k * 67 + r * 23 + visT * 22) % (COLS * CELL)); ctx.fillRect(x, rowY(r) + 8 + (k % 3) * 13, 12, 2); } }
+  for(let r = 0; r < ROWS; r++) for(let c = 0; c < COLS; c++){ const p = G.plants[r][c]; if(p && p.pump){ ctx.strokeStyle = "#e8741a"; ctx.lineWidth = 4; ctx.beginPath(); ctx.ellipse(colX(c) + 24, rowY(r) + 28, 22, 18, 0, 0, Math.PI * 2); ctx.stroke(); } }
+  for(const m of G.mons) if(m.hyp && !m.dead){ const x = Math.round(m.x), y = rowY(m.row) + 2; ctx.fillStyle = "rgba(171,71,188,.38)"; ctx.fillRect(x - 2, y, 30, CELL - 2);
+    ctx.font = "bold 12px monospace"; ctx.fillStyle = "#e040fb"; ctx.fillText("♥", x + 6, y + 4); ctx.fillStyle = "#fff"; ctx.font = "bold 9px monospace"; ctx.fillText("反叛", x - 2, y + CELL - 2); }
+  if(G.wind41 && G.wind41.t > 0){ if(!calm) G.wind41.t -= 0.016; ctx.strokeStyle = "rgba(255,255,255,.85)"; ctx.lineWidth = 3; for(let k = 0; k < 6; k++){ const x = (G.wind41.x + (1.6 - G.wind41.t) * 300 + k * 30) % W; const y = OY + 20 + k * 36; ctx.beginPath(); ctx.arc(x, y, 12, 0, Math.PI * 1.4); ctx.stroke(); } }
+  if(G.laser41){ ctx.fillStyle = "rgba(255,23,68,.55)"; ctx.fillRect(OX, rowY(G.laser41.row) + 18, COLS * CELL, 8); }
+  for(const m of G.mons) if(m.spark41 > 0){ ctx.fillStyle = "#fff176"; for(let k = 0; k < 5; k++) ctx.fillRect(m.x + rnd(50), rowY(m.row) + rnd(40), 3, 3); }
+  drawFog41(visT);
+  const boss = G.mons.find(m => !m.dead && MON[m.type] && MON[m.type].mech);
+  let bar = document.getElementById("mechbar41");
+  const stage = document.getElementById("stage");
+  if(boss && stage){ if(!bar){ bar = document.createElement("div"); bar.id = "mechbar41"; bar.style.cssText = "position:absolute;left:50%;top:2px;transform:translateX(-50%);z-index:30;width:min(70%,420px);background:#1b1b2acc;border:3px solid #1b1b2a;border-radius:10px;padding:3px 8px;color:#fff;font-weight:900;font-size:13px;pointer-events:none"; stage.appendChild(bar); if(getComputedStyle(stage).position === "static") stage.style.position = "relative"; }
+    const hp = Math.max(0, boss.hp / boss.max), ar = boss.armorMax ? Math.max(0, boss.armor / boss.armorMax) : 0;
+    bar.style.display = "block"; bar.innerHTML = "<div>🤖 " + MON[boss.type].e + " " + esc(MON[boss.type].n) + "</div><div style=\"height:10px;background:#333;border-radius:5px;overflow:hidden\"><i style=\"display:block;height:100%;width:" + (hp * 100) + "%;background:#e53935\"></i></div><div style=\"height:6px;background:#333;border-radius:3px;margin-top:2px;overflow:hidden\"><i style=\"display:block;height:100%;width:" + (ar * 100) + "%;background:#cfd8dc\"></i></div>";
+  } else if(bar) bar.style.display = "none";
+};
+
+const __hurt41 = hurt;
+hurt = function(m, d, t, a){ const before = m && m.armor; __hurt41(m, d, t, a); if(m && MON[m.type] && MON[m.type].mech && before > m.armor) m.spark41 = .4; };
+
+const __win41 = winLevel;
+winLevel = function(){
+  let info = null;
+  if(G && !G.done && !G.team && !G.net){
+    const K = kid(); migrate41(K);
+    if(G.map33){ const i = G.map33.i; if(!mapCleared33(K, i)) info = {key:i, store:K.gift41.stages, d:STAGE_GIFT41[i], K}; }
+    else if(!((K.wins || {})[G.cid] > 0) && !K.gift41.units[G.cid]){ const d = NEW41.find(x => !defOwnedBy(K, x)) || STAGE_GIFT41.find(x => !defOwnedBy(K, x)); if(d) info = {key:G.cid, store:K.gift41.units, d, K}; }
+  }
+  const mechWin = G && !G.done && G.mech41 === "m40";
+  __win41();
+  if(info && G){ G.gift41res = grantGift41(info.K, info.key, info.d, info.store); }
+  if(mechWin){ const K = kid(); migrate41(K); if(!K.gift41.title){ K.gift41.title = "🤖 機甲終結者"; K.coins += 500; if(G) G.mechTitle41 = 1; } save(); }
+};
+const __sr41 = showResult;
+showResult = function(win, stars, acc){
+  __sr41(win, stars, acc); if(!G || !win) return;
+  const box = $("ovb"); if(!box) return;
+  const g = G.gift41res;
+  if(g){ const D = DEF[g.d]; const html = "<div class=\"unl gift41\" style=\"background:linear-gradient(180deg,#fff8dc,#ffe08a);border:4px solid #e08a00;border-radius:16px;padding:10px;text-align:center\"><div style=\"font-size:22px;font-weight:900\">🎉 恭喜獲得新植物！</div><img src=\"" + sprURL(g.d, 72) + "\" alt=\"\" style=\"image-rendering:pixelated\"><div style=\"font-size:20px;font-weight:900\">" + D.el + " " + esc(D.n) + "</div><div style=\"font-weight:700\">" + esc(D.d) + "</div>" + (g.dup ? "<div>原本就有了 → 獎勵 🪙 +" + g.bonus + esc(g.up || "") + "</div>" : "<div>✅ 已免費放進植物庫，下一場就能帶上場！</div>") + "</div>";
+    box.insertAdjacentHTML("afterbegin", html); }
+  if(G.mechTitle41) box.insertAdjacentHTML("afterbegin", "<div class=\"unl\">👑 打敗終極黃金毀滅機甲帝！🪙 +500　獲得傳說稱號「🤖 機甲終結者」</div>");
+  else if(G.map33 && MECH_STAGE41[G.map33.i]) box.insertAdjacentHTML("afterbegin", "<div class=\"unl\">🤖 打倒了 " + MON[MECH_STAGE41[G.map33.i]].e + " " + esc(MON[MECH_STAGE41[G.map33.i]].n) + "！</div>");
+};
+
+const __map41 = renderMap33;
+renderMap33 = function(){
+  __map41(); const el = $("mapBody"); if(!el) return;
+  el.querySelectorAll("[data-mapgo]").forEach(b => { const i = +b.dataset.mapgo; const tags = [];
+    if(WATER_STAGES41.has(i) || WORLDS33[Math.floor(i / 5)].rule === "pool") tags.push("🌊 水中");
+    if(FOG_STAGES41.has(i) || WORLDS33[Math.floor(i / 5)].rule === "fog") tags.push("🌫️ 迷霧");
+    if(MECH_STAGE41[i]) tags.push("🤖 機甲大魔王");
+    if(tags.length){ const s = document.createElement("small"); s.className = "tag41"; s.style.cssText = "display:block;font-size:11px;font-weight:900;line-height:1.15;color:#1b1b2a"; s.textContent = tags.join(" "); b.appendChild(s); b.style.height = "auto"; b.style.minHeight = "64px"; }
+    const d = STAGE_GIFT41[i]; if(d){ const s = document.createElement("small"); s.className = "gift41m"; s.style.cssText = "display:block;font-size:10px"; s.textContent = "🎁" + DEF[d].el; b.appendChild(s); }
+  });
+};
+window.__g41 = {NEW41, STAGE_GIFT41, WATER_STAGES41, FOG_STAGES41, MECH_STAGE41, isWater41, isFog41, migrate41, hypnotize41, WATER_ROWS41, fogAmount41};
 /* ---------- 題目面板 ---------- */
 const FMT = {multi:"☑️ 複選", read:"📖 閱讀題組", table:"📊 看表格", order:"🔢 排順序", match:"🔗 配對", tf:"⭕❌ 是非"};
 function nextQ(){
