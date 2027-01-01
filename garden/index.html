@@ -916,7 +916,7 @@ window.SB_STUDY = {init(h){ H = h; }, open, close, semWeek, unitOpen, clockSVG, 
 /* 雙寶知識花園保衛戰（塔防＋答題複習）
    題庫與「雙寶複習冒險隊」同一份；答案、提示、解說都加密，作答後才解開
    存檔：localStorage「shuangbao-garden-save」（和寵物遊戲的存檔完全分開） */
-const GARDEN_VERSION = "4.1.0";
+const GARDEN_VERSION = "4.1.1";
 // v3：兩個家庭（家庭密碼登入，和冒險隊共用登入）。咪萌家沿用原本的花園存檔；奶哥家用自己的存檔
 const FAM = (window.SB_FAMILY && SB_FAMILY.current()) || null, FAMID = FAM ? FAM.id : "mimeng", NAIGE = FAMID === "naige";
 const SAVE_KEY = NAIGE ? "shuangbao-garden-save-naige" : "shuangbao-garden-save";
@@ -2404,7 +2404,6 @@ function kingReward(K, ktype){
   const sig = KING_SIG[ktype], out = [];
   if(sig && !K.rare[sig]){ K.rare[sig] = 1; out.push(sig); }
   else { const left = RARES.filter(d => !K.rare[d]); if(left.length && Math.random() < .4){ const d = left[rnd(left.length)]; K.rare[d] = 1; out.push(d); } else { K.coins += 20; } }
-  for(const d of out) if(Array.isArray(K.deck) && K.deck.length && K.deck.length < deckMax(K) && !K.deck.includes(d)) K.deck.push(d);
   return out;
 }
 const plantTag = d => `<span class="unlp"><img src="${sprURL(d, 40)}" alt="">${DEF[d].rare ? "🌟" : ""}${esc(DEF[d].n)}</span>`;
@@ -4757,10 +4756,6 @@ howGet = function(d, k){ const D = DEF[d];
   const i = STAGE_GIFT41.indexOf(d); const base = __howGet41(d, k);
   return i >= 0 ? base + "<br>🎁 也可由冒險地圖第 " + (i + 1) + " 關首次過關獲得" : base; };
 
-const __seedList41 = seedList;
-seedList = function(){ const out = __seedList41().slice(); const k = kid(); if(!G || (G.team && !G.net)) return out;
-  for(const d of NEW41) if(defOwnedBy(k, d) && !out.includes(d)) out.push(d); return out; };
-
 function grantGift41(K, key, d, store){
   migrate41(K);
   if(store[key]) return null;
@@ -4769,8 +4764,7 @@ function grantGift41(K, key, d, store){
   if(had){ const bonus = 60; K.coins += bonus; let up = "";
     if(K.plv && (+K.plv[d] || 0) < PLV_MAX){ K.plv[d] = (+K.plv[d] || 0) + 1; up = "，" + DEF[d].n + " 升級到 Lv." + (K.plv[d] + 1); try{ applyUpg33(K); }catch(e){} }
     save(); return {d, dup:true, bonus, up}; }
-  K.gift41.own[d] = 1;
-  if(Array.isArray(K.deck) && K.deck.length && !K.deck.includes(d)) K.deck.push(d);
+  K.gift41.own[d] = 1; // 新植物只放進植物庫，由玩家自己決定是否帶上場
   save(); return {d, dup:false};
 }
 
@@ -5059,7 +5053,7 @@ showResult = function(win, stars, acc){
   __sr41(win, stars, acc); if(!G || !win) return;
   const box = $("ovb"); if(!box) return;
   const g = G.gift41res;
-  if(g){ const D = DEF[g.d]; const html = "<div class=\"unl gift41\" style=\"background:linear-gradient(180deg,#fff8dc,#ffe08a);border:4px solid #e08a00;border-radius:16px;padding:10px;text-align:center\"><div style=\"font-size:22px;font-weight:900\">🎉 恭喜獲得新植物！</div><img src=\"" + sprURL(g.d, 72) + "\" alt=\"\" style=\"image-rendering:pixelated\"><div style=\"font-size:20px;font-weight:900\">" + D.el + " " + esc(D.n) + "</div><div style=\"font-weight:700\">" + esc(D.d) + "</div>" + (g.dup ? "<div>原本就有了 → 獎勵 🪙 +" + g.bonus + esc(g.up || "") + "</div>" : "<div>✅ 已免費放進植物庫，下一場就能帶上場！</div>") + "</div>";
+  if(g){ const D = DEF[g.d]; const html = "<div class=\"unl gift41\" style=\"background:linear-gradient(180deg,#fff8dc,#ffe08a);border:4px solid #e08a00;border-radius:16px;padding:10px;text-align:center\"><div style=\"font-size:22px;font-weight:900\">🎉 恭喜獲得新植物！</div><img src=\"" + sprURL(g.d, 72) + "\" alt=\"\" style=\"image-rendering:pixelated\"><div style=\"font-size:20px;font-weight:900\">" + D.el + " " + esc(D.n) + "</div><div style=\"font-weight:700\">" + esc(D.d) + "</div>" + (g.dup ? "<div>原本就有了 → 獎勵 🪙 +" + g.bonus + esc(g.up || "") + "</div>" : "<div>✅ 已免費放進植物庫！想帶的話，到「📖 植物圖鑑」按「☆ 帶上場」即可。</div>") + "</div>";
     box.insertAdjacentHTML("afterbegin", html); }
   if(G.mechTitle41) box.insertAdjacentHTML("afterbegin", "<div class=\"unl\">👑 打敗終極黃金毀滅機甲帝！🪙 +500　獲得傳說稱號「🤖 機甲終結者」</div>");
   else if(G.map33 && MECH_STAGE41[G.map33.i]) box.insertAdjacentHTML("afterbegin", "<div class=\"unl\">🤖 打倒了 " + MON[MECH_STAGE41[G.map33.i]].e + " " + esc(MON[MECH_STAGE41[G.map33.i]].n) + "！</div>");
