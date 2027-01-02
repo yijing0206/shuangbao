@@ -916,7 +916,7 @@ window.SB_STUDY = {init(h){ H = h; }, open, close, semWeek, unitOpen, clockSVG, 
 /* 雙寶知識花園保衛戰（塔防＋答題複習）
    題庫與「雙寶複習冒險隊」同一份；答案、提示、解說都加密，作答後才解開
    存檔：localStorage「shuangbao-garden-save」（和寵物遊戲的存檔完全分開） */
-const GARDEN_VERSION = "4.1.1";
+const GARDEN_VERSION = "4.2.0";
 // v3：兩個家庭（家庭密碼登入，和冒險隊共用登入）。咪萌家沿用原本的花園存檔；奶哥家用自己的存檔
 const FAM = (window.SB_FAMILY && SB_FAMILY.current()) || null, FAMID = FAM ? FAM.id : "mimeng", NAIGE = FAMID === "naige";
 const SAVE_KEY = NAIGE ? "shuangbao-garden-save-naige" : "shuangbao-garden-save";
@@ -5071,6 +5071,629 @@ renderMap33 = function(){
   });
 };
 window.__g41 = {NEW41, STAGE_GIFT41, WATER_STAGES41, FOG_STAGES41, MECH_STAGE41, isWater41, isFog41, migrate41, hypnotize41, WATER_ROWS41, fogAmount41};
+/* ===================== 花園保衛戰 v4.2.0：生活科學關卡（酸鹼實驗室、冷熱溫差、聲光萬花筒）、6 種生活科學植物、真實科學小檔案 =====================
+   舊存檔相容：只新增 k.gift42（生活科學植物擁有紀錄）與 k.sci42（最近打過的科學關卡，給小老師開講推薦題目用），
+   不刪金幣、星星、植物；新植物只放進植物庫，絕不自動加入「帶上場」清單。家長解鎖密碼不動。 */
+
+const NEW42 = ["cabbage", "soda", "lemon", "warmer", "prism", "fork"];
+Object.assign(DEF, {
+  cabbage:{n:"紫色高麗菜花", el:"🟣", cost:75,  cd:10, hp:300, kind:"cabbage42", sci42:1, price:0, d:"天然酸鹼指示劑：每 5 秒掃描鄰近 3 排，酸性殭屍標紅、鹼性殭屍標藍綠；被標記的殭屍受到全隊攻擊傷害 +40%。自己也會發射菜葉。"},
+  soda:   {n:"小蘇打氣泡草", el:"🫧", cost:50,  cd:8,  hp:300, kind:"soda42",    sci42:1, price:0, d:"小蘇打（鹼性）遇酸會中和並冒出二氧化碳：種下立刻清除自己和周圍 3×3 格的酸性泥沼；噴出氣泡對酸性殭屍 3 倍傷害，並把整排殭屍震退。"},
+  lemon:  {n:"檸檬酸噴霧花", el:"🍋", cost:100, cd:10, hp:300, kind:"lemon42",   sci42:1, price:0, d:"檸檬酸能溶解水垢、中和鹼性滑膩：噴出檸檬酸水霧，溶解肥皂滑溜殭屍的滑盾與水垢護盾，之後的攻擊就能全額命中。"},
+  warmer: {n:"暖暖包鐵粉芽", el:"🌡️", cost:75,  cd:12, hp:400, kind:"warmer42",  sci42:1, price:0, d:"暖暖包裡的鐵粉碰到空氣會氧化放熱：周圍 3×3 格解凍、防寒，寒流來也不會變慢；發射溫差熱波，讓冰甲殭屍因熱脹冷縮撐裂冰殼。"},
+  prism:  {n:"三稜鏡向光花", el:"🔍", cost:150, cd:10, hp:300, kind:"prism42",   sci42:1, price:0, d:"白光通過三稜鏡會折射、色散成七色光：射出的白光分成上、中、下 3 道七色彩虹雷射，能繞過反光盾，對反光盾殭屍造成全額傷害。"},
+  fork:   {n:"音叉共振菇",   el:"🥁", cost:125, cd:10, hp:300, kind:"fork42",    sci42:1, price:0, d:"聲音靠振動傳播，頻率相同會共振：發出穿透整排的音波，讓結晶硬殼殭屍和重甲目標共振破甲，造成高額傷害。"}
+});
+DEF_ORDER.push(...NEW42);
+for(const d of NEW42) if(!DEX_ORDER.includes(d)) DEX_ORDER.push(d);
+Object.assign(KIND_TXT, {cabbage42:"🟣 酸鹼標記", soda42:"🫧 酸鹼中和", lemon42:"🍋 溶滑盾", warmer42:"🌡️ 保溫裂冰", prism42:"🔍 折射色散", fork42:"🥁 共振破甲"});
+
+Object.assign(MON, {
+  zlemon:  {n:"檸檬酸史萊姆殭屍", hp:340, sp:0.11,  dps:40, coin:3, e:"🍋", acid42:1,   z33:1, d:"身上帶著酸酸的檸檬酸，會在地上留下酸性泥沼", tip:"🟣紫色高麗菜花標紅弱點；🫧小蘇打氣泡草中和它，會額外爆破並大擊退"},
+  zsoap:   {n:"肥皂滑溜殭屍",     hp:380, sp:0.12,  dps:40, coin:3, e:"🧼", alkali42:1, z33:1, d:"鹼性的肥皂滑盾讓一般子彈打滑，只能造成一部分傷害", tip:"🟣紫色高麗菜花標藍綠弱點；🍋檸檬酸噴霧花一噴就破盾"},
+  zicearm: {n:"冰甲殭屍",         hp:520, sp:0.085, dps:50, coin:4, e:"🧊", ice42:1,    z33:1, d:"厚厚的冰殼擋住大部分傷害", tip:"🌡️暖暖包鐵粉芽的熱波讓冰殼熱脹冷縮、撐裂破防"},
+  zmirror: {n:"反光盾殭屍",       hp:420, sp:0.10,  dps:45, coin:4, e:"🪞", mirror42:1, z33:1, d:"正面的鏡子把直射過來的豆子反彈回去，只能造成一部分傷害", tip:"🔍三稜鏡向光花的彩色雷射能繞過反光盾"},
+  zcrystal:{n:"結晶硬殼殭屍",     hp:560, sp:0.085, dps:50, coin:4, e:"💎", crystal42:1,z33:1, d:"全身結晶硬殼，普通子彈打不太動", tip:"🥁音叉共振菇的音波讓硬殼共振碎裂"}
+});
+const SCIZ42 = ["zlemon", "zsoap", "zicearm", "zmirror", "zcrystal"];
+MON_ORDER.push(...SCIZ42);
+
+(function buildSprites42(){
+  const face = (P, x, y) => { P(x, y, "#1b1b2a"); P(x + 3, y, "#1b1b2a"); P(x + 1, y + 2, "#1b1b2a"); P(x + 2, y + 2, "#1b1b2a"); };
+  SPR.cabbage = mk(20, 18, (P, R, C) => { stem(R, P); C(6, 8, 5, "#7b3fa0"); C(13, 7, 5.2, "#9b59c6"); C(10, 5, 5.5, "#b57edc"); C(10, 6, 3.2, "#d7b4f0"); face(P, 8, 5); R(15, 11, 4, 2, "#6aab3a"); });
+  SPR.soda = mk(18, 18, (P, R, C) => { R(8, 11, 2, 7, "#2f8f3a"); C(6, 10, 3.4, "#5fcf6a"); C(12, 10, 3.4, "#5fcf6a"); R(5, 5, 8, 6, "#f4f7fb"); R(6, 4, 6, 1, "#ffffff"); R(5, 10, 8, 1, "#c9d3e0"); face(P, 7, 6); C(3, 3, 1.8, "#dff6ff"); C(15, 2, 2.2, "#dff6ff"); C(16, 7, 1.4, "#bfeaff"); P(15, 1, "#ffffff"); });
+  SPR.lemon = mk(20, 18, (P, R, C) => { stem(R, P); C(9, 7, 6, "#f2d21b"); C(9, 7, 4.6, "#ffe95c"); C(6, 4, 1.4, "#fff7b0"); face(P, 7, 6); R(14, 6, 5, 3, "#f7c600"); R(18, 5, 2, 1, "#bfeaff"); R(18, 9, 2, 1, "#bfeaff"); P(17, 7, "#e6fbff"); });
+  SPR.warmer = mk(18, 18, (P, R, C) => { R(8, 12, 2, 6, "#2f8f3a"); R(3, 3, 12, 10, "#e8593a"); R(4, 4, 10, 8, "#ff7a52"); R(6, 5, 6, 1, "#ffd0bf"); face(P, 7, 7); R(8, 10, 2, 1, "#7a1f0c"); P(2, 1, "#ffb199"); P(15, 0, "#ffb199"); P(16, 3, "#ffd0bf"); });
+  SPR.prism = mk(20, 18, (P, R, C) => { stem(R, P); for(let i = 0; i < 9; i++){ const w = Math.round(i * 0.9); R(10 - w, 1 + i, w * 2 + 1, 1, i % 2 ? "#dff6ff" : "#bfe9ff"); } R(2, 10, 16, 1, "#7fc8e8"); face(P, 8, 6); R(15, 2, 4, 1, "#ff5a5a"); R(15, 3, 4, 1, "#ffd23f"); R(15, 4, 4, 1, "#5fd068"); R(15, 5, 4, 1, "#4f8df7"); });
+  SPR.fork = mk(18, 20, (P, R, C) => { R(6, 12, 6, 8, "#f3e5d0"); C(9, 12, 6, "#d9a066"); R(8, 6, 2, 7, "#b0bec5"); R(5, 1, 2, 7, "#cfd8dc"); R(11, 1, 2, 7, "#cfd8dc"); R(5, 7, 8, 2, "#b0bec5"); face(P, 7, 13); R(0, 3, 2, 1, "#9ad0ff"); R(0, 6, 3, 1, "#9ad0ff"); R(15, 3, 3, 1, "#9ad0ff"); R(16, 6, 2, 1, "#9ad0ff"); });
+  for(const d of NEW42){ SPR[d + "_hit"] = tint(SPR[d], "#ffffff", .6); SPR[d + "_sil"] = tint(SPR[d], "#2a2a3a", 1); }
+  const skin = "#9ccc65";
+  SPR.zlemon = zomb33("#c6e05a", "#d4e157", "#7cb342", (P, R, C) => { C(8, 1, 3, "#fff176"); C(8, 1, 2, "#fdd835"); R(2, 12, 12, 2, "#c0ca33"); P(1, 10, "#eeff41"); P(14, 9, "#eeff41"); });
+  SPR.zsoap = zomb33(skin, "#f8bbd0", "#ad1457", (P, R, C) => { R(0, 10, 4, 10, "#f48fb1"); R(1, 11, 2, 8, "#fce4ec"); C(13, 2, 2, "#e1f5fe"); C(15, 6, 1.4, "#e1f5fe"); C(2, 1, 1.5, "#e1f5fe"); });
+  SPR.zicearm = zomb33("#b3e5fc", "#4fc3f7", "#0277bd", (P, R, C) => { R(2, 10, 12, 8, "#81d4fa"); R(3, 11, 10, 2, "#e1f5fe"); R(1, 1, 14, 2, "#b3e5fc"); R(0, 18, 16, 3, "#4fc3f7"); });
+  SPR.zmirror = zomb33(skin, "#90a4ae", "#37474f", (P, R, C) => { R(0, 8, 4, 12, "#eceff1"); R(1, 9, 2, 10, "#b0bec5"); P(1, 10, "#ffffff"); P(2, 12, "#ffffff"); });
+  SPR.zcrystal = zomb33("#ce93d8", "#7e57c2", "#4527a0", (P, R, C) => { R(3, 10, 10, 8, "#b39ddb"); P(5, 12, "#ede7f6"); P(9, 14, "#ede7f6"); R(4, 0, 3, 3, "#d1c4e9"); R(9, 0, 3, 2, "#d1c4e9"); R(1, 12, 2, 5, "#9575cd"); R(13, 12, 2, 5, "#9575cd"); });
+  for(const k of SCIZ42){ SPR[k + "0"] = SPR[k][0]; SPR[k + "_hit"] = SPR[k].map(s => tint(s, "#ffffff", .7)); SPR[k + "_ice"] = SPR[k].map(s => tint(s, "#5ec8ff", .45)); }
+})();
+
+/* ---------- 關卡配置（冒險地圖索引從 0 開始） ---------- */
+const ACID_STAGES42 = new Set([5, 21, 31]);    // 第 6、22、32 關
+const TEMP_STAGES42 = new Set([6, 24, 34]);    // 第 7、25、35 關
+const SL_STAGES42   = new Set([7, 25, 35]);    // 第 8、26、36 關
+const UNLOCK42 = {cabbage:5, soda:5, lemon:5, warmer:6, prism:7, fork:7};
+const GIFT_PLANTS42 = {acid:["cabbage", "soda", "lemon"], temp:["warmer"], sl:["prism", "fork"]};
+function stageIdx42(){ return G && G.map33 ? G.map33.i : -1; }
+function sciTheme42(i){
+  if(i == null) i = stageIdx42();
+  if(i < 0) return null;
+  if(ACID_STAGES42.has(i)) return "acid";
+  if(TEMP_STAGES42.has(i)) return "temp";
+  if(SL_STAGES42.has(i)) return "sl";
+  const W41 = window.__g41;
+  if(W41){ if(W41.MECH_STAGE41[i]) return "mech"; if(W41.isWater41() && stageIdx42() === i) return "water"; if(W41.isFog41() && stageIdx42() === i) return "fog";
+    if(W41.WATER_STAGES41.has(i) || WORLDS33[Math.floor(i / 5)].rule === "pool") return "water"; if(W41.FOG_STAGES41.has(i) || WORLDS33[Math.floor(i / 5)].rule === "fog") return "fog"; }
+  return null;
+}
+const isAcid42 = () => ACID_STAGES42.has(stageIdx42());
+const isTemp42 = () => TEMP_STAGES42.has(stageIdx42());
+const isSL42 = () => SL_STAGES42.has(stageIdx42());
+
+/* ---------- 存檔：只補欄位 ---------- */
+function migrate42(K){
+  if(!K || typeof K !== "object") return;
+  if(!K.gift42 || typeof K.gift42 !== "object" || Array.isArray(K.gift42)) K.gift42 = {};
+  if(!K.gift42.own || typeof K.gift42.own !== "object" || Array.isArray(K.gift42.own)) K.gift42.own = {};
+  for(const d of NEW42){ const s = UNLOCK42[d]; if(mapCleared33(K, s) || mapFrontier33(K) > s) K.gift42.own[d] = 1; }
+}
+for(const k of Object.keys(SV.kids)) migrate42(SV.kids[k]);
+save();
+const __loadSave42 = loadSave;
+loadSave = function(){ const s = __loadSave42(); for(const k of Object.keys(s.kids || {})) migrate42(s.kids[k]); return s; };
+const __ownedBy42 = defOwnedBy;
+defOwnedBy = function(k, d){ if(DEF[d] && DEF[d].sci42){ migrate42(k); return !!(k.gift42 && k.gift42.own && k.gift42.own[d]); } return __ownedBy42(k, d); };
+const __howGet42 = howGet;
+howGet = function(d, k){ const D = DEF[d];
+  if(D && D.sci42){ const s = UNLOCK42[d]; return "🔬 通過冒險地圖第 " + (s + 1) + " 關獲得（進入生活科學關卡時也會先放進植物庫）" + (defOwnedBy(k, d) ? "（✅ 已擁有）" : ""); }
+  return __howGet42(d, k); };
+function grant42(K, list){
+  migrate42(K); const got = [];
+  for(const d of list) if(!K.gift42.own[d]){ K.gift42.own[d] = 1; got.push(d); }   // 只放進植物庫，不碰 k.deck
+  if(got.length) save();
+  return got;
+}
+
+/* ---------- 開場：地形、酸性泥沼、贈送植物到植物庫、一句原理提示 ---------- */
+const TIP42 = {
+  water:"🌊 睡蓮葉柄裡有氣室，像救生圈一樣浮在水面——先在水道種 🪷 睡蓮，再用 🌿 纏繞水草絆住潛水殭屍！",
+  fog:"🌫️ 霧是浮在空氣中的小水滴，會把光散射掉——用 💡 路燈花的強光照過去，或用 🍃 吹霧三葉草吹風把水滴吹散！",
+  acid:"🧪 酸性泥沼和檸檬酸史萊姆怕鹼性中和——試試 🫧 小蘇打氣泡草和 🟣 紫色高麗菜花；🧼 肥皂滑盾要用 🍋 檸檬酸噴霧花溶解！",
+  temp:"🔥❄️ 物質會熱脹冷縮：寒流讓植物變慢，🔥 高溫讓節奏加快——🌡️ 暖暖包鐵粉芽能幫周圍保溫，還能撐裂冰甲殭屍的冰殼！",
+  sl:"🔊🌈 白光經過三稜鏡會折射成七色光，聲音是振動、同頻率會共振——🪞 反光盾交給 🔍 三稜鏡向光花，💎 結晶硬殼交給 🥁 音叉共振菇！",
+  mech:"🧲 磁鐵只吸鐵這類磁性金屬，吸不住橡膠——🧲 磁力菇能吸掉機甲大魔王的鐵護甲！"
+};
+function showTip42(theme){
+  const stage = document.getElementById("stage"); if(!stage || !TIP42[theme]) return;
+  let el = document.getElementById("tip42");
+  if(!el){ el = document.createElement("div"); el.id = "tip42"; stage.appendChild(el); if(getComputedStyle(stage).position === "static") stage.style.position = "relative"; }
+  el.innerHTML = "<b>💡 生活原理破關提示</b><br>" + esc(TIP42[theme]);
+  el.style.display = "block"; clearTimeout(showTip42.t); showTip42.t = setTimeout(() => { el.style.display = "none"; }, 9000);
+}
+(function(){ const st = document.createElement("style"); st.textContent =
+  "#tip42{display:none;position:absolute;left:50%;bottom:6px;transform:translateX(-50%);z-index:28;max-width:92%;background:#fffbe6f2;border:3px solid #e08a00;border-radius:12px;padding:5px 10px;font-weight:800;font-size:13px;line-height:1.35;color:#1b1b2a;pointer-events:none;text-align:left}" +
+  ".sci42{scroll-margin-top:90px;margin-top:10px;border:4px solid #1b1b2a;border-radius:16px;background:#f4fbff;padding:10px;text-align:left}" +
+  ".sci42 h3{margin:0 0 6px;font-size:20px;text-align:center}.sci42 svg{display:block;width:100%;max-width:520px;height:auto;margin:6px auto;border-radius:12px;background:#fff;border:3px solid #1b1b2a}" +
+  ".sci42 p{margin:6px 0;font-weight:700;font-size:16px;line-height:1.5}.sci42 .cat42{display:inline-block;background:#ffe08a;border:2px solid #1b1b2a;border-radius:8px;padding:0 8px;font-weight:900}" +
+  ".sci42nav{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:6px 0}.sci42nav button{font-size:14px}" +
+  ".talksci42{border:4px dashed #1c7ed6;border-radius:14px;background:#e7f5ff;padding:10px;margin:8px 0}.talksci42 svg{display:block;width:100%;max-width:480px;height:auto;margin:6px auto}" +
+  "@media (max-width:600px){#tip42{font-size:11px;padding:4px 7px}.sci42 p{font-size:15px}}";
+  document.head.appendChild(st); })();
+
+const __sl42 = startLevel;
+startLevel = function(cid){
+  __sl42(cid);
+  if(!G || G.cid !== cid || !G.map33) return;
+  const i = G.map33.i, K = kid(); migrate42(K);
+  G.acid42 = null; G.clim42 = null; G.fx42 = [];
+  const th = sciTheme42(i);
+  if(th === "acid"){
+    G.acid42 = Array.from({length:ROWS}, () => Array(COLS).fill(false));
+    for(const [r, c] of [[0, 3], [1, 5], [2, 2], [3, 6], [4, 4], [2, 6]]) G.acid42[r][c] = true;
+  }
+  if(th === "temp") G.clim42 = {phase:"cold", t:0, ann:""};
+  if(GIFT_PLANTS42[th]){ const got = grant42(K, GIFT_PLANTS42[th]); if(got.length) setTimeout(() => toast("🔬 生活科學植物已放進植物庫：" + got.map(d => DEF[d].el + DEF[d].n).join("、") + "<br><small>想帶上場的話，到「📖 植物圖鑑」自己挑。</small>", 4200), 2600); }
+  if(TIP42[th]) setTimeout(() => { if(G && G.map33 && G.map33.i === i && !G.done) showTip42(th); }, 600);
+};
+
+/* ---------- 植物行為 ---------- */
+const __pt42 = plantTick31;
+plantTick31 = function(p, D, r, c, dt){
+  if(!(D && D.sci42)) return __pt42(p, D, r, c, dt);
+  const px = colX(c) + 24, bst = boostAt(r, c);
+  if(p.stun > 0){ p.stun = Math.max(0, p.stun - dt); return true; }
+  p.t -= dt;
+  const live = m => !m.dead && !m.hyp;
+  if(D.kind === "cabbage42"){
+    if(p.t <= 0){
+      p.t = 5; let n = 0;
+      for(const m of G.mons){ const M = MON[m.type]; if(!live(m) || Math.abs(m.row - r) > 1) continue;
+        if(M.acid42){ m.mark42 = 9; m.markKind42 = "acid"; n++; } else if(M.alkali42){ m.mark42 = 9; m.markKind42 = "alkali"; n++; } }
+      p.scan42 = .8;
+      for(let k = 0; k < 10; k++) G.fx.push({x:px, y:rowY(r) + 16, vx:(Math.random() - .5) * 80, vy:-20 - Math.random() * 30, life:.8, col:k % 2 ? "#b57edc" : "#e1bee7", s:3});
+      if(n) banner("🟣 紫色高麗菜汁變色了！標記 " + n + " 隻酸鹼殭屍弱點，全隊傷害 +40%", 1600);
+    }
+    p.lf42 = (p.lf42 || 0) - dt;
+    const ahead = G.mons.filter(m => live(m) && m.row === r && m.x > px - 16 && targetable(m));
+    if(ahead.length && p.lf42 <= 0){ p.lf42 = 1.6; G.shots.push({k:"cabbage", x:px + 12, y:rowY(r) + 14, row:r, dmg:12 * bst, col:"#b57edc"}); }
+  } else if(D.kind === "soda42"){
+    if(p.t <= 0){
+      const row = G.mons.filter(m => live(m) && m.row === r && m.x > px - 16);
+      if(!row.length){ p.t = .3; return true; }
+      p.t = 1.7;
+      for(const m of row){ const acid = !!MON[m.type].acid42; hurtSci42(m, (acid ? 66 : 20) * bst, acid ? "soda" : ""); if(acid){ m.x = Math.min(W + 4, m.x + CELL * 1.3); puff(m.x + 10, rowY(r) + 20, "#fff59d", 16); floatTxt42(m.x + 6, rowY(r) + 6, "中和爆破！", "#f57f17"); }
+        else if(!MON[m.type].king && !m.big) m.x = Math.min(W + 4, m.x + CELL * 0.45); }
+      for(let k = 0; k < 8; k++) G.fx.push({x:px + 14 + k * 6, y:rowY(r) + 18 + (k % 3) * 5, vx:60, vy:-20, life:.7, col:"#e1f5fe", s:3 + (k % 3)});
+    }
+  } else if(D.kind === "lemon42"){
+    if(p.t <= 0){
+      const near = G.mons.filter(m => live(m) && Math.abs(m.row - r) <= 1 && m.x > px - CELL);
+      if(!near.length){ p.t = .3; return true; }
+      p.t = 2.4; let broke = 0;
+      for(const m of near){ if(MON[m.type].alkali42 && !m.soapOff42){ m.soapOff42 = 1; broke++; floatTxt42(m.x + 2, rowY(m.row) + 4, "滑盾溶解！", "#f9a825"); } hurtSci42(m, 18 * bst, "lemon"); }
+      G.fx42 = G.fx42 || []; G.fx42.push({kind:"mist", r, x:px, life:.9});
+      if(broke) banner("🍋 檸檬酸溶解了 " + broke + " 面肥皂滑盾！之後的攻擊全額命中", 1600);
+    }
+  } else if(D.kind === "warmer42"){
+    if(p.t <= 0){
+      p.t = 3;
+      const tg = G.mons.filter(m => live(m) && Math.abs(m.row - r) <= 1 && Math.abs(m.x - px) < CELL * 4.5);
+      for(const m of tg){ if(MON[m.type].ice42 && !m.iceCracked42){ m.iceCracked42 = 1; hurtSci42(m, 160 * bst, "heat"); floatTxt42(m.x, rowY(m.row) + 2, "熱脹冷縮・冰殼裂開！", "#e65100"); puff(m.x + 12, rowY(m.row) + 16, "#b3e5fc", 18); }
+        else hurtSci42(m, 14 * bst, "heat"); }
+      G.fx42 = G.fx42 || []; G.fx42.push({kind:"heat", r, c, life:.8});
+    }
+  } else if(D.kind === "prism42"){
+    if(p.t <= 0){
+      const any = [-1, 0, 1].some(dr => G.mons.some(m => live(m) && m.row === r + dr && m.x > px - 16 && hitOK(m, true)));
+      if(!any){ p.t = .3; return true; }
+      p.t = 2.2;
+      for(const dr of [-1, 0, 1]){ const rr = r + dr; if(rr < 0 || rr >= ROWS) continue;
+        for(const m of G.mons) if(live(m) && m.row === rr && m.x > px - 16 && hitOK(m, true)) hurtSci42(m, 26 * bst, "prism"); }
+      G.fx42 = G.fx42 || []; G.fx42.push({kind:"prism", r, c, x:px, life:.6});
+    }
+  } else if(D.kind === "fork42"){
+    if(p.t <= 0){
+      const row = G.mons.filter(m => live(m) && m.row === r && m.x > px - 16 && hitOK(m, true));
+      if(!row.length){ p.t = .3; return true; }
+      p.t = 2.6;
+      for(const m of row){ const M = MON[m.type];
+        if(M.crystal42 && !m.cracked42){ m.cracked42 = 1; hurtSci42(m, 200 * bst, "sound"); floatTxt42(m.x, rowY(r) + 2, "共振碎裂！", "#6a1b9a"); puff(m.x + 12, rowY(r) + 16, "#e1bee7", 18); }
+        else if(M.crystal42 || m.armor > 0 || ["armor", "door", "tank", "runner"].includes(m.type) || M.mech){ if(m.armor > 0) m.armor = Math.max(0, m.armor - 60); hurtSci42(m, 70 * bst, "sound"); }
+        else hurtSci42(m, 24 * bst, "sound"); }
+      G.fx42 = G.fx42 || []; G.fx42.push({kind:"sound", r, x:px, life:.8});
+    }
+  }
+  return true;
+};
+let DMG42 = "";
+function hurtSci42(m, d, src){ DMG42 = src || ""; try{ hurt(m, d, src === "sound" || src === "soda"); } finally { DMG42 = ""; } }
+function floatTxt42(x, y, txt, col){ G.fx.push({x, y, vx:0, vy:-22, life:1.3, col:col || "#1b1b2a", s:3, txt}); }
+
+const __onp42 = onPlanted;
+onPlanted = function(r, c){
+  __onp42(r, c); const p = G.plants[r] && G.plants[r][c]; if(!p || !G.acid42) return;
+  if(p.type === "soda"){ const n = clearAcid42(r, c); if(n) banner("🫧 小蘇打中和了 " + n + " 格酸性泥沼，冒出二氧化碳氣泡！", 1700); }
+};
+function clearAcid42(r, c){ let n = 0; if(!G.acid42) return 0;
+  for(let dr = -2; dr <= 2; dr++) for(let dc = -2; dc <= 2; dc++){ if(Math.abs(dr) + Math.abs(dc) > 3) continue; const a = G.acid42[r + dr]; if(a && a[c + dc]){ a[c + dc] = false; n++; for(let k = 0; k < 6; k++) G.fx.push({x:colX(c + dc) + 10 + Math.random() * 28, y:rowY(r + dr) + 36, vx:(Math.random() - .5) * 20, vy:-40, life:.9, col:"#e1f5fe", s:3}); } }
+  return n; }
+
+/* ---------- 傷害修正：標記 +40%、滑盾／反光盾／冰殼／結晶殼減傷 ---------- */
+const __hurt42 = hurt;
+hurt = function(m, d, t, a){
+  if(m && !m.dead && MON[m.type]){
+    const M = MON[m.type], src = DMG42;
+    if(m.mark42 > 0) d = d * 1.4;
+    if(M.alkali42 && !m.soapOff42 && src !== "lemon") d = d * 0.45;
+    if(M.mirror42 && src !== "prism") d = d * 0.4;
+    if(M.ice42 && !m.iceCracked42 && src !== "heat") d = d * 0.4;
+    if(M.crystal42 && !m.cracked42 && src !== "sound") d = d * 0.4;
+    if(M.acid42 && src === "soda") m.sodaHit42 = 1;
+  }
+  return __hurt42(m, d, t, a);
+};
+
+/* ---------- 殭屍出場 ---------- */
+const __spawn42 = spawnMon;
+spawnMon = function(type, row){
+  const i = stageIdx42();
+  if(i < 0 || !(ACID_STAGES42.has(i) || TEMP_STAGES42.has(i) || SL_STAGES42.has(i))) return __spawn42(type, row);
+  const n = G.mons.length;
+  __spawn42(type, row);
+  const m = G.mons[G.mons.length - 1]; if(!m || G.mons.length === n) return;
+  if(MON[m.type] && (MON[m.type].king || m.type === "boss") ) return;
+  if(m.fly) return;
+  G.sciSpawn42 = (G.sciSpawn42 || 0) + 1;
+  const k = G.sciSpawn42;
+  let t = null;
+  if(ACID_STAGES42.has(i)){ if(k % 3 === 1) t = "zlemon"; else if(k % 3 === 2) t = "zsoap"; }
+  else if(TEMP_STAGES42.has(i)){ if(k % 2 === 0) t = "zicearm"; }
+  else if(SL_STAGES42.has(i)){ if(k % 3 === 1) t = "zmirror"; else if(k % 3 === 2) t = "zcrystal"; }
+  if(t){ const nm = newMon(t, m.row, m.x); G.mons[G.mons.length - 1] = nm; }
+};
+const __slSpawn42 = startLevel;
+startLevel = function(cid){ __slSpawn42(cid); if(G) G.sciSpawn42 = 0; };
+
+/* ---------- 每幀：泥沼扣血、冷熱切換、檸檬酸史萊姆留下泥沼 ---------- */
+function warmNear42(r, c){
+  for(let dr = -1; dr <= 1; dr++) for(let dc = -1; dc <= 1; dc++){ const q = G.plants[r + dr] && G.plants[r + dr][c + dc]; if(q && q.type === "warmer") return true; }
+  return false;
+}
+function climPhase42(){ if(!G || !G.clim42) return ""; return G.clim42.phase; }
+const __upd42 = update;
+update = function(dt){
+  // 冷熱：在植物行動前調整攻擊計時
+  const active = G && !G.paused && !G.asking && !G.done && !(G.net && typeof netFrozen35 === "function" && netFrozen35()) && !["won", "lost", "quiz", "prep"].includes(G.phase);
+  if(active && G.clim42 && G.plants){
+    for(let r = 0; r < ROWS; r++) for(let c = 0; c < COLS; c++){ const p = G.plants[r][c]; if(!p) continue;
+      if(G.clim42.phase === "cold" && !warmNear42(r, c) && p.type !== "warmer") p.t += dt * 0.6;
+      else if(G.clim42.phase === "hot") p.t -= dt * 0.3; }
+  }
+  __upd42(dt);
+  if(!G || !active || G.done) return;
+  if(G.acid42){
+    for(let r = 0; r < ROWS; r++) for(let c = 0; c < COLS; c++){
+      const p = G.plants[r][c]; if(!p || !G.acid42[r][c]) continue;
+      if(p.type === "soda"){ clearAcid42(r, c); continue; }
+      p.acidT42 = (p.acidT42 || 0) + dt;
+      if(p.acidT42 >= 1){ p.acidT42 = 0; plantHurt(r, c, 12); }
+    }
+    for(const m of G.mons){ if(m.type !== "zlemon" || m.dead) continue; m.dropT42 = (m.dropT42 || 0) + dt;
+      if(m.dropT42 > 3){ m.dropT42 = 0; const c = Math.floor((m.x - OX) / CELL); if(c >= 0 && c < COLS && G.acid42[m.row] && !G.acid42[m.row][c]){ const near = G.plants[m.row][c]; if(!(near && near.type === "soda")) G.acid42[m.row][c] = true; } } }
+  }
+  if(G.clim42){
+    G.clim42.t += dt;
+    if(G.clim42.t >= 14){ G.clim42.t = 0; G.clim42.phase = G.clim42.phase === "cold" ? "hot" : "cold";
+      banner(G.clim42.phase === "cold" ? "❄️ 寒流來了！沒有保溫的植物攻擊會變慢" : "🔥 酷熱高溫！熱浪讓植物節奏加快", 1800); }
+  }
+  for(const m of G.mons) if(m.mark42 > 0) m.mark42 -= dt;
+  if(G.fx42){ for(const f of G.fx42) f.life -= dt; G.fx42 = G.fx42.filter(f => f.life > 0); }
+};
+
+/* ---------- 畫面 ---------- */
+const __draw42 = draw;
+draw = function(){
+  __draw42(); if(!G) return;
+  const calm = !!(G.asking || G.paused); const visT = calm && G.calmT != null ? G.calmT : G.t;
+  if(G.acid42){
+    for(let r = 0; r < ROWS; r++) for(let c = 0; c < COLS; c++) if(G.acid42[r][c]){
+      const x = colX(c), y = rowY(r);
+      ctx.fillStyle = "rgba(170,220,40,.55)"; ctx.fillRect(x + 2, y + 2, CELL - 4, CELL - 4);
+      ctx.strokeStyle = "#7cb342"; ctx.lineWidth = 2; ctx.strokeRect(x + 3, y + 3, CELL - 6, CELL - 6);
+      ctx.fillStyle = "rgba(240,255,160,.9)";
+      for(let k = 0; k < 4; k++){ const bx = x + 8 + ((k * 11 + c * 5) % 32), by = y + 38 - ((visT * 18 + k * 9 + r * 4) % 30), br = 2 + (k % 2); ctx.beginPath(); ctx.arc(bx, by, br, 0, Math.PI * 2); ctx.fill(); }
+      ctx.font = "bold 9px sans-serif"; ctx.fillStyle = "#33691e"; ctx.fillText("酸", x + 4, y + 11);
+    }
+  }
+  if(G.clim42){
+    const cold = G.clim42.phase === "cold";
+    ctx.fillStyle = cold ? "rgba(150,210,255,.20)" : "rgba(255,120,40,.16)"; ctx.fillRect(OX, OY, COLS * CELL, ROWS * CELL);
+    if(cold){ for(let r = 0; r < ROWS; r++) for(let c = 0; c < COLS; c++) if((r * 3 + c * 5) % 4 === 0 && !warmNear42(r, c)){ const x = colX(c), y = rowY(r); ctx.strokeStyle = "rgba(255,255,255,.9)"; ctx.lineWidth = 1.5;
+        for(const [fx, fy] of [[10, 10], [36, 34]]){ ctx.beginPath(); ctx.moveTo(x + fx - 4, y + fy); ctx.lineTo(x + fx + 4, y + fy); ctx.moveTo(x + fx, y + fy - 4); ctx.lineTo(x + fx, y + fy + 4); ctx.stroke(); } } }
+    else { ctx.strokeStyle = "rgba(255,90,30,.45)"; ctx.lineWidth = 2; for(let k = 0; k < 6; k++){ const y = OY + 16 + k * 40, off = (visT * 30) % 40; ctx.beginPath(); for(let x = OX; x < OX + COLS * CELL; x += 8){ const yy = y + Math.sin((x + off) / 12) * 3; if(x === OX) ctx.moveTo(x, yy); else ctx.lineTo(x, yy); } ctx.stroke(); } }
+    for(let r = 0; r < ROWS; r++) for(let c = 0; c < COLS; c++){ const p = G.plants[r][c]; if(p && p.type === "warmer"){ const g = ctx.createRadialGradient(colX(c) + 24, rowY(r) + 24, 6, colX(c) + 24, rowY(r) + 24, CELL * 1.6); g.addColorStop(0, "rgba(255,140,60,.35)"); g.addColorStop(1, "rgba(255,140,60,0)"); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(colX(c) + 24, rowY(r) + 24, CELL * 1.6, 0, Math.PI * 2); ctx.fill(); } }
+    ctx.font = "bold 12px sans-serif"; ctx.fillStyle = cold ? "#0d47a1" : "#bf360c"; ctx.fillText(cold ? "❄️ 寒流低溫" : "🔥 酷熱高溫", OX + 4, OY + ROWS * CELL - 4);
+  }
+  for(const f of (G.fx42 || [])){
+    if(f.kind === "prism"){
+      const x0 = f.x + 10; ctx.strokeStyle = "rgba(255,255,255,.95)"; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(x0 - 14, rowY(f.r) + 16); ctx.lineTo(x0, rowY(f.r) + 16); ctx.stroke();
+      const cols = ["#ff5252", "#ffd740", "#69f0ae", "#40c4ff", "#b388ff"];
+      for(const dr of [-1, 0, 1]){ const rr = f.r + dr; if(rr < 0 || rr >= ROWS) continue; const y1 = rowY(rr) + 18;
+        cols.forEach((col, k) => { ctx.strokeStyle = col; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(x0, rowY(f.r) + 16); ctx.lineTo(W, y1 + (k - 2) * 2); ctx.stroke(); }); }
+    } else if(f.kind === "sound"){
+      ctx.strokeStyle = "rgba(80,120,255,.8)"; ctx.lineWidth = 2;
+      for(let k = 0; k < 4; k++){ const x = f.x + 10 + k * 26 + (0.8 - f.life) * 200; if(x > W) continue; ctx.beginPath(); ctx.arc(x, rowY(f.r) + 22, 10 + k * 2, -Math.PI / 3, Math.PI / 3); ctx.stroke(); }
+    } else if(f.kind === "mist"){
+      ctx.fillStyle = "rgba(255,241,118,.45)"; for(let k = 0; k < 12; k++){ ctx.beginPath(); ctx.arc(f.x + 10 + k * 22, rowY(f.r) + 20 + Math.sin(k + visT * 5) * 16 + ((k % 3) - 1) * 30, 9, 0, Math.PI * 2); ctx.fill(); }
+    } else if(f.kind === "heat"){
+      ctx.strokeStyle = "rgba(255,112,67,.8)"; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(colX(f.c) + 24, rowY(f.r) + 24, CELL * (1.6 - f.life), 0, Math.PI * 2); ctx.stroke();
+    }
+  }
+  for(let r = 0; r < ROWS; r++) for(let c = 0; c < COLS; c++){ const p = G.plants[r][c]; if(p && p.type === "cabbage" && p.scan42 > 0){ if(!calm) p.scan42 -= .016; ctx.strokeStyle = "rgba(156,39,176,.7)"; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(colX(c) + 24, rowY(r) + 22, CELL * 1.5 * (1 - p.scan42 / .8) + 8, 0, Math.PI * 2); ctx.stroke(); } }
+  for(const m of G.mons){
+    if(m.dead) continue; const M = MON[m.type] || {}, x = Math.round(m.x), y = rowY(m.row);
+    if(m.mark42 > 0){ const acid = m.markKind42 === "acid"; ctx.fillStyle = acid ? "rgba(229,57,53,.35)" : "rgba(0,150,136,.35)"; ctx.fillRect(x - 2, y + 2, 34, CELL - 4);
+      ctx.strokeStyle = acid ? "#e53935" : "#00897b"; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(x + 15, y - 2); ctx.lineTo(x + 9, y - 10); ctx.lineTo(x + 21, y - 10); ctx.closePath(); ctx.fillStyle = ctx.strokeStyle; ctx.fill();
+      ctx.font = "bold 9px sans-serif"; ctx.fillStyle = "#fff"; ctx.fillText(acid ? "酸" : "鹼", x + 10, y - 12 + 9); }
+    if(M.alkali42 && !m.soapOff42){ ctx.fillStyle = "rgba(248,187,208,.55)"; ctx.beginPath(); ctx.ellipse(x + 4, y + 24, 7, 18, 0, 0, Math.PI * 2); ctx.fill(); ctx.strokeStyle = "#f06292"; ctx.lineWidth = 2; ctx.stroke(); }
+    if(M.mirror42){ ctx.fillStyle = "rgba(236,239,241,.85)"; ctx.fillRect(x - 5, y + 8, 5, 32); ctx.fillStyle = "#fff"; ctx.fillRect(x - 4, y + 11, 2, 8); }
+    if(M.ice42 && !m.iceCracked42){ ctx.strokeStyle = "rgba(129,212,250,.95)"; ctx.lineWidth = 3; ctx.strokeRect(x - 3, y + 2, 36, CELL - 4); }
+    if(M.ice42 && m.iceCracked42){ ctx.strokeStyle = "#0277bd"; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(x + 4, y + 6); ctx.lineTo(x + 12, y + 20); ctx.lineTo(x + 6, y + 34); ctx.stroke(); }
+    if(M.crystal42 && !m.cracked42){ ctx.strokeStyle = "rgba(179,157,219,.95)"; ctx.lineWidth = 3; ctx.strokeRect(x - 3, y + 2, 36, CELL - 4); }
+  }
+};
+
+/* ---------- 地圖標籤 ---------- */
+const __map42 = renderMap33;
+renderMap33 = function(){
+  __map42(); const el = $("mapBody"); if(!el) return;
+  el.querySelectorAll("[data-mapgo]").forEach(b => { const i = +b.dataset.mapgo; let t = "";
+    if(ACID_STAGES42.has(i)) t = "🧪 酸鹼實驗室"; else if(TEMP_STAGES42.has(i)) t = "🔥❄️ 冷熱溫差"; else if(SL_STAGES42.has(i)) t = "🔊🌈 聲光萬花筒";
+    if(t){ const s = document.createElement("small"); s.className = "tag42"; s.style.cssText = "display:block;font-size:11px;font-weight:900;line-height:1.15;color:#1b1b2a"; s.textContent = t; b.appendChild(s); b.style.height = "auto"; b.style.minHeight = "64px"; } });
+};
+
+/* ---------- 過關：記錄科學關卡、送生活科學植物（只進植物庫）、結算推薦小老師題目 ---------- */
+let LAST_SCI42 = null;
+const __win42 = winLevel;
+winLevel = function(){
+  const g = G, i = g && g.map33 ? g.map33.i : -1, th = i >= 0 ? sciTheme42(i) : null;
+  const firstClear = g && !g.done && g.map33 && !g.team && !g.net ? !mapCleared33(kid(), i) : false;
+  const th0 = i >= 0 ? sciTheme42(i) : null;
+  const before42 = th0 && GIFT_PLANTS42[th0] ? GIFT_PLANTS42[th0].filter(d => !(kid().gift42 && kid().gift42.own && kid().gift42.own[d])) : [];
+  __win42();
+  if(!g || g !== G) { /* continue */ }
+  if(i < 0 || !th) return;
+  const K = kid(); migrate42(K);
+  K.sci42 = {theme:th, stage:i, at:Date.now()}; LAST_SCI42 = K.sci42; save();
+  if(firstClear && before42.length && G) G.gift42res = before42;
+};
+const __sr42 = showResult;
+showResult = function(win, stars, acc){
+  __sr42(win, stars, acc); if(!G || !win) return;
+  const box = $("ovb"); if(!box) return;
+  if(G.gift42res && G.gift42res.length){ box.insertAdjacentHTML("afterbegin", "<div class=\"unl gift42\" style=\"background:#f4fbff;border:4px solid #1c7ed6;border-radius:16px;padding:10px;text-align:center\"><div style=\"font-size:20px;font-weight:900\">🔬 生活科學植物放進植物庫！</div><div style=\"font-weight:800\">" + G.gift42res.map(d => DEF[d].el + " " + esc(DEF[d].n)).join("、") + "</div><div>想帶的話，到「📖 植物圖鑑」按「☆ 帶上場」即可。</div></div>"); G.gift42res = null; }
+  const i = G.map33 ? G.map33.i : -1, th = i >= 0 ? sciTheme42(i) : null;
+  if(th && TALKQ42[th]){ box.insertAdjacentHTML("beforeend", "<div class=\"talksci42\"><b>🎤 小老師開講・" + esc(THEME_NAME42[th]) + "延伸提問</b><p style=\"margin:6px 0;font-weight:700\">" + esc(TALKQ42[th][0]) + "</p>" + sciSVG42(THEME_SVG42[th]) + "<button class=\"pbtn pink\" data-v40=\"talk\" data-from=\"result\">🎤 去小老師開講，說說我的想法</button></div>"); }
+};
+
+/* ---------- 🔬 真實科學小檔案 ---------- */
+const THEME_NAME42 = {water:"🌊 水中關", fog:"🌫️ 迷霧關", acid:"🧪 酸鹼實驗室", temp:"🔥❄️ 冷熱溫差", sl:"🔊🌈 聲光萬花筒", mech:"🤖 機甲大魔王"};
+const THEME_SVG42 = {water:"float", fog:"fog", acid:"indicator", temp:"expand", sl:"prism", mech:"magnet"};
+const TALKQ42 = {
+  water:["為什麼睡蓮的葉子可以浮在水面上，石頭卻會沉下去？", "沉水植物和浮水植物有什麼不一樣？它們怎樣適應水中生活？"],
+  fog:["為什麼起霧的時候，遠處的東西會看不清楚？", "冬天對著玻璃哈氣，玻璃為什麼會變模糊？要怎麼讓它變清楚？"],
+  acid:["紫色高麗菜汁碰到檸檬和肥皂水，分別會變什麼顏色？", "為什麼小蘇打碰到醋會冒出很多泡泡？那些泡泡是什麼氣體？"],
+  temp:["為什麼寒流來時，暖暖包鐵粉芽能撐裂冰甲殭屍的冰殼？", "夏天電線為什麼會垂得比較低？這和熱脹冷縮有什麼關係？"],
+  sl:["為什麼陽光通過三稜鏡或噴水池的水滴，會出現彩虹？", "打鼓時鼓面在做什麼？為什麼聲音大的時候，旁邊的東西也會跟著震動？"],
+  mech:["為什麼磁力菇吸得走鐵桶，卻吸不走鴨子泳圈？", "磁鐵的兩極靠近時，什麼時候會相吸、什麼時候會相斥？"]
+};
+const SCI42 = {
+  lily:["float","水域環境・浮水植物","睡蓮的葉柄和葉片裡有許多氣室，裝滿空氣，像救生圈一樣讓葉子浮在水面上。","所以睡蓮能浮在水道上，變成其他植物站立的平台。"],
+  kelp:["sink","水域環境・沉水植物","水草整株都沉在水裡，身體柔軟，會順著水流左右擺動。","所以纏繞水草躲在水面下，專門纏住游過來的水中殭屍。"],
+  plantern:["fog","光・霧與散射","霧是浮在空氣中的許多小水滴，光碰到水滴會往四面八方散射，所以看不清楚。","所以路燈花用強光穿透霧滴，照亮周圍的殭屍。"],
+  blover:["fog","空氣流動・風","風就是空氣在流動，流動的空氣可以把霧裡的小水滴吹散、帶走。","所以吹霧三葉草捲起旋風，把全場的迷霧吹走。"],
+  lantern:["fog","光・霧與散射","霧中的小水滴會散射光線；燈光越集中，越能照亮附近。","所以暖暖燈籠能照亮身邊的迷霧，旁邊的植物也不怕冷。"],
+  magsh:["magnet","磁力・磁性物質","磁鐵會吸引鐵、鎳等磁性金屬，但不會吸引橡膠、木頭、塑膠。","所以磁力菇吸得走鐵桶和機甲護甲，卻吸不走鴨子泳圈。"],
+  magnet:["magnet","磁力・磁性物質","磁鐵有 N 極和 S 極，異極相吸、同極相斥，而且只吸磁性金屬。","所以磁鐵菇能吸走殭屍身上的金屬防具。"],
+  hypno:["defense","植物防禦・野外安全","野生菇類有些會產生特殊化學物質保護自己、防止被動物吃掉，有的甚至有毒。","所以魅惑蘑菇被咬時會讓殭屍「昏頭」反叛；野外的菇千萬不要亂採亂吃。"],
+  splitpea:["pod","植物繁殖・彈射傳播","豆莢成熟乾燥後會扭曲裂開，把種子彈出去，有時前後方向都會彈。","所以裂莢雙向射手往前射 1 顆、往後射 2 顆豌豆。"],
+  cabbage:["indicator","物質變變變・酸鹼指示劑","紫色高麗菜汁是天然酸鹼指示劑：遇到酸會變紅或粉紅色，遇到鹼會變藍綠色。","所以紫色高麗菜花掃描後，酸性殭屍標紅、鹼性殭屍標藍綠，露出弱點。"],
+  soda:["soda","物質變變變・酸鹼中和","小蘇打是鹼性的，碰到酸會發生中和反應，冒出大量二氧化碳氣泡。","所以小蘇打氣泡草能清除酸性泥沼，並用氣泡震退酸性殭屍。"],
+  lemon:["lemon","物質變變變・酸的用途","檸檬酸是酸性的，可以和水垢、肥皂留下的鹼性滑膩物質作用，把它們溶解帶走。","所以檸檬酸噴霧花一噴，就能溶解肥皂滑溜殭屍的滑盾。"],
+  warmer:["expand","物質變變變・氧化放熱與熱脹冷縮","暖暖包裡的鐵粉碰到空氣中的氧會慢慢氧化，同時放出熱；東西受熱會膨脹、遇冷會縮小。","所以暖暖包鐵粉芽能幫周圍保溫，並用熱波讓冰殼內外溫差變大而撐裂。"],
+  prism:["prism","聲光世界・折射與色散","白光斜斜進入三稜鏡時會偏折（折射），不同顏色的光偏折程度不同，就分散成紅橙黃綠藍靛紫。","所以三稜鏡向光花把白光分成 3 道彩色雷射，繞過反光盾。"],
+  fork:["sound","聲光世界・振動與共振","聲音是物體振動產生的；當外來振動的頻率和物體本身相同時，會引起共振，振動變得更大。","所以音叉共振菇發出音波，讓結晶硬殼共振到碎裂。"],
+  sun:["photo","光合作用","植物的葉子利用陽光、水和二氧化碳製造養分，同時放出氧氣，這叫做光合作用。","所以向日葵把陽光變成可以種花的☀陽光能量。"],
+  sci:["expand","物質變變變・溫度","水遇冷會凝固成冰，冰受熱會熔化成水；溫度改變會讓物質的狀態改變。","所以冰晶花的冰彈能讓殭屍冷得變慢。"],
+  frost:["expand","物質變變變・凝固","溫度降到很低時，水會凝固成冰，碰到的東西也會被凍住。","所以冰雪蓮能凍住附近的殭屍。"],
+  torch:["fire","燃燒與熱","燃燒需要可燃物、氧氣和夠高的溫度，燃燒時會放出光和熱。","所以火炬樹樁能把經過的豌豆點燃，變成更強的火球。"],
+  chi:["fire","燃燒與熱","火會放出大量的熱，讓周圍溫度升高。","所以墨水火山丟出的火球能炸到一整片。"],
+  fan:["fog","空氣流動・風","風是流動的空氣，風越大，推動東西的力量越大。","所以三葉草風扇能把災害和輕的殭屍吹走。"],
+  chime:["sound","聲光世界・聲音的產生","物體振動會發出聲音，振動越快音調越高。","所以風鈴草用鈴聲影響附近的殭屍。"],
+  mirror:["reflect","聲光世界・光的反射","光遇到鏡面會反射，反射的方向和入射的方向有關。","所以鏡面花能把攻擊反射回去。"],
+  shield:["reflect","聲光世界・光的反射","表面光滑的盾可以改變飛來物體的方向。","所以反射盾葉能擋下投墨怪的墨水彈。"],
+  tallnut:["support","植物構造・支持","植物的莖要夠粗壯，才能支撐身體、抵抗外力。","所以高堅果又高又硬，擋得住跳過來的殭屍。"],
+  pumpkin:["support","植物構造・保護","南瓜外皮厚實，可以保護裡面的果肉和種子。","所以南瓜保護罩套在植物外面，多一層保護。"],
+  starfruit:["seed","植物繁殖・種子傳播","有些植物的果實成熟後會裂開，把種子散播到不同方向。","所以楊桃五向射手朝 5 個方向發射星星。"],
+  star:["seed","植物繁殖・種子傳播","有些植物會把種子往四面八方散播。","所以楊桃星星能同時攻擊好幾路。"]
+};
+const SCI_CAT42 = {
+  gen:["photo","光合作用","植物靠光合作用製造養分，把太陽能儲存起來。","所以這株植物能持續產生☀陽光。"],
+  wall:["support","植物構造・支持","植物的莖和樹幹含有堅韌的纖維，能支撐身體、擋住外力。","所以這類植物能站在路上擋住殭屍。"],
+  slow:["expand","物質變變變・溫度","溫度降低時，物質的變化和生物的活動都會變慢。","所以冰系攻擊能讓殭屍走得比較慢。"],
+  shoot:["seed","作用力・推力","把東西推出去時，推力越大，東西飛得越快越遠。","所以射手植物把子彈射出去攻擊殭屍。"]
+};
+function sciInfo42(d){ if(SCI42[d]) return SCI42[d]; const D = DEF[d] || {}; return SCI_CAT42[D.kind] || ["observe","科學觀察・植物的本領","每種植物都有自己的構造和本領，仔細觀察就能發現它為什麼這樣生長。","所以這株植物在遊戲裡的能力，也可以從它的外形和特性來理解。"]; }
+function sciSVG42(kind){
+  const head = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 250" font-family="PingFang TC, Noto Sans TC, Microsoft JhengHei, sans-serif" role="img">';
+  const T = (x, y, s, size, col, anchor) => '<text x="' + x + '" y="' + y + '" font-size="' + (size || 16) + '" font-weight="800" fill="' + (col || "#1b1b2a") + '" text-anchor="' + (anchor || "middle") + '">' + s + '</text>';
+  const arrow = (x1, y1, x2, y2, col) => '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + (col || "#e08a00") + '" stroke-width="4" marker-end="url(#ah42)"/>';
+  let s = head + '<defs><marker id="ah42" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e08a00"/></marker></defs><rect width="520" height="250" fill="#fffdf6"/>';
+  if(kind === "float"){
+    s += '<rect x="20" y="110" width="480" height="120" fill="#8fd3f4"/><path d="M20,110 Q60,100 100,110 T180,110 T260,110 T340,110 T420,110 T500,110" fill="none" stroke="#1c7ed6" stroke-width="3"/>';
+    s += '<ellipse cx="170" cy="104" rx="110" ry="16" fill="#4cc96a" stroke="#1b5e20" stroke-width="3"/><path d="M170,104 L160,215" stroke="#2e9e4f" stroke-width="14"/>';
+    for(const [x, y] of [[160, 135], [163, 160], [158, 185], [166, 205]]) s += '<ellipse cx="' + x + '" cy="' + y + '" rx="4" ry="8" fill="#e3f7ff" stroke="#1c7ed6"/>';
+    s += '<ellipse cx="300" cy="150" rx="26" ry="16" fill="none" stroke="#ff8fc7" stroke-width="7"/>' + T(300, 190, "救生圈", 15);
+    s += arrow(280, 150, 180, 160) + T(390, 60, "🪷 葉柄裡的氣室", 18) + T(390, 84, "裝滿空氣 → 浮起來", 16, "#1c7ed6");
+    s += T(80, 40, "浮水植物", 20);
+  } else if(kind === "sink"){
+    s += '<rect x="20" y="50" width="480" height="180" fill="#8fd3f4"/>';
+    for(let i = 0; i < 3; i++){ const x = 120 + i * 70; s += '<path d="M' + x + ',225 Q' + (x + 30) + ',170 ' + (x - 10) + ',120 T' + (x + 15) + ',70" fill="none" stroke="#1f8f4a" stroke-width="9" stroke-linecap="round"/>'; }
+    s += arrow(330, 120, 420, 120, "#1c7ed6") + arrow(330, 150, 420, 150, "#1c7ed6") + T(380, 100, "水流", 16, "#0d47a1");
+    s += T(260, 32, "🌿 沉水植物：整株在水裡，柔軟隨水流擺動", 18);
+  } else if(kind === "fog"){
+    s += '<rect x="20" y="40" width="220" height="180" rx="12" fill="#e3e7ee"/><rect x="280" y="40" width="220" height="180" rx="12" fill="#fff6d8"/>';
+    for(let i = 0; i < 14; i++) s += '<circle cx="' + (40 + (i * 37) % 190) + '" cy="' + (60 + (i * 53) % 140) + '" r="9" fill="#b0bec5" opacity=".8"/>';
+    s += '<circle cx="60" cy="130" r="12" fill="#ffd23f"/>';
+    for(const a of [-30, 0, 30, 60]) s += '<line x1="70" y1="130" x2="' + (150 + a) + '" y2="' + (110 + a) + '" stroke="#ffb300" stroke-width="2"/>';
+    s += T(130, 235, "霧滴把光散射 → 看不清", 15);
+    s += '<circle cx="320" cy="90" r="16" fill="#ffb300"/>';
+    for(let k = 0; k < 3; k++) s += '<line x1="338" y1="' + (84 + k * 6) + '" x2="470" y2="' + (70 + k * 30) + '" stroke="#ffb300" stroke-width="4"/>';
+    for(let k = 0; k < 3; k++) s += '<path d="M' + (310 + k * 50) + ',180 q15,-10 30,0 t30,0" fill="none" stroke="#4f8df7" stroke-width="3"/>' ;
+    s += arrow(300, 165, 470, 165, "#4f8df7") + T(390, 235, "強光照透／風把霧滴吹散", 15);
+  } else if(kind === "magnet"){
+    s += '<path d="M70,60 L70,140 A50,50 0 0 0 170,140 L170,60 L140,60 L140,140 A20,20 0 0 1 100,140 L100,60 Z" fill="#e53935" stroke="#1b1b2a" stroke-width="3"/><rect x="70" y="60" width="30" height="22" fill="#3f51b5"/><rect x="140" y="60" width="30" height="22" fill="#3f51b5"/>';
+    s += '<rect x="95" y="185" width="50" height="40" rx="6" fill="#90a4ae" stroke="#1b1b2a" stroke-width="3"/>' + arrow(120, 182, 120, 150) + T(120, 40, "🧲 鐵桶：吸得走", 17);
+    s += '<circle cx="370" cy="150" r="50" fill="#ffca28" stroke="#1b1b2a" stroke-width="3"/><circle cx="370" cy="150" r="22" fill="#fffdf6" stroke="#1b1b2a" stroke-width="3"/><circle cx="400" cy="100" r="14" fill="#ffd23f" stroke="#1b1b2a" stroke-width="2"/>';
+    s += '<line x1="320" y1="60" x2="420" y2="90" stroke="#e53935" stroke-width="6"/><line x1="420" y1="60" x2="320" y2="90" stroke="#e53935" stroke-width="6"/>' + T(370, 40, "🛟 橡膠泳圈：吸不住", 17);
+  } else if(kind === "defense"){
+    s += '<rect x="120" y="140" width="50" height="80" rx="10" fill="#f3e5d0" stroke="#1b1b2a" stroke-width="3"/><ellipse cx="145" cy="120" rx="80" ry="50" fill="#9b59c6" stroke="#1b1b2a" stroke-width="3"/>';
+    s += '<circle cx="120" cy="105" r="9" fill="#f3d9ff"/><circle cx="170" cy="125" r="7" fill="#f3d9ff"/>';
+    s += '<rect x="300" y="70" width="190" height="110" rx="14" fill="#fff3bf" stroke="#e08a00" stroke-width="4"/>' + T(395, 110, "⚠️ 野外的菇", 20) + T(395, 140, "不要亂採、不要亂吃！", 18, "#c92a2a");
+    s += T(145, 40, "🍄 菇類用特殊物質保護自己", 18);
+  } else if(kind === "pod"){
+    s += '<path d="M80,180 Q150,60 250,90 Q200,150 80,180Z" fill="#8bc34a" stroke="#33691e" stroke-width="3"/><path d="M90,190 Q170,200 260,120" fill="none" stroke="#689f38" stroke-width="8"/>';
+    for(const [x, y] of [[140, 140], [170, 125], [200, 112]]) s += '<circle cx="' + x + '" cy="' + y + '" r="11" fill="#dcedc8" stroke="#33691e" stroke-width="2"/>';
+    s += arrow(250, 80, 330, 40) + arrow(260, 130, 350, 130) + arrow(230, 170, 320, 210);
+    for(const [x, y] of [[345, 35], [365, 130], [335, 215]]) s += '<circle cx="' + x + '" cy="' + y + '" r="10" fill="#aed581" stroke="#33691e" stroke-width="2"/>';
+    s += T(260, 240, "🫛 豆莢乾燥裂開，把種子往不同方向彈出去", 17);
+  } else if(kind === "indicator"){
+    s += '<path d="M60,70 L60,190 Q60,210 80,210 L110,210 Q130,210 130,190 L130,70 Z" fill="#b57edc" stroke="#1b1b2a" stroke-width="3"/>' + T(95, 235, "紫色高麗菜汁", 15);
+    s += '<path d="M220,70 L220,190 Q220,210 240,210 L270,210 Q290,210 290,190 L290,70 Z" fill="#ef5350" stroke="#1b1b2a" stroke-width="3"/>' + T(255, 235, "🍋 加檸檬（酸）→ 變紅", 15);
+    s += '<path d="M380,70 L380,190 Q380,210 400,210 L430,210 Q450,210 450,190 L450,70 Z" fill="#26a69a" stroke="#1b1b2a" stroke-width="3"/>' + T(415, 235, "🧼 加肥皂水（鹼）→ 藍綠", 15);
+    s += arrow(140, 140, 210, 140) + arrow(300, 140, 370, 140);
+    s += T(260, 40, "🔬 酸鹼指示劑：遇酸、遇鹼變不同顏色", 19);
+  } else if(kind === "soda"){
+    s += '<path d="M150,60 L150,190 Q150,215 175,215 L265,215 Q290,215 290,190 L290,60 Z" fill="#fff9c4" stroke="#1b1b2a" stroke-width="3"/>';
+    s += '<rect x="153" y="130" width="134" height="82" fill="#fff176"/>';
+    for(const [x, y, r] of [[180, 120, 8], [220, 100, 11], [250, 125, 7], [200, 70, 9], [240, 50, 6], [170, 150, 6], [260, 160, 8], [210, 170, 5]]) s += '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="#ffffff" stroke="#4f8df7" stroke-width="2"/>';
+    s += '<rect x="30" y="90" width="80" height="60" rx="8" fill="#f4f7fb" stroke="#1b1b2a" stroke-width="3"/>' + T(70, 126, "小蘇打", 17) + T(70, 170, "（鹼性）", 15);
+    s += '<circle cx="390" cy="120" r="40" fill="#fdd835" stroke="#1b1b2a" stroke-width="3"/>' + T(390, 128, "酸", 22) + T(390, 185, "醋、檸檬", 15);
+    s += arrow(115, 120, 145, 120) + arrow(345, 120, 295, 120);
+    s += T(220, 30, "🫧 鹼＋酸 → 中和，冒出二氧化碳氣泡", 18);
+  } else if(kind === "lemon"){
+    s += '<circle cx="110" cy="130" r="60" fill="#fdd835" stroke="#f9a825" stroke-width="4"/><circle cx="110" cy="130" r="42" fill="#fff59d"/>';
+    for(let k = 0; k < 6; k++){ const a = k * Math.PI / 3; s += '<line x1="110" y1="130" x2="' + (110 + Math.cos(a) * 40) + '" y2="' + (130 + Math.sin(a) * 40) + '" stroke="#f9a825" stroke-width="2"/>'; }
+    s += T(110, 225, "🍋 檸檬酸（酸性）", 16);
+    s += arrow(180, 130, 250, 130);
+    s += '<rect x="270" y="80" width="200" height="100" rx="20" fill="#b0bec5" stroke="#1b1b2a" stroke-width="3"/><ellipse cx="330" cy="120" rx="30" ry="18" fill="#f8bbd0" opacity=".9"/><ellipse cx="410" cy="140" rx="26" ry="14" fill="#f8bbd0" opacity=".6"/>';
+    for(const [x, y] of [[300, 70], [370, 60], [440, 72]]) s += '<path d="M' + x + ',' + y + ' q8,-14 16,0" fill="none" stroke="#4f8df7" stroke-width="3"/>';
+    s += T(370, 215, "溶解水垢和肥皂滑膩", 16) + T(260, 35, "🍋 檸檬酸可以去除水垢", 19);
+  } else if(kind === "expand"){
+    s += '<rect x="40" y="90" width="90" height="110" rx="12" fill="#ff7a52" stroke="#1b1b2a" stroke-width="3"/>' + T(85, 150, "鐵粉", 18, "#fff") + T(85, 225, "氧化放熱", 16);
+    for(const [x, y] of [[60, 70], [90, 60], [115, 75]]) s += '<path d="M' + x + ',' + y + ' q-6,-12 0,-22 q6,10 0,22" fill="#ffb199"/>';
+    s += arrow(140, 140, 200, 140);
+    s += '<rect x="215" y="80" width="80" height="120" fill="#b3e5fc" stroke="#0277bd" stroke-width="3"/>' + T(255, 225, "❄️ 冷：縮小", 16);
+    s += arrow(305, 140, 360, 140);
+    s += '<rect x="370" y="65" width="110" height="150" fill="#b3e5fc" stroke="#e65100" stroke-width="3"/><path d="M400,70 L420,130 L395,170 L425,210" fill="none" stroke="#01579b" stroke-width="3"/><path d="M450,70 L440,120 L465,180" fill="none" stroke="#01579b" stroke-width="3"/>';
+    s += T(425, 240, "🔥 受熱：膨脹撐裂", 16) + T(260, 40, "🌡️ 熱脹冷縮：溫度改變，體積也改變", 19);
+  } else if(kind === "prism"){
+    s += '<circle cx="40" cy="125" r="18" fill="#fff59d" stroke="#fbc02d" stroke-width="3"/>';
+    s += '<line x1="58" y1="125" x2="200" y2="140" stroke="#ffffff" stroke-width="10"/><line x1="58" y1="125" x2="200" y2="140" stroke="#cfd8dc" stroke-width="2"/>';
+    s += '<polygon points="260,50 190,200 330,200" fill="#dff6ff" stroke="#1c7ed6" stroke-width="3" opacity=".9"/>';
+    const cols = ["#e53935", "#fb8c00", "#fdd835", "#43a047", "#1e88e5", "#3949ab", "#8e24aa"];
+    cols.forEach((c, k) => { s += '<line x1="290" y1="' + (135 + k * 2) + '" x2="490" y2="' + (70 + k * 22) + '" stroke="' + c + '" stroke-width="5"/>'; });
+    s += T(110, 100, "白光", 17) + T(260, 225, "三稜鏡", 16) + T(420, 40, "🌈 色散成七色光", 18);
+  } else if(kind === "sound"){
+    s += '<rect x="88" y="120" width="14" height="100" fill="#90a4ae"/><rect x="60" y="40" width="12" height="90" rx="4" fill="#cfd8dc" stroke="#455a64" stroke-width="2"/><rect x="120" y="40" width="12" height="90" rx="4" fill="#cfd8dc" stroke="#455a64" stroke-width="2"/><rect x="60" y="118" width="72" height="12" fill="#90a4ae"/>';
+    s += '<path d="M52,40 Q40,85 52,130" fill="none" stroke="#4f8df7" stroke-width="3" stroke-dasharray="6 4"/><path d="M140,40 Q152,85 140,130" fill="none" stroke="#4f8df7" stroke-width="3" stroke-dasharray="6 4"/>';
+    for(let k = 1; k <= 4; k++) s += '<path d="M' + (160 + k * 30) + ',' + (85 - k * 14) + ' Q' + (175 + k * 30) + ',85 ' + (160 + k * 30) + ',' + (85 + k * 14) + '" fill="none" stroke="#5c6bc0" stroke-width="3"/>';
+    s += '<polygon points="400,60 450,90 440,180 380,190 360,110" fill="#d1c4e9" stroke="#5e35b1" stroke-width="3"/><path d="M405,70 L415,120 L395,150 L420,185" fill="none" stroke="#311b92" stroke-width="3"/>';
+    s += T(95, 240, "🥁 音叉振動發聲", 16) + T(410, 225, "💎 同頻率 → 共振碎裂", 16) + T(280, 30, "🔊 聲音是振動，會引起共振", 19);
+  } else if(kind === "photo"){
+    s += '<circle cx="70" cy="60" r="30" fill="#ffd23f" stroke="#f9a825" stroke-width="3"/>';
+    for(let k = 0; k < 8; k++){ const a = k * Math.PI / 4; s += '<line x1="' + (70 + Math.cos(a) * 36) + '" y1="' + (60 + Math.sin(a) * 36) + '" x2="' + (70 + Math.cos(a) * 48) + '" y2="' + (60 + Math.sin(a) * 48) + '" stroke="#f9a825" stroke-width="3"/>'; }
+    s += '<rect x="250" y="130" width="12" height="90" fill="#2f8f3a"/><ellipse cx="256" cy="110" rx="70" ry="40" fill="#66bb6a" stroke="#1b5e20" stroke-width="3"/>';
+    s += arrow(110, 80, 200, 100, "#f9a825") + T(150, 70, "陽光", 16);
+    s += arrow(150, 210, 245, 200, "#1c7ed6") + T(120, 225, "水", 16, "#1c7ed6");
+    s += arrow(370, 90, 320, 100, "#607d8b") + T(410, 85, "二氧化碳", 16, "#455a64");
+    s += arrow(320, 130, 400, 150, "#43a047") + T(440, 165, "氧氣", 16, "#2e7d32");
+    s += T(256, 115, "養分", 16, "#fff") + T(256, 240, "🌻 光合作用：陽光＋水＋二氧化碳 → 養分＋氧氣", 16);
+  } else if(kind === "fire"){
+    s += '<path d="M150,210 Q90,160 140,110 Q150,140 170,120 Q180,70 210,50 Q210,110 240,130 Q270,170 220,210 Z" fill="#ff7043" stroke="#d84315" stroke-width="3"/><path d="M170,205 Q150,175 185,145 Q200,175 210,160 Q225,190 200,205 Z" fill="#ffd23f"/>';
+    s += '<rect x="320" y="90" width="160" height="100" rx="12" fill="#fff3bf" stroke="#e08a00" stroke-width="3"/>' + T(400, 125, "燃燒三條件", 17) + T(400, 150, "可燃物・氧氣", 15) + T(400, 172, "夠高的溫度", 15);
+    s += T(190, 240, "🔥 燃燒會放出光和熱", 17);
+  } else if(kind === "reflect"){
+    s += '<rect x="250" y="40" width="14" height="180" fill="#b0bec5" stroke="#37474f" stroke-width="3"/>';
+    s += arrow(80, 60, 245, 130, "#fbc02d") + arrow(250, 130, 90, 200, "#fbc02d");
+    s += '<line x1="257" y1="130" x2="420" y2="130" stroke="#9e9e9e" stroke-width="2" stroke-dasharray="6 4"/>';
+    s += T(120, 50, "入射光", 16) + T(120, 225, "反射光", 16) + T(380, 60, "🪞 鏡面", 18) + T(380, 200, "光遇到鏡面會反射", 16);
+  } else if(kind === "support"){
+    s += '<rect x="200" y="40" width="60" height="180" rx="10" fill="#b5793f" stroke="#5d3a1a" stroke-width="3"/>';
+    for(let k = 0; k < 5; k++) s += '<line x1="' + (212 + k * 9) + '" y1="50" x2="' + (212 + k * 9) + '" y2="210" stroke="#d39a5c" stroke-width="3"/>';
+    s += arrow(120, 130, 190, 130, "#e53935") + T(100, 110, "外力", 16, "#c62828");
+    s += T(380, 110, "堅韌的纖維", 17) + T(380, 135, "支撐身體", 17) + T(230, 240, "🧱 莖越粗壯，越能抵抗外力", 17);
+  } else if(kind === "seed"){
+    s += '<circle cx="260" cy="125" r="34" fill="#ffd23f" stroke="#f9a825" stroke-width="3"/>';
+    for(let k = 0; k < 5; k++){ const a = -Math.PI / 2 + k * Math.PI * 2 / 5; const x = 260 + Math.cos(a) * 120, y = 125 + Math.sin(a) * 85; s += arrow(260 + Math.cos(a) * 40, 125 + Math.sin(a) * 40, x, y); s += '<circle cx="' + (260 + Math.cos(a) * 140) + '" cy="' + (125 + Math.sin(a) * 95) + '" r="7" fill="#ffe082" stroke="#f9a825" stroke-width="2"/>'; }
+    s += T(260, 240, "🌟 種子往不同方向散播", 17);
+  } else {
+    s += '<circle cx="200" cy="120" r="60" fill="none" stroke="#1c7ed6" stroke-width="10"/><line x1="245" y1="165" x2="320" y2="225" stroke="#1b1b2a" stroke-width="16" stroke-linecap="round"/>';
+    s += '<ellipse cx="380" cy="130" rx="50" ry="30" fill="#66bb6a" stroke="#1b5e20" stroke-width="3"/>' + T(260, 30, "🔎 仔細觀察植物的構造和本領", 19);
+  }
+  return s + '</svg>';
+}
+function sciCard42(d){
+  const D = DEF[d]; if(!D) return "";
+  const [svg, cat, fact, why] = sciInfo42(d);
+  return '<div class="sci42" id="sci42"><h3>🔬 真實科學小檔案：' + D.el + ' ' + esc(D.n) + '</h3><div style="text-align:center"><span class="cat42">' + esc(cat) + '</span></div>' + sciSVG42(svg) +
+    '<p><b>🌱 生活事實：</b>' + esc(fact) + '</p><p><b>🎮 為什麼遊戲裡有這招：</b>' + esc(why) + '</p></div>';
+}
+const TERRAIN42 = {
+  water:["float","睡蓮是浮水植物，葉柄有氣室所以浮得起來；水草是沉水植物，柔軟地在水中擺動。","所以水道要先種睡蓮，纏繞水草則在水下對付潛水殭屍。"],
+  fog:["fog","霧是懸浮在空氣中的小水滴，會把光散射掉；強光能穿透，風能把水滴吹散。","所以迷霧關用路燈花照亮、吹霧三葉草吹散迷霧。"],
+  acid:["indicator","紫色高麗菜汁遇酸變紅、遇鹼變藍綠；鹼和酸會中和，檸檬酸能溶解水垢。","所以用紫色高麗菜花找弱點、小蘇打清酸性泥沼、檸檬酸破肥皂滑盾。"],
+  temp:["expand","暖暖包的鐵粉氧化會放熱；物質受熱膨脹、遇冷縮小，溫度劇變可能讓東西裂開。","所以暖暖包鐵粉芽能保溫，並撐裂冰甲殭屍的冰殼。"],
+  sl:["prism","白光通過三稜鏡會折射色散成七色光；聲音是振動，頻率相同會產生共振。","所以三稜鏡向光花的彩色雷射繞過反光盾，音叉共振菇震碎結晶硬殼。"],
+  mech:["magnet","磁鐵只吸引鐵、鎳等磁性金屬，不會吸引橡膠、木頭或塑膠。","所以磁力菇吸得走機甲護甲和鐵桶，卻吸不走鴨子泳圈。"]
+};
+let sciPick42 = null, terrPick42 = "water";
+function terrainCard42(){
+  const [svg, fact, why] = TERRAIN42[terrPick42];
+  return '<div class="sci42nav">' + Object.keys(TERRAIN42).map(t => '<button class="pbtn mini ' + (t === terrPick42 ? "sun" : "gray") + '" data-terr42="' + t + '">' + THEME_NAME42[t] + '</button>').join("") + '</div>' +
+    '<div class="sci42" id="sci42"><h3>🌍 關卡地形科學檔案：' + THEME_NAME42[terrPick42] + '</h3>' + sciSVG42(svg) + '<p><b>🌱 生活事實：</b>' + esc(fact) + '</p><p><b>🎮 為什麼遊戲裡是這樣：</b>' + esc(why) + '</p><p><b>💡 破關提示：</b>' + esc(TIP42[terrPick42]) + '</p></div>';
+}
+const __dex42 = renderDex;
+renderDex = function(){
+  __dex42();
+  const tabs = $("dexTabs"); if(!tabs) return;
+  if(dexTab === "sci42"){
+    tabs.querySelectorAll("button").forEach(b => b.classList.remove("on"));
+    tabs.insertAdjacentHTML("beforeend", '<button class="on" data-dextab="sci42">🌍 關卡地形科學檔案</button>');
+    $("dexBody").innerHTML = '<p class="lvnote">🔬 每一種關卡地形背後，都有一個生活中的科學原理。點選地形看看小圖解！</p>' + terrainCard42();
+    return;
+  }
+  tabs.insertAdjacentHTML("beforeend", '<button data-dextab="sci42">🌍 關卡地形科學檔案</button>');
+  if(dexTab !== "plants") return;
+  const k = kid();
+  $("dexBody").querySelectorAll(".dex .dexc").forEach((card, i) => { const d = DEX_ORDER[i]; if(!d || !defOwnedBy(k, d)) return;
+    card.insertAdjacentHTML("beforeend", '<button class="pbtn mini sky" data-sci42="' + d + '">🔬 科學小檔案</button>'); });
+  if(sciPick42 && DEF[sciPick42]){ $("dexBody").insertAdjacentHTML("afterbegin", sciCard42(sciPick42)); }
+};
+document.addEventListener("click", e => {
+  const b = e.target.closest && e.target.closest("[data-sci42],[data-terr42]"); if(!b) return;
+  if(b.dataset.sci42){ sciPick42 = sciPick42 === b.dataset.sci42 ? null : b.dataset.sci42; renderDex(); const c = $("sci42"); if(c) c.scrollIntoView({block:"start"}); }
+  else { terrPick42 = b.dataset.terr42; renderDex(); }
+});
+
+/* ---------- 🎤 小老師開講：推薦科學關卡延伸題 ---------- */
+function recentSci42(){
+  const K = kid(); const s = (K && K.sci42) || LAST_SCI42;
+  if(!s || !TALKQ42[s.theme]) return null;
+  if(Date.now() - (s.at || 0) > 3 * 86400000) return null;
+  return s;
+}
+const __openTalk42 = openTalk40;
+openTalk40 = function(from){
+  __openTalk42(from);
+  const s = recentSci42(); if(!s || !TK40) return;
+  TK40.sci42 = s.theme; TK40.subj = "自然";
+  TK40.topic = {"water":"水域環境", "fog":"聲光世界真有趣", "acid":"物質變變變", "temp":"物質變變變", "sl":"聲光世界真有趣", "mech":"科學"}[s.theme] || "物質變變變";
+  TK40.fu = TALKQ42[s.theme].slice();
+  renderTalk40();
+};
+const __renderTalk42 = renderTalk40;
+renderTalk40 = function(){
+  __renderTalk42();
+  const T = TK40; if(!T || !T.sci42 || !TALKQ42[T.sci42]) return;
+  const box = $("talk40") && $("talk40").querySelector(".v40box"); if(!box) return;
+  const top = box.querySelector(".v40top");
+  const html = '<div class="talksci42" id="talksci42"><b>🎤 小老師推薦・' + THEME_NAME42[T.sci42] + '的生活延伸提問</b><ol>' + TALKQ42[T.sci42].map(q => '<li>' + esc(q) + '</li>').join("") + '</ol>' + sciSVG42(THEME_SVG42[T.sci42]) + '<small>把你的想法講出來或寫下來，完成後就會變成帶圖解的筆記卡！</small></div>';
+  if(top) top.insertAdjacentHTML("afterend", html); else box.insertAdjacentHTML("afterbegin", html);
+};
+const __saveTalk42 = saveTalk40;
+saveTalk40 = async function(){
+  const th = TK40 && TK40.sci42; const before = new Set(v40kid().notes.map(n => n.id));
+  const r = await __saveTalk42();
+  if(th){ const n = v40kid().notes.find(n => !before.has(n.id)); if(n){ n.sci42 = th; save(); } }
+  return r;
+};
+const __noteSVG42 = noteSVG40;
+noteSVG40 = function(n){
+  const s = __noteSVG42(n); if(!n || !n.sci42 || !THEME_SVG42[n.sci42]) return s;
+  const inner = sciSVG42(THEME_SVG42[n.sci42]).replace(/^<svg[^>]*>/, "").replace(/<\/svg>$/, "");
+  return s.replace("</svg>", '<g transform="translate(560,400) scale(0.32)"><rect x="-6" y="-6" width="532" height="262" fill="#fff" stroke="#1b1b2a" stroke-width="6"/>' + inner + '</g></svg>');
+};
+
+window.__g42 = {NEW42, ACID_STAGES42, TEMP_STAGES42, SL_STAGES42, UNLOCK42, migrate42, sciTheme42, sciSVG42, sciInfo42, clearAcid42, warmNear42, TALKQ42, TIP42, SCI42, grant42};
 /* ---------- 題目面板 ---------- */
 const FMT = {multi:"☑️ 複選", read:"📖 閱讀題組", table:"📊 看表格", order:"🔢 排順序", match:"🔗 配對", tf:"⭕❌ 是非"};
 function nextQ(){
